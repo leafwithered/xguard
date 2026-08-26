@@ -27,6 +27,8 @@ Manifest v0.4 adds `authorityChangePolicy` with the v0.1 mode `FORBID_ALL` and f
 
 All allowance invariants are owner-, token-, and spender-qualified. A zero-post requirement is `UNDETERMINED` if the graph does not carry an applicable observed final allowance.
 
+For generic, non-token-operator authority observations, `FORBID_ALL` means that every represented semantic state transition (`before !== after`) is a violation. It forbids both grants and revocations; an unchanged observation is not a change. Token-operator observations remain governed by the separate operator policy.
+
 ## 3. Consequence construction
 
 The standalone graph carries execution identity fields, builder identity, semantic profile, coverage, state-binding references, deterministic nodes, evidence, and provenance. P0-1 supports:
@@ -45,7 +47,20 @@ Allowance and authority changes require an explicit state-binding reference. An 
 
 The reference profile is exactly `SYNTHETIC_REFERENCE_EFFECT_PROFILE_V01`. Input operation order is its declared semantic order and determines effect node order and IDs; set-valued collections use deterministic code-unit ordering. This profile is not a real EVM semantic profile.
 
-## 4. Containment and precedence
+## 4. Structural validity and trust boundary
+
+`evaluateContainment` validates the complete IR, Graph, node, state-binding, and evaluation-context structures before semantic evaluation. Unsupported versions or fields, malformed canonical values, duplicate or non-contiguous IDs/orders, dangling state bindings, builder/profile/subject substitutions, and internally contradictory coverage are rejected with a deterministic `STRUCTURALLY_INVALID` error. The kernel does not repair or ignore malformed protocol objects.
+
+The four outcome classes are distinct:
+
+- **STRUCTURALLY INVALID**: not a valid XGuard protocol object; rejected before containment.
+- **UNDETERMINED**: structurally valid, but containment cannot be completely proven.
+- **VIOLATION**: structurally valid and understood, with at least one proven unauthorized consequence.
+- **PASS**: structurally valid, completely covered within the supported profile, and every invariant satisfied.
+
+The reference kernel assumes a trusted, explicitly versioned semantic builder, but does not blindly accept malformed builder output. Structural validation and semantic fail-closed coverage are provided; malicious-builder resistance, independent semantic reconstruction, and cryptographic proof verification are not P0-1 capabilities.
+
+## 5. Containment and precedence
 
 The kernel emits one finding per compiled invariant plus a coverage finding when required. Overall decision precedence is:
 
@@ -55,11 +70,11 @@ VIOLATION > UNDETERMINED > PASS
 
 A definite observed violation remains `VIOLATION` even when other semantics are incomplete. In the absence of a definite violation, unknown effects, missing required state, unsupported invariants, or incomplete semantic coverage produce `UNDETERMINED`. Only complete `PASS` returns an executable application-gate boolean.
 
-## 5. Canonicalization
+## 6. Canonicalization
 
 Canonical JSON recursively sorts object keys, preserves array order, rejects non-JSON values, rejects unsafe or non-integral numbers, rejects negative zero, and rejects unpaired Unicode surrogates. Protocol quantities remain decimal strings. Fingerprints are lowercase SHA-256 over UTF-8 canonical JSON.
 
-## 6. Runnable verification
+## 7. Runnable verification
 
 Run:
 

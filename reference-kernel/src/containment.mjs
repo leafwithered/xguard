@@ -1,5 +1,6 @@
 import { fingerprint } from "./canonicalize.mjs";
 import { assetKey, resolveAccountScope } from "./values.mjs";
+import { validateConsequenceGraph, validateEvaluationContext, validateInvariantIR } from "./validation.mjs";
 
 const RESULT_RANK = { PASS: 0, UNDETERMINED: 1, VIOLATION: 2 };
 
@@ -88,12 +89,12 @@ function evaluateInvariant(invariant, graph, context, coverageComplete) {
     }
     case "CLOSED_OPERATOR_SET": {
       const grants = authorities.filter((node) => node.authorityKind === "TOKEN_OPERATOR" && node.after && !node.before);
-      const unauthorized = grants.filter((node) => !invariant.operators.some((entry) => entry.owner === node.authoritySubject && entry.operator === node.grantee && sameAsset(entry.asset, node.asset ?? entry.asset)));
+      const unauthorized = grants.filter((node) => !invariant.operators.some((entry) => entry.owner === node.authoritySubject && entry.operator === node.grantee && sameAsset(entry.asset, node.asset)));
       return unauthorized.length === 0 ? pass("OPERATOR_SCOPE_ALLOWED", grants) : violation("UNAUTHORIZED_OPERATOR", unauthorized);
     }
     case "FORBID_AUTHORITY_CHANGE": {
-      const grants = authorities.filter((node) => node.authorityKind !== "TOKEN_OPERATOR" && node.after && !node.before);
-      return grants.length === 0 ? pass("NO_AUTHORITY_GRANT") : violation("AUTHORITY_CHANGE_FORBIDDEN", grants);
+      const changes = authorities.filter((node) => node.authorityKind !== "TOKEN_OPERATOR" && node.after !== node.before);
+      return changes.length === 0 ? pass("NO_AUTHORITY_CHANGE") : violation("AUTHORITY_CHANGE_FORBIDDEN", changes);
     }
     case "FORBID_INCREASE": {
       const matches = allowances.filter((node) => allowanceMatches(invariant, node));
@@ -153,28 +154,23 @@ function evaluateInvariant(invariant, graph, context, coverageComplete) {
   }
 }
 
-function validateInputs(ir, graph, context) {
-  if (ir?.irType !== "xguard-invariant-ir-v0.4" || !Array.isArray(ir.invariants)) throw new TypeError("unsupported or malformed Invariant IR");
-  if (graph?.graphType !== "xguard-consequence-graph-v0.1" || !Array.isArray(graph.nodes)) throw new TypeError("unsupported or malformed Consequence Graph");
-  if (context === null || typeof context !== "object") throw new TypeError("evaluation context is required");
-  if (!Number.isSafeInteger(context.chainId) || typeof context.subject !== "string") throw new TypeError("evaluation context requires chainId and subject");
-}
-
 export function evaluateContainment(ir, graph, context) {
-  validateInputs(ir, graph, context);
+  validateInvariantIR(ir);
+  validateConsequenceGraph(graph);
+  validateEvaluationContext(context);
   const normalizedContext = {
     chainId: context.chainId,
-    subject: context.subject.toLowerCase(),
-    evaluatedAtUnixSeconds: context.evaluatedAtUnixSeconds == null ? null : String(context.evaluatedAtUnixSeconds)
+    subject: context.subject,
+    evaluatedAtUnixSeconds: context.evaluatedAtUnixSeconds ?? null
   };
   const supportedEffects = new Set(["ASSET_OUTFLOW", "ASSET_INFLOW", "ALLOWANCE_CHANGE", "AUTHORITY_CHANGE", "UNKNOWN_EFFECT"]);
   const nonCompleteNodes = graph.nodes.filter((node) => node.coverageStatus !== "COMPLETE" || !supportedEffects.has(node.effectType));
   const unknownNodes = effectNodes(graph, "UNKNOWN_EFFECT");
-  const coverageComplete = graph.coverage?.status === "COMPLETE" && unknownNodes.length === 0 && nonCompleteNodes.length === 0;
+  const coverageComplete = graph.coverage.status === "COMPLETE" && unknownNodes.length === 0 && nonCompleteNodes.length === 0;
   const findings = ir.invariants.map((invariant) => evaluateInvariant(invariant, graph, normalizedContext, coverageComplete));
   if (!coverageComplete) {
     const coverageNodeIds = [...new Set([...unknownNodes, ...nonCompleteNodes].map((node) => node.nodeId))];
-    findings.push(finding(null, "UNDETERMINED", "SEMANTIC_COVERAGE_INCOMPLETE", coverageNodeIds, "COMPLETE", graph.coverage?.status ?? "MISSING"));
+    findings.push(finding(null, "UNDETERMINED", "SEMANTIC_COVERAGE_INCOMPLETE", coverageNodeIds, "COMPLETE", graph.coverage.status));
   }
   const semanticResult = findings.reduce((current, item) => RESULT_RANK[item.status] > RESULT_RANK[current] ? item.status : current, "PASS");
   return {
@@ -184,7 +180,7 @@ export function evaluateContainment(ir, graph, context) {
     graphFingerprint: fingerprint(graph),
     contextFingerprint: fingerprint(normalizedContext),
     semanticResult,
-    coverageStatus: graph.coverage?.status ?? "UNKNOWN",
+    coverageStatus: graph.coverage.status,
     findings
   };
 }

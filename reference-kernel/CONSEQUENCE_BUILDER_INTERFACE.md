@@ -14,3 +14,5 @@ The returned graph must include every supported consequence, explicit provenance
 For identical normalized execution, state, registry, profile, and builder version inputs, a conforming builder must return canonically identical graph bytes. Provider observations may be carried as evidence, but they must not be upgraded to exact certainty.
 
 Node order is the declared semantic operation order; set-valued fields and state bindings use code-unit semantic-key ordering. The included `SYNTHETIC_REFERENCE_EFFECT_PROFILE_V01` builder is deterministic test infrastructure. It does not decode EVM calldata, contact a network, represent a real EVM profile, or claim production semantic coverage.
+
+Containment assumes a trusted, explicitly versioned builder identity, then independently enforces the public Graph's strict structural and cross-field contract before evaluation. A malformed builder result is rejected as `STRUCTURALLY_INVALID`; a well-formed result with incomplete semantics is `UNDETERMINED`. This boundary is not cryptographic verification and does not claim resistance to a malicious builder that emits structurally valid false observations.

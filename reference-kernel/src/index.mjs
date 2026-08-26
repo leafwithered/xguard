@@ -4,3 +4,4 @@ export { CONSEQUENCE_BUILDER_INTERFACE_VERSION, assertConsequenceBuilder } from 
 export { SyntheticConsequenceBuilder } from "./synthetic-builder.mjs";
 export { evaluateContainment, shouldExecute } from "./containment.mjs";
 export { buildConsequences, compileAuthorization, evaluateAuthorization } from "./api.mjs";
+export { validateConsequenceGraph, validateEvaluationContext, validateInvariantIR } from "./validation.mjs";

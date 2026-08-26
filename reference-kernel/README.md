@@ -18,4 +18,6 @@ npm run kernel:demo
 
 The public module exports `compileAuthorization`, `buildConsequences`, `evaluateContainment`, and the convenience `evaluateAuthorization` composition. The synthetic builder is deliberately state-explicit and network-free. It proves kernel behavior, deterministic ordering, allowance semantics, authority changes, unknown-effect handling, and fail-closed coverage propagation. It is not an EVM decoder, simulator, proof generator, wallet integration, or production authorization service.
 
+Malformed IR or Graph protocol objects are rejected before containment with `STRUCTURALLY_INVALID`. This differs from `UNDETERMINED`, which describes a structurally valid object whose semantic containment is not completely provable. The kernel structurally checks versioned builder output but does not independently reconstruct semantics or provide malicious-builder resistance.
+
 See [Consequence Builder Interface](CONSEQUENCE_BUILDER_INTERFACE.md) and the standalone [Consequence Graph schema](../schemas/consequence-graph.schema.json).

@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { assertConsequenceBuilder, buildConsequences, canonicalJSONString, compileAuthorization, evaluateAuthorization, evaluateContainment, fingerprint, shouldExecute, SyntheticConsequenceBuilder } from "../src/index.mjs";
+import { assertConsequenceBuilder, buildConsequences, canonicalJSONString, compileAuthorization, evaluateAuthorization, evaluateContainment, fingerprint, shouldExecute, SyntheticConsequenceBuilder, validateConsequenceGraph, validateInvariantIR } from "../src/index.mjs";
 import { ADDRESSES, context, passExecution, syntheticStateContext, treasuryManifest, unknownExecution, violationExecution, violationStateContext } from "../examples/fixtures.mjs";
 
 const builder = new SyntheticConsequenceBuilder();
@@ -14,9 +14,20 @@ function evaluate({ execution = passExecution(), manifest = treasuryManifest(), 
   return { ...outcome, result: outcome.containment };
 }
 
-function addAuthority(execution, stateContext, { kind = "UNSPECIFIED", asset = null, grantee = ADDRESSES.attacker } = {}) {
+function addAuthority(execution, stateContext, { kind = "UNSPECIFIED", asset = null, grantee = ADDRESSES.attacker, before = false, after = true } = {}) {
   execution.operations.push({ type: "AUTHORITY_CHANGE", authoritySubject: ADDRESSES.treasury, authorityKind: kind, asset, grantee, stateBinding: "authority-state" });
-  stateContext.bindings.push({ bindingType: "SYNTHETIC_SNAPSHOT", reference: "authority-state", value: { before: false, after: true } });
+  stateContext.bindings.push({ bindingType: "SYNTHETIC_SNAPSHOT", reference: "authority-state", value: { before, after } });
+}
+
+function artifacts() {
+  return {
+    ir: compileAuthorization(treasuryManifest()),
+    graph: buildConsequences(passExecution(), syntheticStateContext(), builder)
+  };
+}
+
+function structurallyRejected(operation) {
+  assert.throws(operation, /^TypeError: STRUCTURALLY_INVALID:/);
 }
 
 test("public consequence-builder and composition APIs are runnable", () => {
@@ -129,12 +140,19 @@ test("recipient and asset mutations are deterministic violations", () => {
   assert.equal(result.findings.some((item) => item.reasonCode === "UNAUTHORIZED_ASSET_OUTFLOW"), true);
 });
 
-test("generic authority grant is represented and forbidden", () => {
-  const execution = passExecution(); const state = syntheticStateContext(); addAuthority(execution, state);
-  const { graph, result } = evaluate({ execution, stateContext: state });
-  assert.equal(graph.nodes.at(-1).effectType, "AUTHORITY_CHANGE");
-  assert.equal(result.semanticResult, "VIOLATION");
-  assert.equal(result.findings.some((item) => item.reasonCode === "AUTHORITY_CHANGE_FORBIDDEN"), true);
+test("FORBID_ALL rejects generic authority grants and revokes but accepts no-change observations", async (suite) => {
+  for (const [name, before, after, expected] of [
+    ["grant false to true", false, true, "VIOLATION"],
+    ["revoke true to false", true, false, "VIOLATION"],
+    ["unchanged false", false, false, "PASS"],
+    ["unchanged true", true, true, "PASS"]
+  ]) await suite.test(name, () => {
+    const execution = passExecution(); const state = syntheticStateContext(); addAuthority(execution, state, { before, after });
+    const { graph, result } = evaluate({ execution, stateContext: state });
+    assert.equal(graph.nodes.at(-1).effectType, "AUTHORITY_CHANGE");
+    assert.equal(result.findings.find((item) => item.invariantType === "FORBID_AUTHORITY_CHANGE").status, expected);
+    assert.equal(result.semanticResult, expected);
+  });
 });
 
 test("unsupported authority semantics become UNKNOWN_EFFECT", () => {
@@ -178,13 +196,11 @@ test("ambiguous adapter coverage prevents PASS", () => {
   assert.equal(result.findings.some((item) => item.reasonCode === "SEMANTIC_COVERAGE_INCOMPLETE"), true);
 });
 
-test("node-level non-complete coverage independently prevents PASS", () => {
+test("node-level coverage contradiction is structurally rejected", () => {
   const ir = compileAuthorization(treasuryManifest());
   const graph = buildConsequences(passExecution(), syntheticStateContext(), builder);
   graph.nodes[0].coverageStatus = "PARTIAL";
-  const result = evaluateContainment(ir, graph, context());
-  assert.equal(result.semanticResult, "UNDETERMINED");
-  assert.equal(shouldExecute(result), false);
+  structurallyRejected(() => evaluateContainment(ir, graph, context()));
 });
 
 test("a graph containing only unresolved semantics has UNKNOWN coverage", () => {
@@ -224,6 +240,124 @@ test("definitive violation dominates simultaneous partial coverage", () => {
   const { result } = evaluate({ execution });
   assert.equal(result.semanticResult, "VIOLATION");
   assert.equal(result.coverageStatus, "PARTIAL");
+});
+
+test("strict IR validation rejects malformed IDs, ordering, state requirements, fields, and versions", async (suite) => {
+  const cases = [
+    ["unsupported version", (ir) => { ir.irType = "xguard-invariant-ir-v9.9"; }],
+    ["malformed invariant ID", (ir) => { ir.invariants[0].id = "bad-id"; }],
+    ["duplicate invariant ID", (ir) => { ir.invariants[1].id = ir.invariants[0].id; }],
+    ["non-canonical ordering", (ir) => { [ir.invariants[0], ir.invariants[1]] = [ir.invariants[1], ir.invariants[0]]; ir.invariants[0].id = "inv-000"; ir.invariants[1].id = "inv-001"; }],
+    ["wrong state requirement", (ir) => { ir.invariants.find((item) => item.type === "MAX_FINAL_ALLOWANCE").stateRequirement = "NONE"; }],
+    ["unsupported invariant field", (ir) => { ir.invariants[0].hiddenSemanticField = "x"; }],
+    ["vacuous missing policy", (ir) => { ir.invariants = ir.invariants.filter((item) => item.type !== "UNKNOWN_EFFECT_POLICY"); ir.invariants.forEach((item, index) => { item.id = `inv-${String(index).padStart(3, "0")}`; }); }]
+  ];
+  for (const [name, mutate] of cases) await suite.test(name, () => {
+    const { ir } = artifacts(); mutate(ir); structurallyRejected(() => validateInvariantIR(ir));
+  });
+  await suite.test("non-canonical same-type semantic-key ordering", () => {
+    const manifest = treasuryManifest();
+    manifest.constraints.push({ type: "MAX_ASSET_OUTFLOW", accountScope: { type: "ADDRESS", address: ADDRESSES.attacker }, asset: token(ADDRESSES.usdc), rawAmount: "1" });
+    const ir = compileAuthorization(manifest);
+    const positions = ir.invariants.map((item, index) => item.type === "MAX_ASSET_OUTFLOW" ? index : -1).filter((index) => index >= 0);
+    [ir.invariants[positions[0]], ir.invariants[positions[1]]] = [ir.invariants[positions[1]], ir.invariants[positions[0]]];
+    ir.invariants.forEach((item, index) => { item.id = `inv-${String(index).padStart(3, "0")}`; });
+    structurallyRejected(() => validateInvariantIR(ir));
+  });
+});
+
+test("strict graph validation rejects malformed identity, ordering, binding, substitution, and coverage", async (suite) => {
+  const cases = [
+    ["unsupported graph version", (graph) => { graph.graphType = "xguard-consequence-graph-v9.9"; }],
+    ["malformed node ID", (graph) => { graph.nodes[0].nodeId = "bad-node"; }],
+    ["duplicate node ID", (graph) => { graph.nodes[1].nodeId = graph.nodes[0].nodeId; }],
+    ["duplicate order", (graph) => { graph.nodes[1].order = graph.nodes[0].order; }],
+    ["dangling state binding", (graph) => { graph.nodes[2].stateBindingRef = "state-999"; }],
+    ["node profile substitution", (graph) => { graph.nodes[0].semanticProfile = "SUBSTITUTED_PROFILE_V01"; }],
+    ["node adapter substitution", (graph) => { graph.nodes[0].adapterId = "org.attacker.adapter"; }],
+    ["node adapter version substitution", (graph) => { graph.nodes[0].adapterVersion = "9.9.9"; }],
+    ["node subject substitution", (graph) => { graph.nodes[0].subject = ADDRESSES.attacker; }],
+    ["invalid canonical uint", (graph) => { graph.nodes[0].rawAmount = "09500"; }],
+    ["missing effect field", (graph) => { delete graph.nodes[0].rawAmount; }],
+    ["malformed claimed effects", (graph) => { graph.coverage.claimedEffectTypes = ["ASSET_OUTFLOW"]; }],
+    ["duplicate binding reference", (graph) => { graph.stateBindings.push({ ...graph.stateBindings[0], id: "state-001" }); }],
+    ["duplicate binding ID", (graph) => { graph.stateBindings.push({ ...graph.stateBindings[0], reference: "second-reference" }); }],
+    ["invalid binding fingerprint", (graph) => { graph.stateBindings[0].fingerprint = "sha256:bad"; }]
+  ];
+  for (const [name, mutate] of cases) await suite.test(name, () => {
+    const { graph } = artifacts(); mutate(graph); structurallyRejected(() => validateConsequenceGraph(graph));
+  });
+  await suite.test("UNKNOWN_EFFECT plus COMPLETE coverage", () => {
+    const graph = buildConsequences(unknownExecution(), syntheticStateContext(), builder);
+    graph.coverage.status = "COMPLETE";
+    structurallyRejected(() => validateConsequenceGraph(graph));
+  });
+});
+
+test("Consequence Graph schema closes all five effect-node families", async (suite) => {
+  const schema = JSON.parse(readFileSync(new URL("../../schemas/consequence-graph.schema.json", import.meta.url), "utf8"));
+  const schemaClosureAccepts = (node, definitionName) => {
+    const definition = schema.$defs[definitionName];
+    const evaluated = new Set(); const required = new Set();
+    for (const component of definition.allOf) {
+      const resolved = component.$ref === "#/$defs/NodeBase" ? schema.$defs.NodeBase : component;
+      Object.keys(resolved.properties ?? {}).forEach((key) => evaluated.add(key));
+      (resolved.required ?? []).forEach((key) => required.add(key));
+    }
+    return definition.unevaluatedProperties === false
+      && [...required].every((key) => Object.hasOwn(node, key))
+      && Object.keys(node).every((key) => evaluated.has(key));
+  };
+  for (const definition of ["AssetEffectNode", "AllowanceChangeNode", "AuthorityChangeNode", "UnknownEffectNode"]) {
+    assert.equal(schema.$defs[definition].unevaluatedProperties, false, `${definition} must close all evaluated properties`);
+  }
+  const passGraph = artifacts().graph;
+  const authorityExecution = passExecution(); const authorityState = syntheticStateContext(); addAuthority(authorityExecution, authorityState, { before: false, after: false });
+  const authorityGraph = buildConsequences(authorityExecution, authorityState, builder);
+  const unknownGraph = buildConsequences(unknownExecution(), syntheticStateContext(), builder);
+  const samples = [
+    ["ASSET_OUTFLOW", passGraph, passGraph.nodes.findIndex((node) => node.effectType === "ASSET_OUTFLOW")],
+    ["ASSET_INFLOW", passGraph, passGraph.nodes.findIndex((node) => node.effectType === "ASSET_INFLOW")],
+    ["ALLOWANCE_CHANGE", passGraph, passGraph.nodes.findIndex((node) => node.effectType === "ALLOWANCE_CHANGE")],
+    ["AUTHORITY_CHANGE", authorityGraph, authorityGraph.nodes.findIndex((node) => node.effectType === "AUTHORITY_CHANGE")],
+    ["UNKNOWN_EFFECT", unknownGraph, unknownGraph.nodes.findIndex((node) => node.effectType === "UNKNOWN_EFFECT")]
+  ];
+  for (const [effectType, graph, index] of samples) {
+    const definition = effectType === "ASSET_OUTFLOW" || effectType === "ASSET_INFLOW" ? "AssetEffectNode"
+      : effectType === "ALLOWANCE_CHANGE" ? "AllowanceChangeNode" : effectType === "AUTHORITY_CHANGE" ? "AuthorityChangeNode" : "UnknownEffectNode";
+    await suite.test(`${effectType} valid`, () => {
+      assert.equal(schemaClosureAccepts(graph.nodes[index], definition), true);
+      assert.doesNotThrow(() => validateConsequenceGraph(structuredClone(graph)));
+    });
+    await suite.test(`${effectType} hidden field rejected`, () => {
+      const mutated = structuredClone(graph); mutated.nodes[index].hiddenSemanticField = "x";
+      assert.equal(schemaClosureAccepts(mutated.nodes[index], definition), false);
+      structurallyRejected(() => validateConsequenceGraph(mutated));
+    });
+  }
+});
+
+test("false-allow graph mutations never remain executable PASS", async (suite) => {
+  const structuralMutations = [
+    ["remove required effect field", (graph) => { delete graph.nodes[0].rawAmount; }],
+    ["change node profile", (graph) => { graph.nodes[0].semanticProfile = "FORGED_PROFILE_V01"; }],
+    ["change adapter ID", (graph) => { graph.nodes[0].adapterId = "org.forged.adapter"; }],
+    ["duplicate node ID", (graph) => { graph.nodes[1].nodeId = graph.nodes[0].nodeId; }],
+    ["change state binding", (graph) => { graph.nodes[2].stateBindingRef = "state-999"; }],
+    ["add unknown semantic field", (graph) => { graph.nodes[0].hiddenSemanticField = "x"; }]
+  ];
+  for (const [name, mutate] of structuralMutations) await suite.test(`${name}: STRUCTURAL REJECT`, () => {
+    const { ir, graph } = artifacts(); mutate(graph); structurallyRejected(() => evaluateContainment(ir, graph, context()));
+  });
+  await suite.test("forge UNKNOWN graph coverage COMPLETE: STRUCTURAL REJECT", () => {
+    const ir = compileAuthorization(treasuryManifest()); const graph = buildConsequences(unknownExecution(), syntheticStateContext(), builder);
+    graph.coverage.status = "COMPLETE"; structurallyRejected(() => evaluateContainment(ir, graph, context()));
+  });
+  await suite.test("generic authority revoke: VIOLATION", () => {
+    const execution = passExecution(); const state = syntheticStateContext(); addAuthority(execution, state, { before: true, after: false });
+    const outcome = evaluate({ execution, stateContext: state });
+    assert.equal(outcome.result.semanticResult, "VIOLATION"); assert.equal(shouldExecute(outcome.result), false);
+  });
 });
 
 test("unsafe protocol integers never enter a consequence graph", () => {
