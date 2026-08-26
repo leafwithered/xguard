@@ -1,0 +1,40 @@
+{
+  "indexType": "xguard-integration-example-index-v0.1-draft",
+  "examples": [
+    {
+      "path": "examples/authorize-pass.json",
+      "schema": "openapi/xguard-authorization.openapi.yaml#/components/schemas/AuthorizeResponse",
+      "status": "REFERENCE_CONFORMANCE"
+    },
+    {
+      "path": "examples/authorize-violation.json",
+      "schema": "openapi/xguard-authorization.openapi.yaml#/components/schemas/AuthorizeResponse",
+      "status": "REFERENCE_ONLY"
+    },
+    {
+      "path": "examples/authorize-undetermined.json",
+      "schema": "openapi/xguard-authorization.openapi.yaml#/components/schemas/AuthorizeResponse",
+      "status": "REFERENCE_ONLY"
+    },
+    {
+      "path": "examples/verify-valid.json",
+      "schema": "openapi/xguard-authorization.openapi.yaml#/components/schemas/VerifyResponse",
+      "status": "REFERENCE_CONFORMANCE"
+    },
+    {
+      "path": "examples/verify-invalid.json",
+      "schema": "openapi/xguard-authorization.openapi.yaml#/components/schemas/VerifyResponse",
+      "status": "REFERENCE_ONLY"
+    },
+    {
+      "path": "examples/verify-undetermined-containment.json",
+      "schema": "openapi/xguard-authorization.openapi.yaml#/components/schemas/VerifyResponse",
+      "status": "REFERENCE_ONLY"
+    },
+    {
+      "path": "examples/verify-unsupported.json",
+      "schema": "openapi/xguard-authorization.openapi.yaml#/components/schemas/VerifyResponse",
+      "status": "REFERENCE_CONFORMANCE"
+    }
+  ]
+}

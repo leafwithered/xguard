@@ -1,0 +1,18 @@
+{
+  "name": "xguard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Semantic authorization and runtime enforcement infrastructure for autonomous finance.",
+  "scripts": {
+    "validate": "node scripts/validation/validate-public-repository.mjs",
+    "typecheck": "tsc -p reference-client/tsconfig.json",
+    "test:reference-client": "ts-node --project reference-client/tsconfig.json reference-client/tests/reference-client.test.ts",
+    "example:basic": "ts-node --project reference-client/tsconfig.json reference-client/examples/basic-flow.ts",
+    "example:fail-closed": "ts-node --project reference-client/tsconfig.json reference-client/examples/fail-closed.ts"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "ts-node": "10.9.2",
+    "typescript": "5.7.2"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:xguard:schema:proposed-execution:v0.1",
+  "title": "XGuard Proposed Execution v0.1",
+  "description": "REFERENCE LOGICAL logical JSON object for xguard-proposed-execution-v0.1. It binds caller-supplied EVM transaction-envelope fields only. Safe transaction hash, nonce, operation, reimbursement fields, and EIP-712 domain belong to the separate Safe execution/runtime profile and are not invented here. Schema success does not establish that to/value/calldata are semantically authorized or cryptographically bound.",
+  "type": "object",
+  "required": ["executionType", "executionKind", "chainId", "from", "to", "nativeValueWei", "calldata"],
+  "properties": {
+    "executionType": { "const": "xguard-proposed-execution-v0.1" },
+    "executionKind": { "const": "EVM_TRANSACTION" },
+    "chainId": { "$ref": "common.schema.json#/$defs/XLayerChainId" },
+    "from": { "$ref": "common.schema.json#/$defs/Address" },
+    "to": { "$ref": "common.schema.json#/$defs/Address" },
+    "nativeValueWei": { "$ref": "common.schema.json#/$defs/Uint256String" },
+    "calldata": { "$ref": "common.schema.json#/$defs/HexBytes", "maxLength": 10000 }
+  },
+  "additionalProperties": false,
+  "examples": [{
+    "executionType": "xguard-proposed-execution-v0.1",
+    "executionKind": "EVM_TRANSACTION",
+    "chainId": 196,
+    "from": "0x1111111111111111111111111111111111111111",
+    "to": "0x2222222222222222222222222222222222222222",
+    "nativeValueWei": "0",
+    "calldata": "0xa9059cbb00000000000000000000000033333333333333333333333333333333333333330000000000000000000000000000000000000000000000000000000000000019"
+  }],
+  "x-xguard-example-note": "SYNTHETIC TEST FIXTURE for the documented direct-transfer profile. It does not prove a SafeTxHash, sender authorization, or execution validity."
+}

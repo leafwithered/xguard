@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:xguard:schema:evaluation-context:v0.1",
+  "title": "XGuard Containment Evaluation Context v0.1",
+  "description": "REFERENCE LOGICAL logical JSON representation of xguard-containment-context-v0.1. Values are explicit caller/verifier inputs, not automatically trusted chain evidence. Null or mismatched chain, subject, or time prevents proof-eligible PASS. The documented direct-transfer Proof profile has no block, finality, RPC, provider, balance, storage, or post-state reference, so none is invented here.",
+  "type": "object",
+  "required": ["contextType", "chainId", "subject", "evaluatedAtUnixSeconds"],
+  "properties": {
+    "contextType": { "const": "xguard-containment-context-v0.1" },
+    "chainId": { "oneOf": [{ "type": "integer", "minimum": 1, "maximum": 9007199254740991 }, { "type": "null" }] },
+    "subject": { "oneOf": [{ "$ref": "common.schema.json#/$defs/Address" }, { "type": "null" }] },
+    "evaluatedAtUnixSeconds": { "oneOf": [{ "$ref": "common.schema.json#/$defs/Uint64String" }, { "type": "null" }] }
+  },
+  "additionalProperties": false,
+  "examples": [{
+    "contextType": "xguard-containment-context-v0.1",
+    "chainId": 196,
+    "subject": "0x1111111111111111111111111111111111111111",
+    "evaluatedAtUnixSeconds": "150"
+  }],
+  "x-xguard-example-note": "SYNTHETIC TEST FIXTURE for the documented direct-transfer profile. Caller-supplied context is not automatically trusted evidence."
+}

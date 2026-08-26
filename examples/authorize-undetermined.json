@@ -1,0 +1,43 @@
+{
+  "interfaceVersion": "xguard-api-sdk-spec-v0.1-draft",
+  "decision": "UNDETERMINED",
+  "profile": "ERC20_TRANSFER_EXACT_V01",
+  "reasonCodes": [
+    "CONTAINMENT_UNDETERMINED"
+  ],
+  "protocolVersions": {
+    "proposedExecution": "xguard-proposed-execution-v0.1",
+    "authorizationManifest": "xguard-authorization-manifest-v0.3",
+    "invariantIR": "xguard-invariant-ir-v0.3",
+    "consequenceGraph": "xguard-consequence-graph-v1",
+    "evaluationContext": "xguard-containment-context-v0.1",
+    "containmentResult": "xguard-containment-result-v0.3",
+    "semanticTargetRegistry": "xguard-semantic-target-registry-v0.1",
+    "semanticTargetBinding": "xguard-semantic-target-binding-v0.1",
+    "semanticCompilerProfile": "xguard-proof-semantic-compiler-erc20-transfer-exact-v0.1",
+    "semanticAdapter": "ERC20_TRANSFER_EXACT_V01",
+    "authorizationProof": "xguard-authorization-proof-v0.2",
+    "authorizationAttestation": "xguard-authorization-attestation-v0.2",
+    "runtimeCredential": "xguard-safe-runtime-credential-v0.2"
+  },
+  "evidence": {
+    "containment": "UNDETERMINED",
+    "semanticTargetRegistryFingerprint": null,
+    "semanticTargetBindingFingerprint": null
+  },
+  "artifacts": {
+    "proof": {
+      "status": "NOT_PRODUCED",
+      "note": "Unknown or incomplete semantics cannot produce Proof v0.2."
+    },
+    "attestation": {
+      "status": "NOT_PRODUCED",
+      "note": "No eligible Proof exists to attest."
+    },
+    "runtimeCredential": {
+      "status": "NOT_PRODUCED",
+      "note": "No eligible authorization artifact exists for the runtime layer."
+    }
+  },
+  "explanation": "Required semantic evidence is not established. HTTP 200 does not change the fail-closed application decision."
+}

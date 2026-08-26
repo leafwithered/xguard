@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:xguard:schema:authorization-proof:v0.2",
+  "title": "XGuard Authorization Proof and Proof Package v0.2",
+  "description": "REFERENCE LOGICAL logical JSON representations of xguard-authorization-proof-v0.2 and xguard-authorization-proof-package-v0.2. The tagged union distinguishes the proof identity object from its complete carrier. This schema validates shape only; it cannot recompute canonical bytes, fingerprints, Manifest-to-IR compilation, graph construction, containment, trusted Registry resolution, or authorization PASS. It does not replace or redefine the version-pinned canonical wire and cryptographic encoding.",
+  "type": "object",
+  "required": [],
+  "properties": {
+    "proofType": {}, "canonicalization": {}, "hashAlgorithm": {}, "protocols": {}, "fingerprints": {}, "authorizationProofFingerprint": {},
+    "packageType": {}, "proof": {}, "proposedExecution": {}, "authorizationManifest": {}, "invariantIR": {}, "semanticTargetBinding": {}, "consequenceGraph": {}, "evaluationContext": {}, "containmentResult": {}
+  },
+  "additionalProperties": false,
+  "oneOf": [
+    { "$ref": "#/$defs/AuthorizationProofV02" },
+    { "$ref": "#/$defs/AuthorizationProofPackageV02" }
+  ],
+  "$defs": {
+    "ProtocolMap": {
+      "type": "object",
+      "required": ["proposedExecution", "authorizationManifest", "invariantIR", "consequenceGraph", "evaluationContext", "containmentResult", "semanticTargetRegistry", "semanticTargetBinding", "semanticCompilerProfile", "semanticAdapter"],
+      "properties": {
+        "proposedExecution": { "const": "xguard-proposed-execution-v0.1" },
+        "authorizationManifest": { "const": "xguard-authorization-manifest-v0.3" },
+        "invariantIR": { "const": "xguard-invariant-ir-v0.3" },
+        "consequenceGraph": { "const": "xguard-consequence-graph-v1" },
+        "evaluationContext": { "const": "xguard-containment-context-v0.1" },
+        "containmentResult": { "const": "xguard-containment-result-v0.3" },
+        "semanticTargetRegistry": { "const": "xguard-semantic-target-registry-v0.1" },
+        "semanticTargetBinding": { "const": "xguard-semantic-target-binding-v0.1" },
+        "semanticCompilerProfile": { "const": "xguard-proof-semantic-compiler-erc20-transfer-exact-v0.1" },
+        "semanticAdapter": { "const": "ERC20_TRANSFER_EXACT_V01" }
+      },
+      "additionalProperties": false
+    },
+    "Fingerprints": {
+      "type": "object",
+      "required": ["executionFingerprint", "manifestFingerprint", "irFingerprint", "graphFingerprint", "contextFingerprint", "containmentFingerprint", "semanticTargetRegistryFingerprint", "semanticTargetBindingFingerprint"],
+      "properties": {
+        "executionFingerprint": { "$ref": "common.schema.json#/$defs/Fingerprint" },
+        "manifestFingerprint": { "$ref": "common.schema.json#/$defs/Fingerprint" },
+        "irFingerprint": { "$ref": "common.schema.json#/$defs/Fingerprint" },
+        "graphFingerprint": { "$ref": "common.schema.json#/$defs/Fingerprint" },
+        "contextFingerprint": { "$ref": "common.schema.json#/$defs/Fingerprint" },
+        "containmentFingerprint": { "$ref": "common.schema.json#/$defs/Fingerprint" },
+        "semanticTargetRegistryFingerprint": { "$ref": "common.schema.json#/$defs/Fingerprint" },
+        "semanticTargetBindingFingerprint": { "$ref": "common.schema.json#/$defs/Fingerprint" }
+      },
+      "additionalProperties": false
+    },
+    "AuthorizationProofV02": {
+      "type": "object",
+      "required": ["proofType", "canonicalization", "hashAlgorithm", "protocols", "fingerprints", "authorizationProofFingerprint"],
+      "properties": {
+        "proofType": { "const": "xguard-authorization-proof-v0.2" },
+        "canonicalization": { "const": "xguard-authz-c14n-v1" },
+        "hashAlgorithm": { "const": "SHA-256" },
+        "protocols": { "$ref": "#/$defs/ProtocolMap" },
+        "fingerprints": { "$ref": "#/$defs/Fingerprints" },
+        "authorizationProofFingerprint": { "$ref": "common.schema.json#/$defs/Fingerprint" }
+      },
+      "additionalProperties": false
+    },
+    "TransactionProvenance": {
+      "type": "object",
+      "required": ["source", "provider", "certainty", "stateContext", "chainId", "observedAt", "status", "uncertaintyReasons"],
+      "properties": {
+        "source": { "const": "TRANSACTION_ENVELOPE" }, "provider": { "const": "CALLER_INPUT" }, "certainty": { "const": "EXACT_STATIC" }, "stateContext": { "const": "PROPOSED_TRANSACTION" },
+        "chainId": { "$ref": "common.schema.json#/$defs/XLayerChainId" }, "observedAt": { "type": "null" }, "status": { "const": "PROPOSED" }, "uncertaintyReasons": { "type": "array", "maxItems": 0 }
+      },
+      "additionalProperties": false
+    },
+    "AdapterProvenance": {
+      "type": "object",
+      "required": ["source", "provider", "certainty", "stateContext", "chainId", "observedAt", "status", "uncertaintyReasons"],
+      "properties": {
+        "source": { "const": "DETERMINISTIC_CALLDATA" }, "provider": { "const": "XGUARD_DECODER" }, "certainty": { "const": "EXACT_STATIC" }, "stateContext": { "const": "PROPOSED_TRANSACTION" },
+        "chainId": { "$ref": "common.schema.json#/$defs/XLayerChainId" }, "observedAt": { "type": "null" }, "status": { "const": "DECODED" }, "uncertaintyReasons": { "type": "array", "maxItems": 0 }
+      },
+      "additionalProperties": false
+    },
+    "TransactionNode": {
+      "type": "object",
+      "required": ["id", "parentId", "order", "type", "provenance", "chainId", "network", "sender", "target", "selector", "nativeValueWei", "preflight"],
+      "properties": {
+        "id": { "const": "node-000" }, "parentId": { "type": "null" }, "order": { "const": 0 }, "type": { "const": "TRANSACTION" }, "provenance": { "type": "array", "minItems": 1, "maxItems": 1, "items": { "$ref": "#/$defs/TransactionProvenance" } },
+        "chainId": { "$ref": "common.schema.json#/$defs/XLayerChainId" }, "network": { "enum": ["XLAYER_TESTNET", "XLAYER_MAINNET"] },
+        "sender": { "$ref": "common.schema.json#/$defs/Address" }, "target": { "$ref": "common.schema.json#/$defs/Address" },
+        "selector": { "const": "0xa9059cbb" }, "nativeValueWei": { "const": "0" }, "preflight": { "type": "null" }
+      },
+      "additionalProperties": false
+    },
+    "ExternalCallNode": {
+      "type": "object",
+      "required": ["id", "parentId", "order", "type", "provenance", "method", "action", "target"],
+      "properties": {
+        "id": { "const": "node-001" }, "parentId": { "const": "node-000" }, "order": { "const": 1 }, "type": { "const": "EXTERNAL_CALL" }, "provenance": { "type": "array", "minItems": 1, "maxItems": 1, "items": { "$ref": "#/$defs/AdapterProvenance" } },
+        "method": { "const": "transfer(address,uint256)" }, "action": { "const": "ERC20 Transfer" }, "target": { "$ref": "common.schema.json#/$defs/Address" }
+      },
+      "additionalProperties": false
+    },
+    "TransferAsset": {
+      "type": "object",
+      "required": ["assetType", "address", "standard", "tokenId"],
+      "properties": { "assetType": { "const": "TOKEN" }, "address": { "$ref": "common.schema.json#/$defs/Address" }, "standard": { "const": "ERC20" }, "tokenId": { "type": "null" } },
+      "additionalProperties": false
+    },
+    "TransferAmount": {
+      "type": "object",
+      "required": ["value", "relation", "source"],
+      "properties": { "value": { "$ref": "common.schema.json#/$defs/Uint256String" }, "relation": { "const": "EXACT" }, "source": { "const": "CALLDATA" } },
+      "additionalProperties": false
+    },
+    "AssetOutflowNode": {
+      "type": "object",
+      "required": ["id", "parentId", "order", "type", "provenance", "asset", "amount", "from", "to", "semanticRole"],
+      "properties": {
+        "id": { "const": "node-002" }, "parentId": { "const": "node-001" }, "order": { "const": 2 }, "type": { "const": "ASSET_OUTFLOW" }, "provenance": { "type": "array", "minItems": 1, "maxItems": 1, "items": { "$ref": "#/$defs/AdapterProvenance" } },
+        "asset": { "$ref": "#/$defs/TransferAsset" }, "amount": { "$ref": "#/$defs/TransferAmount" }, "from": { "$ref": "common.schema.json#/$defs/Address" }, "to": { "$ref": "common.schema.json#/$defs/Address" }, "semanticRole": { "const": "TRANSFER" }
+      },
+      "additionalProperties": false
+    },
+    "RecipientEffectNode": {
+      "type": "object",
+      "required": ["id", "parentId", "order", "type", "provenance", "recipient", "recipientRole", "effect"],
+      "properties": {
+        "id": { "const": "node-003" }, "parentId": { "const": "node-001" }, "order": { "const": 3 }, "type": { "const": "RECIPIENT_EFFECT" }, "provenance": { "type": "array", "minItems": 1, "maxItems": 1, "items": { "$ref": "#/$defs/AdapterProvenance" } },
+        "recipient": { "$ref": "common.schema.json#/$defs/Address" }, "recipientRole": { "const": "EXPLICIT" }, "effect": { "const": "RECEIVES_ASSET" }
+      },
+      "additionalProperties": false
+    },
+    "ConsequenceGraph": {
+      "description": "REFERENCE LOGICAL logical graph carrier restricted to the version-pinned Proof v0.2 ERC20_TRANSFER_EXACT_V01 profile: TRANSACTION, EXTERNAL_CALL, ASSET_OUTFLOW, and RECIPIENT_EFFECT nodes. Deterministic IDs, parent topology, ordering, provenance, network/chain agreement, and equality with independent compilation remain verifier obligations.",
+      "type": "object",
+      "required": ["graphType", "chainId", "network", "rootNodeId", "nodes"],
+      "properties": {
+        "graphType": { "const": "xguard-consequence-graph-v1" },
+        "chainId": { "$ref": "common.schema.json#/$defs/XLayerChainId" },
+        "network": { "enum": ["XLAYER_TESTNET", "XLAYER_MAINNET"] },
+        "rootNodeId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "nodes": { "type": "array", "minItems": 4, "maxItems": 4, "prefixItems": [{ "$ref": "#/$defs/TransactionNode" }, { "$ref": "#/$defs/ExternalCallNode" }, { "$ref": "#/$defs/AssetOutflowNode" }, { "$ref": "#/$defs/RecipientEffectNode" }], "items": false }
+      },
+      "additionalProperties": false
+    },
+    "ContainmentReason": { "enum": ["EXPLICIT_MATCH", "EXPLICIT_MISMATCH", "MISSING_CONTEXT", "CONTEXT_GRAPH_MISMATCH", "INVALID_GRAPH", "ACTION_MATCH", "ACTION_MISMATCH", "SEMANTIC_COVERAGE_INCOMPLETE", "ROOT_TARGET_ALLOWED", "ROOT_TARGET_NOT_ALLOWED", "ROOT_TARGET_UNRESOLVED", "NESTED_TARGET_NOT_CONSTRAINED", "NESTED_TARGETS_ALLOWED", "NESTED_TARGET_NOT_ALLOWED", "NESTED_TARGET_UNRESOLVED", "RECIPIENTS_ALLOWED", "RECIPIENT_NOT_ALLOWED", "RECIPIENT_UNRESOLVED", "CLOSED_ASSET_SCOPE_SATISFIED", "UNAUTHORIZED_ASSET_OUTFLOW", "ACCOUNT_ATTRIBUTION_UNRESOLVED", "ASSET_IDENTITY_UNRESOLVED", "OUTFLOW_WITHIN_MAXIMUM", "OUTFLOW_EXCEEDS_MAXIMUM", "OUTFLOW_AMOUNT_UNRESOLVED", "REQUIRED_INFLOW_ESTABLISHED", "REQUIRED_INFLOW_NOT_MET", "REQUIRED_INFLOW_UNRESOLVED", "NO_FORBIDDEN_OUTFLOW", "FORBIDDEN_OUTFLOW_PRESENT", "NO_APPROVAL_CHANGE", "APPROVAL_CHANGE_FORBIDDEN", "APPROVAL_REVOKE_ALLOWED", "APPROVAL_SCOPE_ALLOWED", "UNAUTHORIZED_APPROVAL_SCOPE", "APPROVAL_SCOPE_UNRESOLVED", "NO_OPERATOR_PERMISSION", "OPERATOR_PERMISSION_FORBIDDEN", "OPERATOR_REVOKE_ALLOWED", "OPERATOR_SCOPE_ALLOWED", "UNAUTHORIZED_OPERATOR", "OPERATOR_SCOPE_UNRESOLVED", "VALIDITY_SATISFIED", "VALIDITY_NOT_SATISFIED", "EVALUATION_TIME_MISSING", "UNKNOWN_EFFECT_PRESENT", "NO_UNKNOWN_EFFECT", "PROVIDER_OBSERVATION_NOT_RUNTIME_GUARANTEE", "PERMISSION_OWNER_UNRESOLVED", "UNAUTHORIZED_APPROVAL_OWNER", "UNAUTHORIZED_OPERATOR_OWNER"] },
+    "EvidenceReference": {
+      "type": "object",
+      "required": ["nodeId", "provenanceIndex", "source", "certainty"],
+      "properties": { "nodeId": { "type": "string", "pattern": "^node-[0-9]{3}$" }, "provenanceIndex": { "type": "integer", "minimum": 0, "maximum": 7 }, "source": { "enum": ["TRANSACTION_ENVELOPE", "DETERMINISTIC_CALLDATA", "RPC_PREFLIGHT", "PROVIDER_SIMULATION"] }, "certainty": { "enum": ["EXACT_STATIC", "BOUNDED_STATIC", "PARTIAL_STATIC", "RPC_OBSERVED", "PROVIDER_OBSERVED", "UNKNOWN"] } },
+      "additionalProperties": false
+    },
+    "Finding": {
+      "type": "object",
+      "required": ["invariantId", "invariantType", "result", "reasonCode", "graphNodeIds", "evidence", "authorizedValue", "observedValue", "unknownDisposition"],
+      "properties": {
+        "invariantId": { "$ref": "invariant-ir.schema.json#/$defs/Id" }, "invariantType": { "$ref": "invariant-ir.schema.json#/$defs/InvariantType" }, "result": { "$ref": "common.schema.json#/$defs/Decision" }, "reasonCode": { "$ref": "#/$defs/ContainmentReason" },
+        "graphNodeIds": { "type": "array", "maxItems": 256, "uniqueItems": true, "items": { "type": "string", "pattern": "^node-[0-9]{3}$" } }, "evidence": { "type": "array", "maxItems": 2048, "items": { "$ref": "#/$defs/EvidenceReference" } },
+        "authorizedValue": { "type": ["string", "null"] }, "observedValue": { "type": ["string", "null"] }, "unknownDisposition": { "enum": ["DENY", "REQUIRE_REVIEW", null] }
+      },
+      "additionalProperties": false
+    },
+    "ContainmentResult": {
+      "description": "Logical top-level version-pinned containment result. Schema validation cannot establish equality with independently recomputed containment.",
+      "type": "object",
+      "required": ["resultType", "irType", "graphType", "authorizationId", "semanticResult", "unknownDisposition", "evaluationContext", "findings"],
+      "properties": {
+        "resultType": { "const": "xguard-containment-result-v0.3" },
+        "irType": { "const": "xguard-invariant-ir-v0.3" },
+        "graphType": { "const": "xguard-consequence-graph-v1" },
+        "authorizationId": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "semanticResult": { "$ref": "common.schema.json#/$defs/Decision" },
+        "unknownDisposition": { "enum": ["DENY", "REQUIRE_REVIEW", null] },
+        "evaluationContext": { "$ref": "evaluation-context.schema.json" },
+        "findings": { "type": "array", "minItems": 1, "maxItems": 72, "items": { "$ref": "#/$defs/Finding" } }
+      },
+      "additionalProperties": false
+    },
+    "AuthorizationProofPackageV02": {
+      "type": "object",
+      "required": ["packageType", "proof", "proposedExecution", "authorizationManifest", "invariantIR", "semanticTargetBinding", "consequenceGraph", "evaluationContext", "containmentResult"],
+      "properties": {
+        "packageType": { "const": "xguard-authorization-proof-package-v0.2" },
+        "proof": { "$ref": "#/$defs/AuthorizationProofV02" },
+        "proposedExecution": { "$ref": "proposed-execution.schema.json" },
+        "authorizationManifest": { "$ref": "authorization-manifest.schema.json" },
+        "invariantIR": { "$ref": "invariant-ir.schema.json" },
+        "semanticTargetBinding": {
+          "type": "object",
+          "description": "Minimal public binding shape required by this Proof package. Registry governance and registry-entry publication remain outside this schema.",
+          "required": ["bindingType", "chainId", "target", "runtimeCodeHash", "adapterId", "adapterVersion", "bindingMode"],
+          "properties": {
+            "bindingType": { "const": "xguard-semantic-target-binding-v0.1" },
+            "chainId": { "$ref": "common.schema.json#/$defs/XLayerChainId" },
+            "target": { "$ref": "common.schema.json#/$defs/Address" },
+            "runtimeCodeHash": { "$ref": "common.schema.json#/$defs/Hex32" },
+            "adapterId": { "const": "ERC20_TRANSFER_EXACT_V01" },
+            "adapterVersion": { "const": "0.1" },
+            "bindingMode": { "const": "EXACT_RUNTIME_CODE_HASH" }
+          },
+          "additionalProperties": false
+        },
+        "consequenceGraph": { "$ref": "#/$defs/ConsequenceGraph" },
+        "evaluationContext": { "$ref": "evaluation-context.schema.json" },
+        "containmentResult": { "$ref": "#/$defs/ContainmentResult" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "examples": [{
+    "proofType": "xguard-authorization-proof-v0.2",
+    "canonicalization": "xguard-authz-c14n-v1",
+    "hashAlgorithm": "SHA-256",
+    "protocols": {
+      "proposedExecution": "xguard-proposed-execution-v0.1", "authorizationManifest": "xguard-authorization-manifest-v0.3", "invariantIR": "xguard-invariant-ir-v0.3", "consequenceGraph": "xguard-consequence-graph-v1", "evaluationContext": "xguard-containment-context-v0.1", "containmentResult": "xguard-containment-result-v0.3", "semanticTargetRegistry": "xguard-semantic-target-registry-v0.1", "semanticTargetBinding": "xguard-semantic-target-binding-v0.1", "semanticCompilerProfile": "xguard-proof-semantic-compiler-erc20-transfer-exact-v0.1", "semanticAdapter": "ERC20_TRANSFER_EXACT_V01"
+    },
+    "fingerprints": {
+      "executionFingerprint": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "manifestFingerprint": "sha256:f9a6633f73c1c5f5adceded1dbaf868335d75e021c3654ebebfa78a4a625a46c",
+      "irFingerprint": "sha256:d8b666750e8085cdb5b1f63af85e96600e1941c892c33c7c7e0349c9adab25fd",
+      "graphFingerprint": "sha256:85b89ac8a77c4587c769a910a06c971112a8a6d090e2a0dc26cec8aec9e3c1a2",
+      "contextFingerprint": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "containmentFingerprint": "sha256:ed78082d53c129ab49bc1fcf26abf10e2c194fb775ff0b5e60b3da84de46143a",
+      "semanticTargetRegistryFingerprint": "sha256:2678dea1bc75c025f83a56c82f245ce61a88c31273f2654380c21b6fcfeeb9ec",
+      "semanticTargetBindingFingerprint": "sha256:bc667eae082c8a28909b5ef23716c163cb526fa1ace2a961abcfd5ed03f6ee0b"
+    },
+    "authorizationProofFingerprint": "sha256:c1bc881f1b85dc8b041eff5857bd48a6fadfec2ba40d9e1880224bdb060d0333"
+  }],
+  "x-xguard-example-note": "NON-CRYPTOGRAPHIC REFERENCE EXAMPLE. Published current reference fingerprints are retained where available; repeated a/b digests are conspicuous placeholders. The mixed object is for structural validation only and must not be treated as a valid proof vector."
+}

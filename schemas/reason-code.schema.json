@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:xguard:schema:reason-code:v0.1",
+  "title": "XGuard Machine-Readable Reason Code",
+  "description": "REFERENCE LOGICAL representation plus PRE-PRODUCTION interface vocabulary. The root value is intentionally a scalar string, so object-only required/properties/additionalProperties keywords do not apply. The namespace is extensible and x-xguard-known-values is informative, not a newly version-pinned enum. Unknown codes must be preserved and handled fail-closed; they must never be mapped to PASS or VALID merely because this pattern accepts them.",
+  "type": "string",
+  "pattern": "^[A-Z][A-Z0-9_]{0,127}$",
+  "x-xguard-known-values": [
+    "VALID", "INVALID_PROTOCOL", "INVALID_PACKAGE", "INVALID_TRUSTED_REGISTRY", "INVALID_EXECUTION", "INVALID_MANIFEST", "INVALID_IR", "INVALID_TARGET_BINDING", "SEMANTIC_TARGET_UNSUPPORTED", "TARGET_BINDING_MISMATCH", "SEMANTIC_COMPILATION_UNDETERMINED", "INVALID_GRAPH", "INVALID_CONTEXT", "INVALID_CONTAINMENT", "MANIFEST_IR_MISMATCH", "EXECUTION_GRAPH_MISMATCH", "CONTAINMENT_RESULT_MISMATCH", "CONTAINMENT_UNDETERMINED", "CONTAINMENT_VIOLATION", "COMPONENT_FINGERPRINT_MISMATCH", "PROOF_FINGERPRINT_MISMATCH", "INVALID_ATTESTATION_PACKAGE", "INVALID_ATTESTATION_PROTOCOL", "INVALID_ATTESTATION_PAYLOAD", "INVALID_VERIFICATION_CONTEXT", "INVALID_PAYLOAD_FINGERPRINT", "INVALID_SIGNATURE_FORMAT", "SIGNATURE_VERIFICATION_FAILED", "INVALID_TRUSTED_KEY_SET", "PROOF_INVALID", "PROOF_NOT_PASS", "UNTRUSTED_ISSUER", "UNKNOWN_KEY", "KEY_ID_MISMATCH", "KEY_ALGORITHM_MISMATCH", "KEY_ENVIRONMENT_MISMATCH", "KEY_NOT_YET_VALID", "KEY_EXPIRED", "KEY_REVOKED", "ATTESTATION_NOT_YET_VALID", "ATTESTATION_EXPIRED", "ATTESTATION_LIFETIME_EXCEEDED", "PROOF_TOO_OLD_AT_ISSUANCE", "AUTHORIZATION_NOT_YET_VALID", "AUTHORIZATION_EXPIRED", "UNSUPPORTED_ALGORITHM"
+  ],
+  "examples": ["VALID", "CONTAINMENT_UNDETERMINED"],
+  "x-xguard-example-note": "NON-CRYPTOGRAPHIC REFERENCE EXAMPLES. These strings demonstrate syntax and do not report an actual verification result."
+}

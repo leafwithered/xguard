@@ -1,0 +1,31 @@
+{
+  "interfaceVersion": "xguard-api-sdk-spec-v0.1-draft",
+  "status": "VALID",
+  "containment": "PASS",
+  "profile": "ERC20_TRANSFER_EXACT_V01",
+  "reasonCode": "VALID",
+  "component": null,
+  "path": null,
+  "protocolVersions": {
+    "proposedExecution": "xguard-proposed-execution-v0.1",
+    "authorizationManifest": "xguard-authorization-manifest-v0.3",
+    "invariantIR": "xguard-invariant-ir-v0.3",
+    "consequenceGraph": "xguard-consequence-graph-v1",
+    "evaluationContext": "xguard-containment-context-v0.1",
+    "containmentResult": "xguard-containment-result-v0.3",
+    "semanticTargetRegistry": "xguard-semantic-target-registry-v0.1",
+    "semanticTargetBinding": "xguard-semantic-target-binding-v0.1",
+    "semanticCompilerProfile": "xguard-proof-semantic-compiler-erc20-transfer-exact-v0.1",
+    "semanticAdapter": "ERC20_TRANSFER_EXACT_V01",
+    "authorizationProof": "xguard-authorization-proof-v0.2",
+    "authorizationAttestation": "xguard-authorization-attestation-v0.2",
+    "runtimeCredential": "xguard-safe-runtime-credential-v0.2"
+  },
+  "fingerprints": {
+    "authorizationProofFingerprint": "sha256:c1bc881f1b85dc8b041eff5857bd48a6fadfec2ba40d9e1880224bdb060d0333",
+    "authorizationAttestationPayloadFingerprint": "sha256:4c18629e0ea9c10d48ee9af62c95b66d4cee48125a9b6f6a27fd0131b40ded51",
+    "semanticTargetRegistryFingerprint": "sha256:2678dea1bc75c025f83a56c82f245ce61a88c31273f2654380c21b6fcfeeb9ec",
+    "semanticTargetBindingFingerprint": "sha256:bc667eae082c8a28909b5ef23716c163cb526fa1ace2a961abcfd5ed03f6ee0b"
+  },
+  "explanation": "The exact bounded artifact verified under caller-selected trust inputs. This is not a global transaction-safety claim."
+}

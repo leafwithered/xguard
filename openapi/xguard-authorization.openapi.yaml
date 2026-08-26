@@ -1,0 +1,1235 @@
+{
+  "openapi": "3.1.0",
+  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+  "info": {
+    "title": "XGuard Authorization Reference Interface",
+    "version": "0.1.0-draft",
+    "description": "PRE-PRODUCTION REFERENCE INTERFACE SPECIFICATION. This document describes a proposed, unimplemented reference interface over current reference authorization artifacts. It is not a production hosted API, production SLA, audit result, security certification, or production-ready SDK. No server, authentication system, key custody, signing service, wallet connection, transaction broadcast, or state mutation is declared.\n\nAuthorization containment uses PASS, VIOLATION, and UNDETERMINED. PASS is bounded to the exact supported XGuard semantic domain and explicit trust inputs; it is not a claim that a real-world transaction is globally safe or will execute successfully. UNDETERMINED must fail closed, and unsupported semantics must never default to safe. Allowed call does not imply allowed outcome.\n\nHTTP 2xx means only that the reference operation completed. Clients must inspect the JSON decision or verification status. Proof and Attestation verification use VALID, INVALID, or UNSUPPORTED at the interface layer; containment VIOLATION and UNDETERMINED remain separately visible and can never produce VALID.\n\nInterface/API versions and protocol object versions are independent. Unknown or unsupported security-critical object, profile, enum, or version identities must fail closed as unsupported or non-valid; they must never be silently reinterpreted, downgraded, or mapped to PASS. Additive response fields are compatible only for consumers that ignore unknown top-level response fields while strictly validating security-relevant versioned objects. Removing or renaming a field, changing validation or reason-code meaning, or widening an accepted profile requires a new declared interface version.\n\nThe current draft defines no request/correlation identifier, idempotency key, retry guarantee, availability guarantee, or response-byte determinism. Semantic recomputation is deterministic only for the same complete normalized artifacts, explicit trust inputs, profile, and evaluation/verification time. The version-pinned direct-transfer proof profile is state-independent; this interface does not claim state-dependent authorization."
+  },
+  "x-xguard-classification": "PRE-PRODUCTION SPECIFICATION",
+  "x-xguard-document-encoding": "JSON syntax, valid YAML 1.2",
+  "x-xguard-source-files": [
+    "docs/API_SDK_SPECIFICATION.md",
+    "docs/AUTHORIZATION_MANIFEST_IR_SPECIFICATION.md",
+    "docs/PROOF_CARRYING_AUTHORIZATION_SPECIFICATION.md"
+  ],
+  "tags": [
+    {
+      "name": "Authorization",
+      "description": "Reference-only construction of a bounded authorization decision and, only for exact PASS, a reproducible Proof artifact. This operation does not issue an Attestation or Runtime Credential."
+    },
+    {
+      "name": "Verification",
+      "description": "Reference-only verification of Proof v0.2 or Attestation v0.2 with caller-selected external trust inputs. Runtime Credential verification is a separate version-pinned unimplemented future boundary and is not invented here."
+    }
+  ],
+  "paths": {
+    "/authorize": {
+      "post": {
+        "tags": ["Authorization"],
+        "summary": "Evaluate bounded authorization artifacts",
+        "description": "Validates complete versioned inputs, recompiles Manifest v0.3 to IR v0.3, resolves the caller-selected trusted Target Registry v0.1, compiles the exact supported semantic graph, and recomputes Containment v0.3. A completed HTTP response can contain PASS, VIOLATION, or UNDETERMINED. Only exact PASS is Proof-eligible.\n\nWallet identity is expressed by proposedExecution.from, authorizationManifest.subject, and evaluationContext.subject. Safe-specific transaction, nonce, domain, target-code, signer, and runtime fields belong to the separate Runtime Credential reference path and are intentionally not inputs to this Proof operation. The documented profile uses no RPC, provider, balance, allowance, storage, post-state, or mutable chain-state reference. No omitted authority is inferred.",
+        "operationId": "authorizeReferenceArtifacts",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/AuthorizeRequestBody"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/AuthorizeCompleted"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "413": {
+            "$ref": "#/components/responses/PackageTooLarge"
+          },
+          "422": {
+            "$ref": "#/components/responses/IncoherentProfile"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/TrustProfileUnavailable"
+          }
+        }
+      }
+    },
+    "/verify": {
+      "post": {
+        "tags": ["Verification"],
+        "summary": "Verify an Authorization Proof or Attestation package",
+        "description": "Rebuilds and verifies an Authorization Proof Package v0.2 or Authorization Attestation Package v0.2 under caller-selected external trust inputs. VALID means only that the exact bounded profile and artifacts verify under those inputs; it does not mean SAFE, EXECUTABLE, FINAL, CURRENT_CHAIN_STATE_CONFIRMED, AUTHORIZED_FOR_REPLAY, or globally secure.\n\nThe exact interface status set is VALID, INVALID, and UNSUPPORTED. If recomputed containment is VIOLATION or UNDETERMINED, the response is non-VALID and preserves that containment value and its stable reason code. HTTP 200 is not VALID and is never authorization PASS.",
+        "operationId": "verifyAuthorizationPackage",
+        "requestBody": {
+          "$ref": "#/components/requestBodies/VerifyRequestBody"
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/VerifyCompleted"
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "413": {
+            "$ref": "#/components/responses/PackageTooLarge"
+          },
+          "422": {
+            "$ref": "#/components/responses/IncoherentProfile"
+          },
+          "429": {
+            "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/TrustProfileUnavailable"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "requestBodies": {
+      "AuthorizeRequestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/AuthorizeRequest"
+            }
+          }
+        }
+      },
+      "VerifyRequestBody": {
+        "required": true,
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/VerifyRequest"
+            }
+          }
+        }
+      }
+    },
+    "responses": {
+      "AuthorizeCompleted": {
+        "description": "Authorization evaluation completed. HTTP 200 is transport success only; inspect decision. UNDETERMINED must fail closed.",
+        "headers": {
+          "Cache-Control": {
+            "description": "A reference HTTP wrapper must disable response caching.",
+            "schema": {
+              "type": "string",
+              "const": "no-store"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/AuthorizeResponse"
+            },
+            "examples": {
+              "pass": {
+                "summary": "PASS with a pre-production Proof reference",
+                "description": "The fingerprints are from the pre-production reference fixture; package bytes are not duplicated here.",
+                "value": {
+                  "interfaceVersion": "xguard-api-sdk-spec-v0.1-draft",
+                  "decision": "PASS",
+                  "profile": "ERC20_TRANSFER_EXACT_V01",
+                  "reasonCodes": [],
+                  "protocolVersions": {
+                    "proposedExecution": "xguard-proposed-execution-v0.1",
+                    "authorizationManifest": "xguard-authorization-manifest-v0.3",
+                    "invariantIR": "xguard-invariant-ir-v0.3",
+                    "consequenceGraph": "xguard-consequence-graph-v1",
+                    "evaluationContext": "xguard-containment-context-v0.1",
+                    "containmentResult": "xguard-containment-result-v0.3",
+                    "semanticTargetRegistry": "xguard-semantic-target-registry-v0.1",
+                    "semanticTargetBinding": "xguard-semantic-target-binding-v0.1",
+                    "semanticCompilerProfile": "xguard-proof-semantic-compiler-erc20-transfer-exact-v0.1",
+                    "semanticAdapter": "ERC20_TRANSFER_EXACT_V01",
+                    "authorizationProof": "xguard-authorization-proof-v0.2",
+                    "authorizationAttestation": "xguard-authorization-attestation-v0.2",
+                    "runtimeCredential": "xguard-safe-runtime-credential-v0.2"
+                  },
+                  "evidence": {
+                    "containment": "PASS",
+                    "semanticTargetRegistryFingerprint": "sha256:2678dea1bc75c025f83a56c82f245ce61a88c31273f2654380c21b6fcfeeb9ec",
+                    "semanticTargetBindingFingerprint": "sha256:bc667eae082c8a28909b5ef23716c163cb526fa1ace2a961abcfd5ed03f6ee0b"
+                  },
+                  "artifacts": {
+                    "proof": {
+                      "status": "REFERENCE",
+                      "reference": {
+                        "proofType": "xguard-authorization-proof-v0.2",
+                        "packageType": "xguard-authorization-proof-package-v0.2",
+                        "authorizationProofFingerprint": "sha256:c1bc881f1b85dc8b041eff5857bd48a6fadfec2ba40d9e1880224bdb060d0333"
+                      },
+                      "note": "PRE-PRODUCTION REFERENCE FIXTURE"
+                    },
+                    "attestation": {
+                      "status": "NOT_PRODUCED",
+                      "note": "The reference authorize operation does not sign or issue Attestations."
+                    },
+                    "runtimeCredential": {
+                      "status": "NOT_PRODUCED",
+                      "note": "Runtime Credential issuance is a separate Safe-specific unimplemented future boundary."
+                    }
+                  },
+                  "explanation": "Exact bounded containment recomputed to PASS under the supplied Target Registry. PASS is not a global safety or execution claim."
+                }
+              },
+              "violation": {
+                "summary": "VIOLATION blocks Proof creation",
+                "description": "NON-CRYPTOGRAPHIC REFERENCE EXAMPLE. No hash or signature is asserted.",
+                "value": {
+                  "interfaceVersion": "xguard-api-sdk-spec-v0.1-draft",
+                  "decision": "VIOLATION",
+                  "profile": "ERC20_TRANSFER_EXACT_V01",
+                  "reasonCodes": ["CONTAINMENT_VIOLATION"],
+                  "protocolVersions": {
+                    "proposedExecution": "xguard-proposed-execution-v0.1",
+                    "authorizationManifest": "xguard-authorization-manifest-v0.3",
+                    "invariantIR": "xguard-invariant-ir-v0.3",
+                    "consequenceGraph": "xguard-consequence-graph-v1",
+                    "evaluationContext": "xguard-containment-context-v0.1",
+                    "containmentResult": "xguard-containment-result-v0.3",
+                    "semanticTargetRegistry": "xguard-semantic-target-registry-v0.1",
+                    "semanticTargetBinding": "xguard-semantic-target-binding-v0.1",
+                    "semanticCompilerProfile": "xguard-proof-semantic-compiler-erc20-transfer-exact-v0.1",
+                    "semanticAdapter": "ERC20_TRANSFER_EXACT_V01",
+                    "authorizationProof": "xguard-authorization-proof-v0.2",
+                    "authorizationAttestation": "xguard-authorization-attestation-v0.2",
+                    "runtimeCredential": "xguard-safe-runtime-credential-v0.2"
+                  },
+                  "evidence": {
+                    "containment": "VIOLATION",
+                    "semanticTargetRegistryFingerprint": null,
+                    "semanticTargetBindingFingerprint": null
+                  },
+                  "artifacts": {
+                    "proof": {
+                      "status": "NOT_PRODUCED",
+                      "note": "Proof v0.2 is PASS-only."
+                    },
+                    "attestation": {
+                      "status": "NOT_PRODUCED",
+                      "note": "No eligible Proof exists to attest."
+                    },
+                    "runtimeCredential": {
+                      "status": "NOT_PRODUCED",
+                      "note": "No eligible authorization artifact exists for the runtime layer."
+                    }
+                  },
+                  "explanation": "A modeled consequence exceeds explicit Manifest authority. The application must refuse the action."
+                }
+              },
+              "undetermined": {
+                "summary": "UNDETERMINED remains fail-closed even with HTTP 200",
+                "description": "NON-CRYPTOGRAPHIC REFERENCE EXAMPLE. No hash or signature is asserted.",
+                "value": {
+                  "interfaceVersion": "xguard-api-sdk-spec-v0.1-draft",
+                  "decision": "UNDETERMINED",
+                  "profile": "ERC20_TRANSFER_EXACT_V01",
+                  "reasonCodes": ["CONTAINMENT_UNDETERMINED"],
+                  "protocolVersions": {
+                    "proposedExecution": "xguard-proposed-execution-v0.1",
+                    "authorizationManifest": "xguard-authorization-manifest-v0.3",
+                    "invariantIR": "xguard-invariant-ir-v0.3",
+                    "consequenceGraph": "xguard-consequence-graph-v1",
+                    "evaluationContext": "xguard-containment-context-v0.1",
+                    "containmentResult": "xguard-containment-result-v0.3",
+                    "semanticTargetRegistry": "xguard-semantic-target-registry-v0.1",
+                    "semanticTargetBinding": "xguard-semantic-target-binding-v0.1",
+                    "semanticCompilerProfile": "xguard-proof-semantic-compiler-erc20-transfer-exact-v0.1",
+                    "semanticAdapter": "ERC20_TRANSFER_EXACT_V01",
+                    "authorizationProof": "xguard-authorization-proof-v0.2",
+                    "authorizationAttestation": "xguard-authorization-attestation-v0.2",
+                    "runtimeCredential": "xguard-safe-runtime-credential-v0.2"
+                  },
+                  "evidence": {
+                    "containment": "UNDETERMINED",
+                    "semanticTargetRegistryFingerprint": null,
+                    "semanticTargetBindingFingerprint": null
+                  },
+                  "artifacts": {
+                    "proof": {
+                      "status": "NOT_PRODUCED",
+                      "note": "Unknown or incomplete semantics cannot produce Proof v0.2."
+                    },
+                    "attestation": {
+                      "status": "NOT_PRODUCED",
+                      "note": "No eligible Proof exists to attest."
+                    },
+                    "runtimeCredential": {
+                      "status": "NOT_PRODUCED",
+                      "note": "No eligible authorization artifact exists for the runtime layer."
+                    }
+                  },
+                  "explanation": "Required semantic evidence is not established. HTTP 200 does not change the fail-closed application decision."
+                }
+              }
+            }
+          }
+        }
+      },
+      "VerifyCompleted": {
+        "description": "Verification completed. HTTP 200 is transport success only; inspect status and containment.",
+        "headers": {
+          "Cache-Control": {
+            "description": "A reference HTTP wrapper must disable response caching.",
+            "schema": {
+              "type": "string",
+              "const": "no-store"
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/VerifyResponse"
+            },
+            "examples": {
+              "valid": {
+                "summary": "VALID target-bound v0.2 artifact",
+                "description": "Fingerprints are from the pre-production reference fixture.",
+                "value": {
+                  "interfaceVersion": "xguard-api-sdk-spec-v0.1-draft",
+                  "status": "VALID",
+                  "containment": "PASS",
+                  "profile": "ERC20_TRANSFER_EXACT_V01",
+                  "reasonCode": "VALID",
+                  "component": null,
+                  "path": null,
+                  "protocolVersions": {
+                    "proposedExecution": "xguard-proposed-execution-v0.1",
+                    "authorizationManifest": "xguard-authorization-manifest-v0.3",
+                    "invariantIR": "xguard-invariant-ir-v0.3",
+                    "consequenceGraph": "xguard-consequence-graph-v1",
+                    "evaluationContext": "xguard-containment-context-v0.1",
+                    "containmentResult": "xguard-containment-result-v0.3",
+                    "semanticTargetRegistry": "xguard-semantic-target-registry-v0.1",
+                    "semanticTargetBinding": "xguard-semantic-target-binding-v0.1",
+                    "semanticCompilerProfile": "xguard-proof-semantic-compiler-erc20-transfer-exact-v0.1",
+                    "semanticAdapter": "ERC20_TRANSFER_EXACT_V01",
+                    "authorizationProof": "xguard-authorization-proof-v0.2",
+                    "authorizationAttestation": "xguard-authorization-attestation-v0.2",
+                    "runtimeCredential": "xguard-safe-runtime-credential-v0.2"
+                  },
+                  "fingerprints": {
+                    "authorizationProofFingerprint": "sha256:c1bc881f1b85dc8b041eff5857bd48a6fadfec2ba40d9e1880224bdb060d0333",
+                    "authorizationAttestationPayloadFingerprint": "sha256:4c18629e0ea9c10d48ee9af62c95b66d4cee48125a9b6f6a27fd0131b40ded51",
+                    "semanticTargetRegistryFingerprint": "sha256:2678dea1bc75c025f83a56c82f245ce61a88c31273f2654380c21b6fcfeeb9ec",
+                    "semanticTargetBindingFingerprint": "sha256:bc667eae082c8a28909b5ef23716c163cb526fa1ace2a961abcfd5ed03f6ee0b"
+                  },
+                  "explanation": "The exact bounded artifact verified under caller-selected trust inputs. This is not a global transaction-safety claim."
+                }
+              },
+              "invalid": {
+                "summary": "INVALID artifact",
+                "description": "NON-CRYPTOGRAPHIC REFERENCE EXAMPLE showing a stable existing verifier reason.",
+                "value": {
+                  "interfaceVersion": "xguard-api-sdk-spec-v0.1-draft",
+                  "status": "INVALID",
+                  "containment": null,
+                  "profile": "ERC20_TRANSFER_EXACT_V01",
+                  "reasonCode": "INVALID_PAYLOAD_FINGERPRINT",
+                  "component": "attestation.payloadFingerprint",
+                  "path": "/attestation/payloadFingerprint",
+                  "protocolVersions": {
+                    "proposedExecution": "xguard-proposed-execution-v0.1",
+                    "authorizationManifest": "xguard-authorization-manifest-v0.3",
+                    "invariantIR": "xguard-invariant-ir-v0.3",
+                    "consequenceGraph": "xguard-consequence-graph-v1",
+                    "evaluationContext": "xguard-containment-context-v0.1",
+                    "containmentResult": "xguard-containment-result-v0.3",
+                    "semanticTargetRegistry": "xguard-semantic-target-registry-v0.1",
+                    "semanticTargetBinding": "xguard-semantic-target-binding-v0.1",
+                    "semanticCompilerProfile": "xguard-proof-semantic-compiler-erc20-transfer-exact-v0.1",
+                    "semanticAdapter": "ERC20_TRANSFER_EXACT_V01",
+                    "authorizationProof": "xguard-authorization-proof-v0.2",
+                    "authorizationAttestation": "xguard-authorization-attestation-v0.2",
+                    "runtimeCredential": "xguard-safe-runtime-credential-v0.2"
+                  },
+                  "fingerprints": null,
+                  "explanation": "At least one required structural, semantic, fingerprint, trust, signature, or time check failed."
+                }
+              },
+              "undeterminedContainment": {
+                "summary": "Containment UNDETERMINED maps to non-VALID verification",
+                "description": "NON-CRYPTOGRAPHIC REFERENCE EXAMPLE. The verification status remains INVALID because the exact specification does not define verification status UNDETERMINED.",
+                "value": {
+                  "interfaceVersion": "xguard-api-sdk-spec-v0.1-draft",
+                  "status": "INVALID",
+                  "containment": "UNDETERMINED",
+                  "profile": "ERC20_TRANSFER_EXACT_V01",
+                  "reasonCode": "CONTAINMENT_UNDETERMINED",
+                  "component": "containmentResult",
+                  "path": "/containmentResult/semanticResult",
+                  "protocolVersions": {
+                    "proposedExecution": "xguard-proposed-execution-v0.1",
+                    "authorizationManifest": "xguard-authorization-manifest-v0.3",
+                    "invariantIR": "xguard-invariant-ir-v0.3",
+                    "consequenceGraph": "xguard-consequence-graph-v1",
+                    "evaluationContext": "xguard-containment-context-v0.1",
+                    "containmentResult": "xguard-containment-result-v0.3",
+                    "semanticTargetRegistry": "xguard-semantic-target-registry-v0.1",
+                    "semanticTargetBinding": "xguard-semantic-target-binding-v0.1",
+                    "semanticCompilerProfile": "xguard-proof-semantic-compiler-erc20-transfer-exact-v0.1",
+                    "semanticAdapter": "ERC20_TRANSFER_EXACT_V01",
+                    "authorizationProof": "xguard-authorization-proof-v0.2",
+                    "authorizationAttestation": "xguard-authorization-attestation-v0.2",
+                    "runtimeCredential": "xguard-safe-runtime-credential-v0.2"
+                  },
+                  "fingerprints": null,
+                  "explanation": "Required semantic evidence was not established. The consumer must fail closed."
+                }
+              }
+            }
+          }
+        }
+      },
+      "BadRequest": {
+        "description": "Malformed JSON, unsupported media type, duplicate-key evidence, or invalid request envelope. This is a transport/request error, not a security decision.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            },
+            "example": {
+              "error": "Request body is not a valid strict authorization envelope.",
+              "code": "INVALID_PACKAGE",
+              "interfaceVersion": "xguard-api-sdk-spec-v0.1-draft",
+              "component": "request",
+              "path": "/",
+              "issues": []
+            }
+          }
+        }
+      },
+      "PackageTooLarge": {
+        "description": "The bounded artifact package is too large. Proof v0.2 is limited to 2 MiB; Attestation v0.2 is limited to 2 MiB plus 16 KiB.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "IncoherentProfile": {
+        "description": "The request is structurally parseable but cannot select one coherent supported verification profile. The semantic result has not been replaced by HTTP 422.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "RateLimited": {
+        "description": "Optional reference-wrapper rate limit. No rate, SLA, or retry guarantee is declared.",
+        "headers": {
+          "Retry-After": {
+            "description": "Optional whole-second retry hint.",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "TrustProfileUnavailable": {
+        "description": "A required immutable server-selected trust profile is unavailable. This optional wrapper behavior does not authorize fetching mutable Registry data or accepting package-selected trust roots.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "InterfaceVersion": {
+        "type": "string",
+        "const": "xguard-api-sdk-spec-v0.1-draft",
+        "description": "Pre-production reference interface specification identity. It is independent of every protocol object version."
+      },
+      "Decision": {
+        "type": "string",
+        "enum": ["PASS", "VIOLATION", "UNDETERMINED"],
+        "description": "Containment decision. Only exact PASS is Proof-eligible. VIOLATION refuses proven overreach; UNDETERMINED refuses authorization because required facts are not established."
+      },
+      "VerificationStatus": {
+        "type": "string",
+        "enum": ["VALID", "INVALID", "UNSUPPORTED"],
+        "description": "Reference verification status from the proposed API/SDK contract. There is intentionally no verification status UNDETERMINED; containment UNDETERMINED produces a non-VALID result with its own code."
+      },
+      "AuthorizationProfile": {
+        "type": "string",
+        "const": "ERC20_TRANSFER_EXACT_V01",
+        "description": "The only current reference proof-grade semantic adapter/profile exposed by this reference contract."
+      },
+      "ReasonCode": {
+        "type": "string",
+        "pattern": "^[A-Z][A-Z0-9_]{0,127}$",
+        "description": "Stable machine-readable reason. The interface taxonomy is extensible because the pre-production API envelope is not version-pinned. Known values below come from current reference validators and verifiers or the reviewed proposed interface. An unknown reason code must be preserved and handled fail-closed; it must never map to PASS or VALID.",
+        "x-xguard-known-values": [
+          "VALID",
+          "INVALID_PROTOCOL",
+          "INVALID_PACKAGE",
+          "INVALID_TRUSTED_REGISTRY",
+          "INVALID_EXECUTION",
+          "INVALID_MANIFEST",
+          "INVALID_IR",
+          "INVALID_TARGET_BINDING",
+          "SEMANTIC_TARGET_UNSUPPORTED",
+          "TARGET_BINDING_MISMATCH",
+          "SEMANTIC_COMPILATION_UNDETERMINED",
+          "INVALID_GRAPH",
+          "INVALID_CONTEXT",
+          "INVALID_CONTAINMENT",
+          "MANIFEST_IR_MISMATCH",
+          "EXECUTION_GRAPH_MISMATCH",
+          "CONTAINMENT_RESULT_MISMATCH",
+          "CONTAINMENT_UNDETERMINED",
+          "CONTAINMENT_VIOLATION",
+          "COMPONENT_FINGERPRINT_MISMATCH",
+          "PROOF_FINGERPRINT_MISMATCH",
+          "INVALID_ATTESTATION_PACKAGE",
+          "INVALID_ATTESTATION_PROTOCOL",
+          "INVALID_ATTESTATION_PAYLOAD",
+          "INVALID_VERIFICATION_CONTEXT",
+          "INVALID_PAYLOAD_FINGERPRINT",
+          "INVALID_SIGNATURE_FORMAT",
+          "SIGNATURE_VERIFICATION_FAILED",
+          "INVALID_TRUSTED_KEY_SET",
+          "PROOF_INVALID",
+          "PROOF_NOT_PASS",
+          "UNTRUSTED_ISSUER",
+          "UNKNOWN_KEY",
+          "KEY_ID_MISMATCH",
+          "KEY_ALGORITHM_MISMATCH",
+          "KEY_ENVIRONMENT_MISMATCH",
+          "KEY_NOT_YET_VALID",
+          "KEY_EXPIRED",
+          "KEY_REVOKED",
+          "ATTESTATION_NOT_YET_VALID",
+          "ATTESTATION_EXPIRED",
+          "ATTESTATION_LIFETIME_EXCEEDED",
+          "PROOF_TOO_OLD_AT_ISSUANCE",
+          "AUTHORIZATION_NOT_YET_VALID",
+          "AUTHORIZATION_EXPIRED",
+          "UNSUPPORTED_ALGORITHM"
+        ]
+      },
+      "Fingerprint": {
+        "type": "string",
+        "pattern": "^sha256:[0-9a-f]{64}$",
+        "description": "Lowercase domain-separated SHA-256 fingerprint. Schema matching does not prove canonicalization or recomputation."
+      },
+      "Hex32": {
+        "type": "string",
+        "pattern": "^0x[0-9a-f]{64}$"
+      },
+      "Address": {
+        "type": "string",
+        "pattern": "^0x[0-9a-fA-F]{40}$",
+        "description": "Nonzero EVM address after protocol validation. Authoring input may be normalized; committed/fingerprinted values use validator output."
+      },
+      "UintString": {
+        "type": "string",
+        "pattern": "^(0|[1-9][0-9]*)$",
+        "maxLength": 78,
+        "description": "Canonical uint256 decimal string, additionally bounded by 2^256-1 in the protocol validator."
+      },
+      "Uint64String": {
+        "type": "string",
+        "pattern": "^(0|[1-9][0-9]*)$",
+        "maxLength": 20,
+        "description": "Canonical uint64 decimal string, additionally bounded by 2^64-1 in the protocol validator."
+      },
+      "ProtocolVersionMetadata": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["proposedExecution", "authorizationManifest", "invariantIR", "consequenceGraph", "evaluationContext", "containmentResult", "semanticTargetRegistry", "semanticTargetBinding", "semanticCompilerProfile", "semanticAdapter", "authorizationProof", "authorizationAttestation", "runtimeCredential"],
+        "properties": {
+          "proposedExecution": { "type": "string", "const": "xguard-proposed-execution-v0.1" },
+          "authorizationManifest": { "type": "string", "const": "xguard-authorization-manifest-v0.3" },
+          "invariantIR": { "type": "string", "const": "xguard-invariant-ir-v0.3" },
+          "consequenceGraph": { "type": "string", "const": "xguard-consequence-graph-v1" },
+          "evaluationContext": { "type": "string", "const": "xguard-containment-context-v0.1" },
+          "containmentResult": { "type": "string", "const": "xguard-containment-result-v0.3" },
+          "semanticTargetRegistry": { "type": "string", "const": "xguard-semantic-target-registry-v0.1" },
+          "semanticTargetBinding": { "type": "string", "const": "xguard-semantic-target-binding-v0.1" },
+          "semanticCompilerProfile": { "type": "string", "const": "xguard-proof-semantic-compiler-erc20-transfer-exact-v0.1" },
+          "semanticAdapter": { "type": "string", "const": "ERC20_TRANSFER_EXACT_V01" },
+          "authorizationProof": { "type": "string", "const": "xguard-authorization-proof-v0.2" },
+          "authorizationAttestation": { "type": "string", "const": "xguard-authorization-attestation-v0.2" },
+          "runtimeCredential": { "type": "string", "const": "xguard-safe-runtime-credential-v0.2" }
+        }
+      },
+      "ProofProtocolMap": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["proposedExecution", "authorizationManifest", "invariantIR", "consequenceGraph", "evaluationContext", "containmentResult", "semanticTargetRegistry", "semanticTargetBinding", "semanticCompilerProfile", "semanticAdapter"],
+        "properties": {
+          "proposedExecution": { "type": "string", "const": "xguard-proposed-execution-v0.1" },
+          "authorizationManifest": { "type": "string", "const": "xguard-authorization-manifest-v0.3" },
+          "invariantIR": { "type": "string", "const": "xguard-invariant-ir-v0.3" },
+          "consequenceGraph": { "type": "string", "const": "xguard-consequence-graph-v1" },
+          "evaluationContext": { "type": "string", "const": "xguard-containment-context-v0.1" },
+          "containmentResult": { "type": "string", "const": "xguard-containment-result-v0.3" },
+          "semanticTargetRegistry": { "type": "string", "const": "xguard-semantic-target-registry-v0.1" },
+          "semanticTargetBinding": { "type": "string", "const": "xguard-semantic-target-binding-v0.1" },
+          "semanticCompilerProfile": { "type": "string", "const": "xguard-proof-semantic-compiler-erc20-transfer-exact-v0.1" },
+          "semanticAdapter": { "type": "string", "const": "ERC20_TRANSFER_EXACT_V01" }
+        }
+      },
+      "ProposedExecution": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["executionType", "executionKind", "chainId", "from", "to", "nativeValueWei", "calldata"],
+        "properties": {
+          "executionType": { "type": "string", "const": "xguard-proposed-execution-v0.1" },
+          "executionKind": { "type": "string", "const": "EVM_TRANSACTION" },
+          "chainId": { "type": "integer", "enum": [1952, 196] },
+          "from": { "$ref": "#/components/schemas/Address" },
+          "to": { "$ref": "#/components/schemas/Address" },
+          "nativeValueWei": { "$ref": "#/components/schemas/UintString" },
+          "calldata": { "type": "string", "pattern": "^0x(?:[0-9a-fA-F]{2})*$", "maxLength": 10000 }
+        }
+      },
+      "AccountScope": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type"],
+            "properties": { "type": { "type": "string", "const": "AUTHORIZING_SUBJECT" } }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "address"],
+            "properties": { "type": { "type": "string", "const": "ADDRESS" }, "address": { "$ref": "#/components/schemas/Address" } }
+          }
+        ]
+      },
+      "Asset": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["assetType", "address"],
+            "properties": { "assetType": { "type": "string", "const": "NATIVE" }, "address": { "type": "null" } }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["assetType", "address"],
+            "properties": { "assetType": { "type": "string", "const": "TOKEN" }, "address": { "$ref": "#/components/schemas/Address" } }
+          }
+        ]
+      },
+      "AuthorizationManifest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["manifestType", "authorizationId", "chainScope", "subject", "action", "rootTargetScope", "nestedTargetScope", "recipientScope", "assetOutflowScope", "approvalPolicy", "operatorPolicy", "validity", "unknownEffectPolicy", "constraints"],
+        "properties": {
+          "manifestType": { "type": "string", "const": "xguard-authorization-manifest-v0.3" },
+          "authorizationId": { "type": "string", "pattern": "^[A-Za-z0-9._:-]+$", "minLength": 1, "maxLength": 64 },
+          "chainScope": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["type", "chainId"],
+            "properties": { "type": { "type": "string", "const": "EVM_CHAIN_ID" }, "chainId": { "type": "integer", "minimum": 1 } }
+          },
+          "subject": { "$ref": "#/components/schemas/Address" },
+          "action": { "type": "string", "enum": ["SWAP", "ASSET_TRANSFER", "APPROVAL", "WRAP", "UNWRAP", "CONTRACT_CALL"] },
+          "rootTargetScope": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["mode", "targets"],
+            "properties": { "mode": { "type": "string", "const": "ONLY" }, "targets": { "type": "array", "minItems": 1, "maxItems": 32, "uniqueItems": true, "items": { "$ref": "#/components/schemas/Address" } } }
+          },
+          "nestedTargetScope": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["mode", "targets"],
+            "properties": { "mode": { "type": "string", "enum": ["ONLY", "NOT_CONSTRAINED"] }, "targets": { "type": "array", "maxItems": 32, "uniqueItems": true, "items": { "$ref": "#/components/schemas/Address" } } },
+            "description": "NOT_CONSTRAINED requires an empty targets array; semantic cross-field enforcement remains in the version-pinned validator."
+          },
+          "recipientScope": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["mode", "recipients"],
+            "properties": { "mode": { "type": "string", "enum": ["ONLY", "NOT_APPLICABLE"] }, "recipients": { "type": "array", "maxItems": 32, "uniqueItems": true, "items": { "$ref": "#/components/schemas/Address" } } }
+          },
+          "assetOutflowScope": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["mode", "accountScope", "allowedAssets"],
+            "properties": { "mode": { "type": "string", "const": "CLOSED" }, "accountScope": { "$ref": "#/components/schemas/AccountScope" }, "allowedAssets": { "type": "array", "maxItems": 32, "uniqueItems": true, "items": { "$ref": "#/components/schemas/Asset" } } }
+          },
+          "approvalPolicy": { "$ref": "#/components/schemas/ApprovalPolicy" },
+          "operatorPolicy": { "$ref": "#/components/schemas/OperatorPolicy" },
+          "validity": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["validAfter", "validUntil"],
+            "properties": { "validAfter": { "$ref": "#/components/schemas/Uint64String" }, "validUntil": { "$ref": "#/components/schemas/Uint64String" } }
+          },
+          "unknownEffectPolicy": { "type": "string", "enum": ["DENY", "REQUIRE_REVIEW"] },
+          "constraints": { "type": "array", "maxItems": 48, "items": { "$ref": "#/components/schemas/AssetConstraint" } }
+        }
+      },
+      "ApprovalPolicy": {
+        "oneOf": [
+          { "type": "object", "additionalProperties": false, "required": ["mode"], "properties": { "mode": { "type": "string", "const": "FORBID_ALL" } } },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["mode", "approvals"],
+            "properties": {
+              "mode": { "type": "string", "const": "CLOSED_SET" },
+              "approvals": {
+                "type": "array",
+                "maxItems": 48,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["owner", "asset", "spender", "maxRawAmount"],
+                  "properties": { "owner": { "$ref": "#/components/schemas/Address" }, "asset": { "$ref": "#/components/schemas/Asset" }, "spender": { "$ref": "#/components/schemas/Address" }, "maxRawAmount": { "$ref": "#/components/schemas/UintString" } }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "OperatorPolicy": {
+        "oneOf": [
+          { "type": "object", "additionalProperties": false, "required": ["mode"], "properties": { "mode": { "type": "string", "const": "FORBID_ALL" } } },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["mode", "operators"],
+            "properties": {
+              "mode": { "type": "string", "const": "CLOSED_SET" },
+              "operators": {
+                "type": "array",
+                "maxItems": 48,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["owner", "asset", "operator"],
+                  "properties": { "owner": { "$ref": "#/components/schemas/Address" }, "asset": { "$ref": "#/components/schemas/Asset" }, "operator": { "$ref": "#/components/schemas/Address" } }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "AssetConstraint": {
+        "type": "object",
+        "required": ["type", "accountScope", "asset"],
+        "properties": {
+          "type": { "type": "string", "enum": ["MAX_ASSET_OUTFLOW", "MIN_ASSET_INFLOW", "FORBID_ASSET_OUTFLOW"] },
+          "accountScope": { "$ref": "#/components/schemas/AccountScope" },
+          "asset": { "$ref": "#/components/schemas/Asset" },
+          "rawAmount": { "$ref": "#/components/schemas/UintString" }
+        },
+        "description": "MAX/MIN require rawAmount; FORBID omits it. Exact-key and conditional validation remain in the reference Manifest validator and the later standalone schema pack."
+      },
+      "InvariantIR": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["irType", "sourceManifestType", "authorizationId", "invariants"],
+        "properties": {
+          "irType": { "type": "string", "const": "xguard-invariant-ir-v0.3" },
+          "sourceManifestType": { "type": "string", "const": "xguard-authorization-manifest-v0.3" },
+          "authorizationId": { "type": "string", "pattern": "^[A-Za-z0-9._:-]+$", "minLength": 1, "maxLength": 64 },
+          "invariants": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 72,
+            "items": {
+              "type": "object",
+              "required": ["id", "type"],
+              "properties": { "id": { "type": "string", "pattern": "^inv-[0-9]{3}$" }, "type": { "type": "string", "enum": ["CHAIN_EQUALS", "SUBJECT_EQUALS", "ALLOWED_ACTION_TYPE", "ALLOWED_ROOT_TARGET", "NESTED_TARGET_POLICY", "ALLOWED_RECIPIENT", "CLOSED_ASSET_OUTFLOW_SET", "FORBID_APPROVAL_GRANT", "CLOSED_APPROVAL_SET", "FORBID_OPERATOR_GRANT", "CLOSED_OPERATOR_SET", "MAX_ASSET_OUTFLOW", "MIN_ASSET_INFLOW", "FORBID_ASSET_OUTFLOW", "VALID_AFTER", "VALID_UNTIL", "UNKNOWN_EFFECT_POLICY"] } },
+              "description": "Logical structural view only. Exact variant keys, ordering, cardinality, values, and Manifest-to-IR equality require the reference validator and recompiler or the future schema expansion."
+            }
+          }
+        }
+      },
+      "EvaluationContext": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["contextType", "chainId", "subject", "evaluatedAtUnixSeconds"],
+        "properties": {
+          "contextType": { "type": "string", "const": "xguard-containment-context-v0.1" },
+          "chainId": { "oneOf": [{ "type": "integer", "minimum": 1 }, { "type": "null" }] },
+          "subject": { "oneOf": [{ "$ref": "#/components/schemas/Address" }, { "type": "null" }] },
+          "evaluatedAtUnixSeconds": { "oneOf": [{ "$ref": "#/components/schemas/Uint64String" }, { "type": "null" }] }
+        },
+        "description": "Missing/null required facts lead to UNDETERMINED or invalid at the consuming layer; they never become PASS."
+      },
+      "SemanticTargetBinding": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["bindingType", "chainId", "target", "runtimeCodeHash", "adapterId", "adapterVersion", "bindingMode"],
+        "properties": {
+          "bindingType": { "type": "string", "const": "xguard-semantic-target-binding-v0.1" },
+          "chainId": { "type": "integer", "enum": [1952, 196] },
+          "target": { "$ref": "#/components/schemas/Address" },
+          "runtimeCodeHash": { "$ref": "#/components/schemas/Hex32" },
+          "adapterId": { "type": "string", "const": "ERC20_TRANSFER_EXACT_V01" },
+          "adapterVersion": { "type": "string", "const": "0.1" },
+          "bindingMode": { "type": "string", "const": "EXACT_RUNTIME_CODE_HASH" }
+        }
+      },
+      "SemanticTargetRegistry": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["registryType", "canonicalization", "hashAlgorithm", "entries"],
+        "properties": {
+          "registryType": { "type": "string", "const": "xguard-semantic-target-registry-v0.1" },
+          "canonicalization": { "type": "string", "const": "xguard-authz-c14n-v1" },
+          "hashAlgorithm": { "type": "string", "const": "SHA-256" },
+          "entries": { "type": "array", "minItems": 1, "maxItems": 64, "items": { "$ref": "#/components/schemas/SemanticTargetBinding" } }
+        },
+        "description": "Caller-selected external trust input. A Registry embedded in an untrusted package cannot trust itself. This is the documented Target Registry, not the proposed Adapter Registry draft."
+      },
+      "ConsequenceGraph": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["graphType", "chainId", "network", "rootNodeId", "nodes"],
+        "properties": {
+          "graphType": { "type": "string", "const": "xguard-consequence-graph-v1" },
+          "chainId": { "type": "integer", "enum": [1952, 196] },
+          "network": { "type": "string", "enum": ["XLAYER_TESTNET", "XLAYER_MAINNET"] },
+          "rootNodeId": { "type": "string", "minLength": 1 },
+          "nodes": { "type": "array", "minItems": 1, "maxItems": 256, "items": { "type": "object" } }
+        },
+        "description": "Logical top-level graph representation. The documented direct-transfer adapter deterministically produces its exact bounded node set; generic node schemas belong to a future schema expansion."
+      },
+      "ContainmentResult": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["resultType", "irType", "graphType", "authorizationId", "semanticResult", "unknownDisposition", "evaluationContext", "findings"],
+        "properties": {
+          "resultType": { "type": "string", "const": "xguard-containment-result-v0.3" },
+          "irType": { "type": "string", "const": "xguard-invariant-ir-v0.3" },
+          "graphType": { "type": "string", "const": "xguard-consequence-graph-v1" },
+          "authorizationId": { "type": "string", "minLength": 1, "maxLength": 64 },
+          "semanticResult": { "$ref": "#/components/schemas/Decision" },
+          "unknownDisposition": { "type": ["string", "null"], "enum": ["DENY", "REQUIRE_REVIEW", null] },
+          "evaluationContext": { "$ref": "#/components/schemas/EvaluationContext" },
+          "findings": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["invariantId", "invariantType", "result", "reasonCode"],
+              "properties": { "invariantId": { "type": "string" }, "invariantType": { "type": "string" }, "result": { "$ref": "#/components/schemas/Decision" }, "reasonCode": { "$ref": "#/components/schemas/ReasonCode" } }
+            }
+          }
+        }
+      },
+      "ProofFingerprints": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["executionFingerprint", "manifestFingerprint", "irFingerprint", "graphFingerprint", "contextFingerprint", "containmentFingerprint", "semanticTargetRegistryFingerprint", "semanticTargetBindingFingerprint"],
+        "properties": {
+          "executionFingerprint": { "$ref": "#/components/schemas/Fingerprint" },
+          "manifestFingerprint": { "$ref": "#/components/schemas/Fingerprint" },
+          "irFingerprint": { "$ref": "#/components/schemas/Fingerprint" },
+          "graphFingerprint": { "$ref": "#/components/schemas/Fingerprint" },
+          "contextFingerprint": { "$ref": "#/components/schemas/Fingerprint" },
+          "containmentFingerprint": { "$ref": "#/components/schemas/Fingerprint" },
+          "semanticTargetRegistryFingerprint": { "$ref": "#/components/schemas/Fingerprint" },
+          "semanticTargetBindingFingerprint": { "$ref": "#/components/schemas/Fingerprint" }
+        }
+      },
+      "AuthorizationProof": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["proofType", "canonicalization", "hashAlgorithm", "protocols", "fingerprints", "authorizationProofFingerprint"],
+        "properties": {
+          "proofType": { "type": "string", "const": "xguard-authorization-proof-v0.2" },
+          "canonicalization": { "type": "string", "const": "xguard-authz-c14n-v1" },
+          "hashAlgorithm": { "type": "string", "const": "SHA-256" },
+          "protocols": { "$ref": "#/components/schemas/ProofProtocolMap" },
+          "fingerprints": { "$ref": "#/components/schemas/ProofFingerprints" },
+          "authorizationProofFingerprint": { "$ref": "#/components/schemas/Fingerprint" }
+        }
+      },
+      "AuthorizationProofPackage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["packageType", "proof", "proposedExecution", "authorizationManifest", "invariantIR", "semanticTargetBinding", "consequenceGraph", "evaluationContext", "containmentResult"],
+        "properties": {
+          "packageType": { "type": "string", "const": "xguard-authorization-proof-package-v0.2" },
+          "proof": { "$ref": "#/components/schemas/AuthorizationProof" },
+          "proposedExecution": { "$ref": "#/components/schemas/ProposedExecution" },
+          "authorizationManifest": { "$ref": "#/components/schemas/AuthorizationManifest" },
+          "invariantIR": { "$ref": "#/components/schemas/InvariantIR" },
+          "semanticTargetBinding": { "$ref": "#/components/schemas/SemanticTargetBinding" },
+          "consequenceGraph": { "$ref": "#/components/schemas/ConsequenceGraph" },
+          "evaluationContext": { "$ref": "#/components/schemas/EvaluationContext" },
+          "containmentResult": { "$ref": "#/components/schemas/ContainmentResult" }
+        }
+      },
+      "AuthorizationAttestationPayload": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["attestationType", "statementType", "proofProtocol", "proofFingerprint", "semanticTargetRegistryFingerprint", "semanticTargetBindingFingerprint", "eligibilityProfile", "issuerId", "environment", "algorithm", "keyId", "issuedAt", "expiresAt"],
+        "properties": {
+          "attestationType": { "type": "string", "const": "xguard-authorization-attestation-v0.2" },
+          "statementType": { "type": "string", "const": "SEMANTIC_TARGET_BOUND_CONTAINMENT_PASS" },
+          "proofProtocol": { "type": "string", "const": "xguard-authorization-proof-v0.2" },
+          "proofFingerprint": { "$ref": "#/components/schemas/Fingerprint" },
+          "semanticTargetRegistryFingerprint": { "$ref": "#/components/schemas/Fingerprint" },
+          "semanticTargetBindingFingerprint": { "$ref": "#/components/schemas/Fingerprint" },
+          "eligibilityProfile": { "type": "string", "const": "xguard-authz-attestation-eligibility-v0.2" },
+          "issuerId": { "type": "string", "pattern": "^xguard:[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$", "maxLength": 64 },
+          "environment": { "type": "string", "enum": ["TEST", "DEVELOPMENT", "STAGING", "PRODUCTION"] },
+          "algorithm": { "type": "string", "const": "ED25519" },
+          "keyId": { "$ref": "#/components/schemas/Fingerprint" },
+          "issuedAt": { "$ref": "#/components/schemas/Uint64String" },
+          "expiresAt": { "$ref": "#/components/schemas/Uint64String" }
+        }
+      },
+      "AuthorizationAttestationPackage": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["packageType", "authorizationProofPackage", "attestation"],
+        "properties": {
+          "packageType": { "type": "string", "const": "xguard-authorization-attestation-package-v0.2" },
+          "authorizationProofPackage": { "$ref": "#/components/schemas/AuthorizationProofPackage" },
+          "attestation": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["payload", "payloadFingerprint", "signature"],
+            "properties": {
+              "payload": { "$ref": "#/components/schemas/AuthorizationAttestationPayload" },
+              "payloadFingerprint": { "$ref": "#/components/schemas/Fingerprint" },
+              "signature": { "type": "string", "pattern": "^[0-9a-f]{128}$" }
+            }
+          }
+        }
+      },
+      "VerificationContext": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["contextType", "verificationTime", "expectedEnvironment", "expectedIssuerId"],
+        "properties": {
+          "contextType": { "type": "string", "const": "xguard-authorization-attestation-verification-context-v0.1" },
+          "verificationTime": { "$ref": "#/components/schemas/Uint64String" },
+          "expectedEnvironment": { "type": "string", "enum": ["TEST", "DEVELOPMENT", "STAGING", "PRODUCTION"] },
+          "expectedIssuerId": { "type": "string", "pattern": "^xguard:[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$", "maxLength": 64 }
+        }
+      },
+      "TrustedAuthorizationKeySet": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["keySetType", "keys"],
+        "properties": {
+          "keySetType": { "type": "string", "const": "xguard-trusted-authorization-key-set-v0.1" },
+          "keys": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 64,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["issuerId", "environment", "keyId", "algorithm", "publicKey", "status", "validFrom", "validUntil"],
+              "properties": {
+                "issuerId": { "type": "string" },
+                "environment": { "type": "string", "enum": ["TEST", "DEVELOPMENT", "STAGING", "PRODUCTION"] },
+                "keyId": { "$ref": "#/components/schemas/Fingerprint" },
+                "algorithm": { "type": "string", "const": "ED25519" },
+                "publicKey": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+                "status": { "type": "string", "enum": ["ACTIVE", "RETIRED", "REVOKED"] },
+                "validFrom": { "$ref": "#/components/schemas/Uint64String" },
+                "validUntil": { "$ref": "#/components/schemas/Uint64String" }
+              }
+            }
+          }
+        }
+      },
+      "TrustedKeySetOrBundle": {
+        "oneOf": [
+          { "$ref": "#/components/schemas/TrustedAuthorizationKeySet" },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["resolutionType", "bundle", "pinnedRootSet", "verificationContext"],
+            "properties": {
+              "resolutionType": { "type": "string", "const": "TRUST_BUNDLE_RESOLUTION_INPUT" },
+              "bundle": { "type": "object", "description": "Complete xguard-authorization-trust-bundle-package-v0.1 value." },
+              "pinnedRootSet": { "type": "object", "description": "Out-of-band xguard-authorization-root-key-set-v0.1 value; it cannot be selected by the bundle." },
+              "verificationContext": { "type": "object", "description": "Complete xguard-authorization-trust-bundle-verification-context-v0.1 value with explicit time, minimum epoch, and expected namespace." }
+            },
+            "description": "Pre-production transport wrapper for the existing bundle inputs. It does not make a bundle self-trusting."
+          }
+        ]
+      },
+      "SafeRuntimeCredential": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["protocol", "runtimeProfile", "chainId", "safeAddress", "safeTxHash", "safeNonce", "authorizationProofFingerprint", "authorizationAttestationPayloadFingerprint", "semanticTargetRegistryFingerprint", "semanticTargetBindingFingerprint", "target", "targetRuntimeCodeHash", "semanticAdapterId", "runtimeIssuer", "runtimeKeyId", "issuedAt", "validUntil"],
+        "properties": {
+          "protocol": { "type": "string", "const": "xguard-safe-runtime-credential-v0.2" },
+          "runtimeProfile": { "type": "string", "const": "xguard-safe-owner-tx-erc20-transfer-2of2-v0.2" },
+          "chainId": { "type": "integer", "const": 196 },
+          "safeAddress": { "$ref": "#/components/schemas/Address" },
+          "safeTxHash": { "$ref": "#/components/schemas/Hex32" },
+          "safeNonce": { "$ref": "#/components/schemas/UintString" },
+          "authorizationProofFingerprint": { "$ref": "#/components/schemas/Fingerprint" },
+          "authorizationAttestationPayloadFingerprint": { "$ref": "#/components/schemas/Fingerprint" },
+          "semanticTargetRegistryFingerprint": { "$ref": "#/components/schemas/Fingerprint" },
+          "semanticTargetBindingFingerprint": { "$ref": "#/components/schemas/Fingerprint" },
+          "target": { "$ref": "#/components/schemas/Address" },
+          "targetRuntimeCodeHash": { "$ref": "#/components/schemas/Hex32" },
+          "semanticAdapterId": { "type": "string", "const": "ERC20_TRANSFER_EXACT_V01" },
+          "runtimeIssuer": { "type": "string", "minLength": 1, "maxLength": 128 },
+          "runtimeKeyId": { "type": "string", "minLength": 1, "maxLength": 128 },
+          "issuedAt": { "$ref": "#/components/schemas/Uint64String" },
+          "validUntil": { "$ref": "#/components/schemas/Uint64String" }
+        },
+        "description": "Logical JSON representation only; it is not a replacement for the documented 609-byte Runtime Credential format v0.2 wire or Safe EIP-712/runtime verification."
+      },
+      "ProofReference": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["proofType", "packageType", "authorizationProofFingerprint"],
+        "properties": {
+          "proofType": { "type": "string", "const": "xguard-authorization-proof-v0.2" },
+          "packageType": { "type": "string", "const": "xguard-authorization-proof-package-v0.2" },
+          "authorizationProofFingerprint": { "$ref": "#/components/schemas/Fingerprint" }
+        },
+        "description": "Identity/reference metadata only. The fingerprint is not a retrieval locator and never replaces full independent verification."
+      },
+      "AttestationReference": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["attestationType", "packageType", "payloadFingerprint"],
+        "properties": {
+          "attestationType": { "type": "string", "const": "xguard-authorization-attestation-v0.2" },
+          "packageType": { "type": "string", "const": "xguard-authorization-attestation-package-v0.2" },
+          "payloadFingerprint": { "$ref": "#/components/schemas/Fingerprint" }
+        }
+      },
+      "RuntimeCredentialReference": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["protocol", "runtimeProfile", "chainId", "safeTxHash", "safeNonce"],
+        "properties": {
+          "protocol": { "type": "string", "const": "xguard-safe-runtime-credential-v0.2" },
+          "runtimeProfile": { "type": "string", "const": "xguard-safe-owner-tx-erc20-transfer-2of2-v0.2" },
+          "chainId": { "type": "integer", "const": 196 },
+          "safeTxHash": { "$ref": "#/components/schemas/Hex32" },
+          "safeNonce": { "$ref": "#/components/schemas/UintString" }
+        },
+        "description": "Logical identity only; it is not authorization, retrieval, proof of issuance, or runtime verification."
+      },
+      "ArtifactNotProduced": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["status", "note"],
+        "properties": { "status": { "type": "string", "const": "NOT_PRODUCED" }, "note": { "type": "string", "minLength": 1 } }
+      },
+      "ProofArtifactResult": {
+        "oneOf": [
+          { "$ref": "#/components/schemas/ArtifactNotProduced" },
+          { "type": "object", "additionalProperties": false, "required": ["status", "package", "note"], "properties": { "status": { "type": "string", "const": "INLINE" }, "package": { "$ref": "#/components/schemas/AuthorizationProofPackage" }, "note": { "type": "string" } } },
+          { "type": "object", "additionalProperties": false, "required": ["status", "reference", "note"], "properties": { "status": { "type": "string", "const": "REFERENCE" }, "reference": { "$ref": "#/components/schemas/ProofReference" }, "note": { "type": "string" } } }
+        ]
+      },
+      "AttestationArtifactResult": {
+        "oneOf": [
+          { "$ref": "#/components/schemas/ArtifactNotProduced" },
+          { "type": "object", "additionalProperties": false, "required": ["status", "package", "note"], "properties": { "status": { "type": "string", "const": "INLINE" }, "package": { "$ref": "#/components/schemas/AuthorizationAttestationPackage" }, "note": { "type": "string" } } },
+          { "type": "object", "additionalProperties": false, "required": ["status", "reference", "note"], "properties": { "status": { "type": "string", "const": "REFERENCE" }, "reference": { "$ref": "#/components/schemas/AttestationReference" }, "note": { "type": "string" } } }
+        ]
+      },
+      "RuntimeCredentialArtifactResult": {
+        "oneOf": [
+          { "$ref": "#/components/schemas/ArtifactNotProduced" },
+          { "type": "object", "additionalProperties": false, "required": ["status", "credential", "note"], "properties": { "status": { "type": "string", "const": "INLINE" }, "credential": { "$ref": "#/components/schemas/SafeRuntimeCredential" }, "note": { "type": "string" } } },
+          { "type": "object", "additionalProperties": false, "required": ["status", "reference", "note"], "properties": { "status": { "type": "string", "const": "REFERENCE" }, "reference": { "$ref": "#/components/schemas/RuntimeCredentialReference" }, "note": { "type": "string" } } }
+        ]
+      },
+      "AuthorizeRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["interfaceVersion", "profile", "proposedExecution", "authorizationManifest", "evaluationContext", "trustedSemanticRegistry"],
+        "properties": {
+          "interfaceVersion": { "$ref": "#/components/schemas/InterfaceVersion" },
+          "profile": { "$ref": "#/components/schemas/AuthorizationProfile" },
+          "proposedExecution": { "$ref": "#/components/schemas/ProposedExecution" },
+          "authorizationManifest": { "$ref": "#/components/schemas/AuthorizationManifest" },
+          "evaluationContext": { "$ref": "#/components/schemas/EvaluationContext" },
+          "trustedSemanticRegistry": { "$ref": "#/components/schemas/SemanticTargetRegistry" }
+        },
+        "description": "Complete inputs for the documented state-independent direct-transfer profile. IR, graph, containment, and fingerprints are outputs of deterministic recomputation, not caller authority. No request ID or idempotency key is defined by the source specification."
+      },
+      "EvaluationEvidence": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["containment", "semanticTargetRegistryFingerprint", "semanticTargetBindingFingerprint"],
+        "properties": {
+          "containment": { "$ref": "#/components/schemas/Decision" },
+          "semanticTargetRegistryFingerprint": { "oneOf": [{ "$ref": "#/components/schemas/Fingerprint" }, { "type": "null" }] },
+          "semanticTargetBindingFingerprint": { "oneOf": [{ "$ref": "#/components/schemas/Fingerprint" }, { "type": "null" }] }
+        }
+      },
+      "ArtifactResults": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["proof", "attestation", "runtimeCredential"],
+        "properties": {
+          "proof": { "$ref": "#/components/schemas/ProofArtifactResult" },
+          "attestation": { "$ref": "#/components/schemas/AttestationArtifactResult" },
+          "runtimeCredential": { "$ref": "#/components/schemas/RuntimeCredentialArtifactResult" }
+        }
+      },
+      "AuthorizeResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["interfaceVersion", "decision", "profile", "reasonCodes", "protocolVersions", "evidence", "artifacts", "explanation"],
+        "properties": {
+          "interfaceVersion": { "$ref": "#/components/schemas/InterfaceVersion" },
+          "decision": { "$ref": "#/components/schemas/Decision" },
+          "profile": { "$ref": "#/components/schemas/AuthorizationProfile" },
+          "reasonCodes": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/components/schemas/ReasonCode" } },
+          "protocolVersions": { "$ref": "#/components/schemas/ProtocolVersionMetadata" },
+          "evidence": { "$ref": "#/components/schemas/EvaluationEvidence" },
+          "artifacts": { "$ref": "#/components/schemas/ArtifactResults" },
+          "explanation": { "type": "string", "minLength": 1 }
+        }
+      },
+      "ProofVerifyRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["interfaceVersion", "artifactKind", "profile", "package", "trustedSemanticRegistry", "verificationTime"],
+        "properties": {
+          "interfaceVersion": { "$ref": "#/components/schemas/InterfaceVersion" },
+          "artifactKind": { "type": "string", "const": "AUTHORIZATION_PROOF_PACKAGE" },
+          "profile": { "$ref": "#/components/schemas/AuthorizationProfile" },
+          "package": { "$ref": "#/components/schemas/AuthorizationProofPackage" },
+          "trustedSemanticRegistry": { "$ref": "#/components/schemas/SemanticTargetRegistry" },
+          "verificationTime": { "$ref": "#/components/schemas/Uint64String" }
+        },
+        "description": "verificationTime is an explicit, recorded request input from the proposed SDK shape. Proof v0.2 verification remains repeatable and does not silently replace it with ambient time or consume replay state."
+      },
+      "AttestationVerifyRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["interfaceVersion", "artifactKind", "profile", "package", "trustedSemanticRegistry", "trustedKeySetOrBundle", "verificationTime", "verificationContext"],
+        "properties": {
+          "interfaceVersion": { "$ref": "#/components/schemas/InterfaceVersion" },
+          "artifactKind": { "type": "string", "const": "AUTHORIZATION_ATTESTATION_PACKAGE" },
+          "profile": { "$ref": "#/components/schemas/AuthorizationProfile" },
+          "package": { "$ref": "#/components/schemas/AuthorizationAttestationPackage" },
+          "trustedSemanticRegistry": { "$ref": "#/components/schemas/SemanticTargetRegistry" },
+          "trustedKeySetOrBundle": { "$ref": "#/components/schemas/TrustedKeySetOrBundle" },
+          "verificationTime": { "$ref": "#/components/schemas/Uint64String" },
+          "verificationContext": { "$ref": "#/components/schemas/VerificationContext" }
+        },
+        "description": "All trust inputs are selected independently by the caller. Package-embedded Registry/key/root/issuer/environment/time values cannot nominate their own trust. verificationTime must equal verificationContext.verificationTime; a mismatch is INVALID_VERIFICATION_CONTEXT. The duplication preserves both the reviewed proposed SDK field and the documented Attestation verifier context without allowing ambient time."
+      },
+      "VerifyRequest": {
+        "oneOf": [
+          { "$ref": "#/components/schemas/ProofVerifyRequest" },
+          { "$ref": "#/components/schemas/AttestationVerifyRequest" }
+        ],
+        "description": "Runtime Credential is intentionally absent: the reviewed API/SDK specification does not define a Runtime Credential verification operation or the live Safe/target state inputs required for one."
+      },
+      "VerificationFingerprints": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["authorizationProofFingerprint", "authorizationAttestationPayloadFingerprint", "semanticTargetRegistryFingerprint", "semanticTargetBindingFingerprint"],
+        "properties": {
+          "authorizationProofFingerprint": { "$ref": "#/components/schemas/Fingerprint" },
+          "authorizationAttestationPayloadFingerprint": { "oneOf": [{ "$ref": "#/components/schemas/Fingerprint" }, { "type": "null" }] },
+          "semanticTargetRegistryFingerprint": { "$ref": "#/components/schemas/Fingerprint" },
+          "semanticTargetBindingFingerprint": { "$ref": "#/components/schemas/Fingerprint" }
+        }
+      },
+      "ValidVerifyResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["interfaceVersion", "status", "containment", "profile", "reasonCode", "component", "path", "protocolVersions", "fingerprints", "explanation"],
+        "properties": {
+          "interfaceVersion": { "$ref": "#/components/schemas/InterfaceVersion" },
+          "status": { "type": "string", "const": "VALID" },
+          "containment": { "type": "string", "const": "PASS" },
+          "profile": { "$ref": "#/components/schemas/AuthorizationProfile" },
+          "reasonCode": { "type": "string", "const": "VALID" },
+          "component": { "type": "null" },
+          "path": { "type": "null" },
+          "protocolVersions": { "$ref": "#/components/schemas/ProtocolVersionMetadata" },
+          "fingerprints": { "$ref": "#/components/schemas/VerificationFingerprints" },
+          "explanation": { "type": "string", "minLength": 1 }
+        }
+      },
+      "NonValidVerifyResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["interfaceVersion", "status", "containment", "profile", "reasonCode", "component", "path", "protocolVersions", "fingerprints", "explanation"],
+        "properties": {
+          "interfaceVersion": { "$ref": "#/components/schemas/InterfaceVersion" },
+          "status": { "type": "string", "enum": ["INVALID", "UNSUPPORTED"] },
+          "containment": { "type": ["string", "null"], "enum": ["PASS", "VIOLATION", "UNDETERMINED", null] },
+          "profile": { "$ref": "#/components/schemas/AuthorizationProfile" },
+          "reasonCode": { "$ref": "#/components/schemas/ReasonCode" },
+          "component": { "type": ["string", "null"] },
+          "path": { "type": ["string", "null"], "description": "JSON Pointer where available." },
+          "protocolVersions": { "$ref": "#/components/schemas/ProtocolVersionMetadata" },
+          "fingerprints": { "type": "null" },
+          "explanation": { "type": "string", "minLength": 1 }
+        }
+      },
+      "VerifyResponse": {
+        "oneOf": [
+          { "$ref": "#/components/schemas/ValidVerifyResponse" },
+          { "$ref": "#/components/schemas/NonValidVerifyResponse" }
+        ]
+      },
+      "ErrorIssue": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "message", "path"],
+        "properties": {
+          "code": { "$ref": "#/components/schemas/ReasonCode" },
+          "message": { "type": "string", "minLength": 1 },
+          "path": { "type": "string", "description": "JSON Pointer or bounded component path where available." }
+        }
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["error", "code", "interfaceVersion", "component", "path", "issues"],
+        "properties": {
+          "error": { "type": "string", "minLength": 1, "description": "Human-readable error, retaining the current API error field name." },
+          "code": { "$ref": "#/components/schemas/ReasonCode" },
+          "interfaceVersion": { "$ref": "#/components/schemas/InterfaceVersion" },
+          "component": { "type": ["string", "null"] },
+          "path": { "type": ["string", "null"] },
+          "issues": { "type": "array", "items": { "$ref": "#/components/schemas/ErrorIssue" } },
+          "retryAfterSeconds": { "type": "integer", "minimum": 0 }
+        },
+        "description": "Transport/request processing error. The source specification defines no request/correlation identifier, so this reference object does not invent one. HTTP errors are never PASS, VIOLATION, UNDETERMINED, VALID, or INVALID substitutes."
+      }
+    }
+  }
+}

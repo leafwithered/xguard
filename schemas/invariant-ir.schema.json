@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:xguard:schema:invariant-ir:v0.3",
+  "title": "XGuard Invariant IR v0.3",
+  "description": "REFERENCE LOGICAL tagged-union logical JSON representation of xguard-invariant-ir-v0.3. This schema rejects unrelated field combinations. It does not prove canonical invariant order, cardinality, absence-sensitive semantics, unknown propagation, or equality with deterministic Manifest recompilation; the verifier must recompile and compare the complete IR.",
+  "type": "object",
+  "required": ["irType", "sourceManifestType", "authorizationId", "invariants"],
+  "properties": {
+    "irType": { "const": "xguard-invariant-ir-v0.3" },
+    "sourceManifestType": { "const": "xguard-authorization-manifest-v0.3" },
+    "authorizationId": { "type": "string", "pattern": "^[A-Za-z0-9._:-]+$", "minLength": 1, "maxLength": 64 },
+    "invariants": { "type": "array", "minItems": 1, "maxItems": 72, "items": { "$ref": "#/$defs/Invariant" } }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "Id": { "type": "string", "pattern": "^inv-[0-9]{3}$" },
+    "InvariantType": { "enum": ["CHAIN_EQUALS", "SUBJECT_EQUALS", "ALLOWED_ACTION_TYPE", "ALLOWED_ROOT_TARGET", "NESTED_TARGET_POLICY", "ALLOWED_RECIPIENT", "CLOSED_ASSET_OUTFLOW_SET", "FORBID_APPROVAL_GRANT", "CLOSED_APPROVAL_SET", "FORBID_OPERATOR_GRANT", "CLOSED_OPERATOR_SET", "MAX_ASSET_OUTFLOW", "MIN_ASSET_INFLOW", "FORBID_ASSET_OUTFLOW", "VALID_AFTER", "VALID_UNTIL", "UNKNOWN_EFFECT_POLICY"] },
+    "AccountScope": { "$ref": "authorization-manifest.schema.json#/$defs/AccountScope" },
+    "Asset": { "$ref": "authorization-manifest.schema.json#/$defs/Asset" },
+    "ApprovalEntry": { "$ref": "authorization-manifest.schema.json#/$defs/ApprovalEntry" },
+    "OperatorEntry": { "$ref": "authorization-manifest.schema.json#/$defs/OperatorEntry" },
+    "Invariant": { "oneOf": [
+      { "type": "object", "required": ["id", "type", "chainId"], "properties": { "id": { "$ref": "#/$defs/Id" }, "type": { "const": "CHAIN_EQUALS" }, "chainId": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 } }, "additionalProperties": false },
+      { "type": "object", "required": ["id", "type", "subject"], "properties": { "id": { "$ref": "#/$defs/Id" }, "type": { "const": "SUBJECT_EQUALS" }, "subject": { "$ref": "common.schema.json#/$defs/Address" } }, "additionalProperties": false },
+      { "type": "object", "required": ["id", "type", "action"], "properties": { "id": { "$ref": "#/$defs/Id" }, "type": { "const": "ALLOWED_ACTION_TYPE" }, "action": { "enum": ["SWAP", "ASSET_TRANSFER", "APPROVAL", "WRAP", "UNWRAP", "CONTRACT_CALL"] } }, "additionalProperties": false },
+      { "type": "object", "required": ["id", "type", "targets"], "properties": { "id": { "$ref": "#/$defs/Id" }, "type": { "const": "ALLOWED_ROOT_TARGET" }, "targets": { "type": "array", "minItems": 1, "maxItems": 32, "uniqueItems": true, "items": { "$ref": "common.schema.json#/$defs/Address" } } }, "additionalProperties": false },
+      { "oneOf": [{ "type": "object", "required": ["id", "type", "mode", "targets"], "properties": { "id": { "$ref": "#/$defs/Id" }, "type": { "const": "NESTED_TARGET_POLICY" }, "mode": { "const": "ONLY" }, "targets": { "type": "array", "maxItems": 32, "uniqueItems": true, "items": { "$ref": "common.schema.json#/$defs/Address" } } }, "additionalProperties": false }, { "type": "object", "required": ["id", "type", "mode", "targets"], "properties": { "id": { "$ref": "#/$defs/Id" }, "type": { "const": "NESTED_TARGET_POLICY" }, "mode": { "const": "NOT_CONSTRAINED" }, "targets": { "type": "array", "maxItems": 0 } }, "additionalProperties": false }] },
+      { "type": "object", "required": ["id", "type", "recipients"], "properties": { "id": { "$ref": "#/$defs/Id" }, "type": { "const": "ALLOWED_RECIPIENT" }, "recipients": { "type": "array", "minItems": 1, "maxItems": 32, "uniqueItems": true, "items": { "$ref": "common.schema.json#/$defs/Address" } } }, "additionalProperties": false },
+      { "type": "object", "required": ["id", "type", "accountScope", "assets"], "properties": { "id": { "$ref": "#/$defs/Id" }, "type": { "const": "CLOSED_ASSET_OUTFLOW_SET" }, "accountScope": { "$ref": "#/$defs/AccountScope" }, "assets": { "type": "array", "maxItems": 32, "uniqueItems": true, "items": { "$ref": "#/$defs/Asset" } } }, "additionalProperties": false },
+      { "type": "object", "required": ["id", "type"], "properties": { "id": { "$ref": "#/$defs/Id" }, "type": { "const": "FORBID_APPROVAL_GRANT" } }, "additionalProperties": false },
+      { "type": "object", "required": ["id", "type", "approvals"], "properties": { "id": { "$ref": "#/$defs/Id" }, "type": { "const": "CLOSED_APPROVAL_SET" }, "approvals": { "type": "array", "maxItems": 48, "uniqueItems": true, "items": { "$ref": "#/$defs/ApprovalEntry" } } }, "additionalProperties": false },
+      { "type": "object", "required": ["id", "type"], "properties": { "id": { "$ref": "#/$defs/Id" }, "type": { "const": "FORBID_OPERATOR_GRANT" } }, "additionalProperties": false },
+      { "type": "object", "required": ["id", "type", "operators"], "properties": { "id": { "$ref": "#/$defs/Id" }, "type": { "const": "CLOSED_OPERATOR_SET" }, "operators": { "type": "array", "maxItems": 48, "uniqueItems": true, "items": { "$ref": "#/$defs/OperatorEntry" } } }, "additionalProperties": false },
+      { "type": "object", "required": ["id", "type", "accountScope", "asset", "rawAmount"], "properties": { "id": { "$ref": "#/$defs/Id" }, "type": { "enum": ["MAX_ASSET_OUTFLOW", "MIN_ASSET_INFLOW"] }, "accountScope": { "$ref": "#/$defs/AccountScope" }, "asset": { "$ref": "#/$defs/Asset" }, "rawAmount": { "$ref": "common.schema.json#/$defs/Uint256String" } }, "additionalProperties": false },
+      { "type": "object", "required": ["id", "type", "accountScope", "asset"], "properties": { "id": { "$ref": "#/$defs/Id" }, "type": { "const": "FORBID_ASSET_OUTFLOW" }, "accountScope": { "$ref": "#/$defs/AccountScope" }, "asset": { "$ref": "#/$defs/Asset" } }, "additionalProperties": false },
+      { "type": "object", "required": ["id", "type", "unixSeconds"], "properties": { "id": { "$ref": "#/$defs/Id" }, "type": { "const": "VALID_AFTER" }, "unixSeconds": { "$ref": "common.schema.json#/$defs/Uint64String" } }, "additionalProperties": false },
+      { "type": "object", "required": ["id", "type", "unixSeconds"], "properties": { "id": { "$ref": "#/$defs/Id" }, "type": { "const": "VALID_UNTIL" }, "unixSeconds": { "$ref": "common.schema.json#/$defs/Uint64String" } }, "additionalProperties": false },
+      { "type": "object", "required": ["id", "type", "policy"], "properties": { "id": { "$ref": "#/$defs/Id" }, "type": { "const": "UNKNOWN_EFFECT_POLICY" }, "policy": { "$ref": "common.schema.json#/$defs/UnknownEffectPolicy" } }, "additionalProperties": false }
+    ] }
+  },
+  "examples": [{
+    "irType": "xguard-invariant-ir-v0.3",
+    "sourceManifestType": "xguard-authorization-manifest-v0.3",
+    "authorizationId": "auth.integration.reference",
+    "invariants": [
+      { "id": "inv-000", "type": "CHAIN_EQUALS", "chainId": 196 },
+      { "id": "inv-001", "type": "SUBJECT_EQUALS", "subject": "0x1111111111111111111111111111111111111111" },
+      { "id": "inv-002", "type": "ALLOWED_ACTION_TYPE", "action": "ASSET_TRANSFER" },
+      { "id": "inv-003", "type": "ALLOWED_ROOT_TARGET", "targets": ["0x2222222222222222222222222222222222222222"] },
+      { "id": "inv-004", "type": "NESTED_TARGET_POLICY", "mode": "NOT_CONSTRAINED", "targets": [] },
+      { "id": "inv-005", "type": "ALLOWED_RECIPIENT", "recipients": ["0x3333333333333333333333333333333333333333"] },
+      { "id": "inv-006", "type": "CLOSED_ASSET_OUTFLOW_SET", "accountScope": { "type": "AUTHORIZING_SUBJECT" }, "assets": [{ "assetType": "TOKEN", "address": "0x2222222222222222222222222222222222222222" }] },
+      { "id": "inv-007", "type": "FORBID_APPROVAL_GRANT" },
+      { "id": "inv-008", "type": "FORBID_OPERATOR_GRANT" },
+      { "id": "inv-009", "type": "MAX_ASSET_OUTFLOW", "accountScope": { "type": "AUTHORIZING_SUBJECT" }, "asset": { "assetType": "TOKEN", "address": "0x2222222222222222222222222222222222222222" }, "rawAmount": "100" },
+      { "id": "inv-010", "type": "VALID_AFTER", "unixSeconds": "100" },
+      { "id": "inv-011", "type": "VALID_UNTIL", "unixSeconds": "500" },
+      { "id": "inv-012", "type": "UNKNOWN_EFFECT_POLICY", "policy": "DENY" }
+    ]
+  }],
+  "x-xguard-example-note": "SYNTHETIC TEST FIXTURE for the documented direct-transfer profile. It must be independently recompiled from the Manifest before any PASS decision."
+}
