@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:xguard:schema:semantic-profile-registry:v0.1",
+  "title": "XGuard reference semantic profile registry v0.1",
+  "type": "array",
+  "maxItems": 256,
+  "items": {
+    "type": "object",
+    "required": ["chainId", "target", "runtimeCodeHash", "profile", "adapterId", "adapterVersion", "assurance", "coverage"],
+    "properties": {
+      "chainId": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+      "target": { "$ref": "common.schema.json#/$defs/Address" },
+      "runtimeCodeHash": { "type": "string", "pattern": "^0x[0-9a-f]{64}$" },
+      "profile": { "enum": ["ERC20_TRANSFER_V01", "TOKEN_AUTHORITY_CHANGE_V01", "SWAP_EXACT_IN_V01"] },
+      "adapterId": { "type": "string", "pattern": "^[A-Za-z0-9._:-]{1,96}$" },
+      "adapterVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+      "assurance": { "enum": ["REFERENCE_PINNED_EXACT", "ABI_ONLY", "REFERENCE_PARTIAL"] },
+      "coverage": { "enum": ["COMPLETE", "PARTIAL"] }
+    },
+    "additionalProperties": false
+  },
+  "x-xguard-boundary": "Fixture targets and code hashes are illustrative offline bindings, not assertions about any live deployment."
+}

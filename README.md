@@ -42,6 +42,8 @@ This repository currently focuses on:
 
 Run the [deterministic outcome kernel](reference-kernel/README.md) for Manifest v0.4 → IR v0.4 compilation, standalone Consequence Graph construction, containment, and fail-closed demos. The historical Proof v0.2 profile remains pinned to Manifest/IR v0.3. For those boundaries, read the [v0.3 Manifest/IR specification](docs/AUTHORIZATION_MANIFEST_IR_SPECIFICATION.md), [P0-1 outcome kernel specification](docs/OUTCOME_KERNEL_SPECIFICATION.md), and [Proof-Carrying Authorization specification](docs/PROOF_CARRYING_AUTHORIZATION_SPECIFICATION.md).
 
+The [Treasury Gate reference semantic profiles](reference-adapters/README.md) add selected, dependency-free EVM calldata decoders and code/version-bound offline evidence adapters for ERC-20 transfers and approvals plus V2/V3 exact-input swaps. They are narrow reference adapters, not full-EVM simulation or production chain evidence.
+
 Run the offline public-artifact checks with:
 
 ```text
@@ -49,6 +51,9 @@ npm run validate
 npm run kernel:typecheck
 npm run test:kernel
 npm run kernel:demo
+npm run test:treasury
+npm run treasury:mutation
+npm run treasury:demo
 ```
 
 No dependency installation is required for these validation, kernel-test, and demo commands.

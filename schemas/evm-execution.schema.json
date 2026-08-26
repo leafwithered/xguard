@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:xguard:schema:evm-execution:v0.1",
+  "title": "XGuard normalized EVM execution v0.1",
+  "type": "object",
+  "required": ["executionType", "chainId", "subject", "action", "rootCallId", "calls"],
+  "properties": {
+    "executionType": { "const": "xguard-evm-execution-v0.1" },
+    "chainId": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+    "subject": { "$ref": "common.schema.json#/$defs/Address" },
+    "action": { "enum": ["SWAP", "ASSET_TRANSFER", "APPROVAL", "CONTRACT_CALL"] },
+    "rootCallId": { "$ref": "#/$defs/Identifier" },
+    "calls": { "type": "array", "minItems": 1, "maxItems": 256, "items": { "$ref": "#/$defs/Call" } }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "Identifier": { "type": "string", "pattern": "^[A-Za-z0-9._:-]{1,96}$" },
+    "Call": {
+      "type": "object",
+      "required": ["callId", "parentCallId", "order", "to", "value", "data", "callType"],
+      "properties": {
+        "callId": { "$ref": "#/$defs/Identifier" },
+        "parentCallId": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/Identifier" }] },
+        "order": { "type": "integer", "minimum": 0, "maximum": 255 },
+        "to": { "$ref": "common.schema.json#/$defs/Address" },
+        "value": { "$ref": "common.schema.json#/$defs/Uint256String" },
+        "data": { "type": "string", "pattern": "^0x(?:[0-9a-f]{2})+$", "maxLength": 131082 },
+        "callType": { "type": "string", "pattern": "^[A-Za-z0-9._:-]{1,96}$" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "x-xguard-semantic-note": "Array position must equal call.order; parentCallId must reference an earlier call; rootCallId must resolve. These cross-field rules are enforced by the runnable validator."
+}

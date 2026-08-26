@@ -12,6 +12,6 @@ The optional development dependencies declared in `package.json` are not include
 
 Installers and distributors are responsible for obtaining these packages from reviewed sources and retaining their upstream license notices.
 
-Protocol terms and identifiers—including EVM, ERC-20, EIP-712, Safe, X Layer network labels, the `transfer(address,uint256)` signature, and selector `0xa9059cbb`—appear only as interoperability references. No third-party implementation is copied or claimed as XGuard code. Product names and trademarks remain the property of their respective owners.
+Protocol terms and identifiers—including EVM, ERC-20, Permit2, V2/V3 router labels, EIP-712, Safe, X Layer network labels, selected function signatures, and their standard selectors—appear only as interoperability references. The dependency-free decoders and offline fixtures are original reference code; no third-party implementation, ABI file, contract source, or deployed bytecode is copied or claimed as XGuard code. Product names and trademarks remain the property of their respective owners.
 
 This notice documents third-party provenance; it does not grant a license to XGuard repository content. XGuard's license strategy remains under review before public release.

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:xguard:schema:reference-execution-evidence:v0.1",
+  "title": "XGuard offline reference execution evidence v0.1",
+  "description": "Deterministic offline reference observations. This is not an RPC proof, receipt, cryptographic proof, or production state attestation.",
+  "type": "object",
+  "required": ["evidenceType", "executionFingerprintRef", "calls"],
+  "properties": {
+    "evidenceType": { "const": "xguard-reference-execution-evidence-v0.1" },
+    "executionFingerprintRef": { "$ref": "common.schema.json#/$defs/Fingerprint" },
+    "calls": { "type": "array", "maxItems": 256, "items": { "$ref": "#/$defs/CallEvidence" } }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "Identifier": { "type": "string", "pattern": "^[A-Za-z0-9._:-]{1,96}$" },
+    "CodeHash": { "type": "string", "pattern": "^0x[0-9a-f]{64}$" },
+    "Coverage": { "enum": ["COMPLETE", "PARTIAL", "UNKNOWN"] },
+    "BalanceDelta": {
+      "type": "object",
+      "required": ["order", "direction", "asset", "rawAmount", "from", "to"],
+      "properties": { "order": { "type": "integer", "minimum": 0 }, "direction": { "enum": ["OUTFLOW", "INFLOW"] }, "asset": { "$ref": "common.schema.json#/$defs/Address" }, "rawAmount": { "$ref": "common.schema.json#/$defs/Uint256String" }, "from": { "$ref": "common.schema.json#/$defs/Address" }, "to": { "$ref": "common.schema.json#/$defs/Address" } },
+      "additionalProperties": false
+    },
+    "AllowanceObservation": {
+      "type": "object",
+      "required": ["order", "owner", "asset", "spender", "beforeRawAmount", "afterRawAmount"],
+      "properties": { "order": { "type": "integer", "minimum": 0 }, "owner": { "$ref": "common.schema.json#/$defs/Address" }, "asset": { "$ref": "common.schema.json#/$defs/Address" }, "spender": { "$ref": "common.schema.json#/$defs/Address" }, "beforeRawAmount": { "$ref": "common.schema.json#/$defs/Uint256String" }, "afterRawAmount": { "$ref": "common.schema.json#/$defs/Uint256String" } },
+      "additionalProperties": false
+    },
+    "CallEvidence": {
+      "type": "object",
+      "required": ["callId", "runtimeCodeHash", "adapterId", "adapterVersion", "coverageStatus", "balanceDeltas", "allowanceObservations", "provenance"],
+      "properties": {
+        "callId": { "$ref": "#/$defs/Identifier" }, "runtimeCodeHash": { "$ref": "#/$defs/CodeHash" }, "adapterId": { "$ref": "#/$defs/Identifier" },
+        "adapterVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" }, "coverageStatus": { "$ref": "#/$defs/Coverage" },
+        "balanceDeltas": { "type": "array", "maxItems": 256, "items": { "$ref": "#/$defs/BalanceDelta" } },
+        "allowanceObservations": { "type": "array", "maxItems": 256, "items": { "$ref": "#/$defs/AllowanceObservation" } },
+        "provenance": { "const": "REFERENCE_OFFLINE_EVIDENCE" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

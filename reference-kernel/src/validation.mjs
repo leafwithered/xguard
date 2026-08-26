@@ -250,7 +250,7 @@ export function validateInvariantIR(value) {
 
 function validateEvidence(value, path) {
   exactObject(value, ["source", "locator"], path);
-  if (value.source !== "SYNTHETIC_INPUT") invalid(`${path}.source`, "is unsupported");
+  enumValue(value.source, new Set(["SYNTHETIC_INPUT", "REFERENCE_OFFLINE_EVIDENCE"]), `${path}.source`);
   string(value.locator, `${path}.locator`);
 }
 
@@ -278,7 +278,7 @@ function validateNode(node, index, graph, bindingIds, nodeIds) {
   if (node.stateBindingRef !== null && !bindingIds.has(node.stateBindingRef)) invalid(`${path}.stateBindingRef`, "does not resolve to graph.stateBindings");
   array(node.evidence, `${path}.evidence`, 16, 1).forEach((item, evidenceIndex) => validateEvidence(item, `${path}.evidence[${evidenceIndex}]`));
   exactObject(node.provenance, ["source", "inputFingerprint"], `${path}.provenance`);
-  if (node.provenance.source !== "SYNTHETIC_REFERENCE_EFFECT_PROFILE") invalid(`${path}.provenance.source`, "is unsupported");
+  enumValue(node.provenance.source, new Set(["SYNTHETIC_REFERENCE_EFFECT_PROFILE", "REFERENCE_EVM_SEMANTIC_PROFILE"]), `${path}.provenance.source`);
   if (typeof node.provenance.inputFingerprint !== "string" || !FINGERPRINT.test(node.provenance.inputFingerprint)) invalid(`${path}.provenance.inputFingerprint`, "is invalid");
   if (node.effectType === "ASSET_OUTFLOW" || node.effectType === "ASSET_INFLOW") {
     asset(node.asset, `${path}.asset`); uint(node.rawAmount, `${path}.rawAmount`); address(node.from, `${path}.from`); address(node.to, `${path}.to`);
@@ -328,7 +328,7 @@ export function validateConsequenceGraph(value) {
     const path = `graph.stateBindings[${index}]`;
     exactObject(binding, ["id", "bindingType", "reference", "fingerprint"], path);
     if (binding.id !== `state-${String(index).padStart(3, "0")}` || bindingIds.has(binding.id)) invalid(`${path}.id`, "must be unique, contiguous, and match its array position");
-    bindingIds.add(binding.id); enumValue(binding.bindingType, new Set(["SYNTHETIC_SNAPSHOT", "OTHER"]), `${path}.bindingType`); string(binding.reference, `${path}.reference`);
+    bindingIds.add(binding.id); enumValue(binding.bindingType, new Set(["SYNTHETIC_SNAPSHOT", "REFERENCE_OFFLINE_OBSERVATION", "OTHER"]), `${path}.bindingType`); string(binding.reference, `${path}.reference`);
     if (references.has(binding.reference)) invalid(`${path}.reference`, "is duplicated"); references.add(binding.reference);
     if (typeof binding.fingerprint !== "string" || !FINGERPRINT.test(binding.fingerprint)) invalid(`${path}.fingerprint`, "is invalid");
     const key = `${binding.bindingType}|${binding.reference}|${binding.fingerprint}`;
