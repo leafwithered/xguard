@@ -38,17 +38,30 @@ This repository currently focuses on:
 - deterministic `PASS` / `VIOLATION` / `UNDETERMINED`
 - Proof-Carrying Authorization
 - independent verification boundaries
-- developer integration assets: specifications, schemas, OpenAPI, examples, validation, and a fixture-based TypeScript reference client
+- developer integration assets: specifications, schemas, OpenAPI, examples, validation, a fixture-based TypeScript client, and a runnable deterministic outcome kernel
 
-Start with the [15-minute integration quickstart](docs/INTEGRATION_QUICKSTART.md). For the protocol boundary, read the [Authorization Manifest and Invariant IR specification](docs/AUTHORIZATION_MANIFEST_IR_SPECIFICATION.md) and [Proof-Carrying Authorization specification](docs/PROOF_CARRYING_AUTHORIZATION_SPECIFICATION.md). The machine-readable interface is in [OpenAPI](openapi/xguard-authorization.openapi.yaml).
+Run the [deterministic outcome kernel](reference-kernel/README.md) for Manifest v0.4 → IR v0.4 compilation, standalone Consequence Graph construction, containment, and fail-closed demos. The historical Proof v0.2 profile remains pinned to Manifest/IR v0.3. For those boundaries, read the [v0.3 Manifest/IR specification](docs/AUTHORIZATION_MANIFEST_IR_SPECIFICATION.md), [P0-1 outcome kernel specification](docs/OUTCOME_KERNEL_SPECIFICATION.md), and [Proof-Carrying Authorization specification](docs/PROOF_CARRYING_AUTHORIZATION_SPECIFICATION.md).
 
 Run the offline public-artifact checks with:
 
 ```text
 npm run validate
+npm run kernel:typecheck
+npm run test:kernel
+npm run kernel:demo
 ```
 
-No dependency installation is required for that validation command.
+No dependency installation is required for these validation, kernel-test, and demo commands.
+
+Computed demo outcomes from the synthetic reference profile are:
+
+```text
+PASS         -> WOULD_EXECUTE (COMPLETE coverage)
+VIOLATION    -> BLOCK
+UNDETERMINED -> BLOCK (non-complete coverage)
+```
+
+The demo derives these decisions by compiling the Manifest, building the canonical Consequence Graph, and evaluating containment; they are not prepared response fixtures.
 
 ## What XGuard is not
 
@@ -69,10 +82,12 @@ XGuard does not sign or broadcast transactions, hold keys or funds, infer missin
 
 **NOT AUDITED. NOT PRODUCTION-READY. Do not use with real funds.**
 
-The repository provides public specifications, logical schemas, example response fixtures, a proposed OpenAPI contract, offline consistency checks, and a non-production fixture client. It does not provide or claim:
+The repository provides public specifications, logical schemas, a synthetic deterministic consequence builder, a runnable containment kernel, example response fixtures, a proposed OpenAPI contract, offline consistency checks, and a non-production fixture client. It does not provide or claim:
 
 - an Atomic Runtime Invariant Engine
 - all-EVM semantic coverage
+- production EVM semantic adapters or simulation
+- proof generation or independent proof verification for Manifest/IR v0.4
 - mandatory enterprise runtime enforcement
 - production ERC-7579 integration
 - production MPC or custody integration

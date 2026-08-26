@@ -5,6 +5,9 @@
   "description": "Semantic authorization and runtime enforcement infrastructure for autonomous finance.",
   "scripts": {
     "validate": "node scripts/validation/validate-public-repository.mjs",
+    "kernel:typecheck": "node reference-kernel/scripts/typecheck.mjs",
+    "test:kernel": "node --test reference-kernel/tests/*.test.mjs",
+    "kernel:demo": "node reference-kernel/examples/demo.mjs",
     "typecheck": "tsc -p reference-client/tsconfig.json",
     "test:reference-client": "ts-node --project reference-client/tsconfig.json reference-client/tests/reference-client.test.ts",
     "example:basic": "ts-node --project reference-client/tsconfig.json reference-client/examples/basic-flow.ts",
