@@ -5,6 +5,8 @@ import { callSelector, strictHex } from "./abi.mjs";
 const HASH = /^0x[0-9a-f]{64}$/u;
 const FINGERPRINT = /^sha256:[0-9a-f]{64}$/u;
 const ID = /^[A-Za-z0-9._:-]{1,96}$/u;
+const UINT160_MAX = (1n << 160n) - 1n;
+const UINT48_MAX = (1n << 48n) - 1n;
 
 function id(value, label) {
   if (typeof value !== "string" || !ID.test(value)) throw new TypeError(`${label} is invalid`);
@@ -63,6 +65,17 @@ function normalizeAllowance(value, label) {
   return { order: item.order, owner: normalizeAddress(item.owner, `${label}.owner`), asset: normalizeAddress(item.asset, `${label}.asset`), spender: normalizeAddress(item.spender, `${label}.spender`), beforeRawAmount: normalizeUint(item.beforeRawAmount, `${label}.beforeRawAmount`), afterRawAmount: normalizeUint(item.afterRawAmount, `${label}.afterRawAmount`) };
 }
 
+function normalizePermit2(value, label) {
+  const item = assertObject(value, label);
+  assertExactKeys(item, ["order", "owner", "token", "spender", "amount", "expiration", "nonceBefore", "nonceAfter"], label);
+  if (!Number.isSafeInteger(item.order) || item.order < 0) throw new TypeError(`${label}.order is invalid`);
+  return {
+    order: item.order, owner: normalizeAddress(item.owner, `${label}.owner`), token: normalizeAddress(item.token, `${label}.token`), spender: normalizeAddress(item.spender, `${label}.spender`),
+    amount: normalizeUint(item.amount, `${label}.amount`, UINT160_MAX), expiration: normalizeUint(item.expiration, `${label}.expiration`, UINT48_MAX),
+    nonceBefore: normalizeUint(item.nonceBefore, `${label}.nonceBefore`, UINT48_MAX), nonceAfter: normalizeUint(item.nonceAfter, `${label}.nonceAfter`, UINT48_MAX)
+  };
+}
+
 export function normalizeEvidence(input, execution) {
   const evidence = assertObject(input, "evidence");
   assertExactKeys(evidence, ["evidenceType", "executionFingerprintRef", "calls"], "evidence");
@@ -73,17 +86,19 @@ export function normalizeEvidence(input, execution) {
   if (callEvidenceInputs.length > 256) throw new TypeError("evidence.calls exceeds 256 entries");
   const calls = callEvidenceInputs.map((entry, index) => {
     const item = assertObject(entry, `evidence.calls[${index}]`);
-    assertExactKeys(item, ["callId", "runtimeCodeHash", "adapterId", "adapterVersion", "coverageStatus", "balanceDeltas", "allowanceObservations", "provenance"], `evidence.calls[${index}]`);
+    assertExactKeys(item, ["callId", "runtimeCodeHash", "adapterId", "adapterVersion", "coverageStatus", "balanceDeltas", "allowanceObservations", "permit2Observations", "provenance"], `evidence.calls[${index}]`);
     if (!new Set(["COMPLETE", "PARTIAL", "UNKNOWN"]).has(item.coverageStatus)) throw new TypeError(`evidence.calls[${index}].coverageStatus is unsupported`);
     if (item.provenance !== "REFERENCE_OFFLINE_EVIDENCE") throw new TypeError(`evidence.calls[${index}].provenance is unsupported`);
     const deltaInputs = assertArray(item.balanceDeltas, `evidence.calls[${index}].balanceDeltas`);
     const allowanceInputs = assertArray(item.allowanceObservations, `evidence.calls[${index}].allowanceObservations`);
-    if (deltaInputs.length > 256 || allowanceInputs.length > 256) throw new TypeError(`evidence.calls[${index}] observation array exceeds 256 entries`);
+    const permit2Inputs = assertArray(item.permit2Observations, `evidence.calls[${index}].permit2Observations`);
+    if (deltaInputs.length > 256 || allowanceInputs.length > 256 || permit2Inputs.length > 256) throw new TypeError(`evidence.calls[${index}] observation array exceeds 256 entries`);
     const balanceDeltas = deltaInputs.map((value, deltaIndex) => normalizeBalanceDelta(value, `evidence.calls[${index}].balanceDeltas[${deltaIndex}]`));
     const allowanceObservations = allowanceInputs.map((value, observationIndex) => normalizeAllowance(value, `evidence.calls[${index}].allowanceObservations[${observationIndex}]`));
-    for (const [name, list] of [["balanceDeltas", balanceDeltas], ["allowanceObservations", allowanceObservations]]) list.forEach((value, valueIndex) => { if (value.order !== valueIndex) throw new TypeError(`evidence.calls[${index}].${name}[${valueIndex}].order must equal its canonical position`); });
+    const permit2Observations = permit2Inputs.map((value, observationIndex) => normalizePermit2(value, `evidence.calls[${index}].permit2Observations[${observationIndex}]`));
+    for (const [name, list] of [["balanceDeltas", balanceDeltas], ["allowanceObservations", allowanceObservations], ["permit2Observations", permit2Observations]]) list.forEach((value, valueIndex) => { if (value.order !== valueIndex) throw new TypeError(`evidence.calls[${index}].${name}[${valueIndex}].order must equal its canonical position`); });
     if (typeof item.adapterVersion !== "string" || !/^[0-9]+\.[0-9]+\.[0-9]+$/u.test(item.adapterVersion)) throw new TypeError(`evidence.calls[${index}].adapterVersion is invalid`);
-    return { callId: id(item.callId, `evidence.calls[${index}].callId`), runtimeCodeHash: codeHash(item.runtimeCodeHash, `evidence.calls[${index}].runtimeCodeHash`), adapterId: id(item.adapterId, `evidence.calls[${index}].adapterId`), adapterVersion: item.adapterVersion, coverageStatus: item.coverageStatus, balanceDeltas, allowanceObservations, provenance: item.provenance };
+    return { callId: id(item.callId, `evidence.calls[${index}].callId`), runtimeCodeHash: codeHash(item.runtimeCodeHash, `evidence.calls[${index}].runtimeCodeHash`), adapterId: id(item.adapterId, `evidence.calls[${index}].adapterId`), adapterVersion: item.adapterVersion, coverageStatus: item.coverageStatus, balanceDeltas, allowanceObservations, permit2Observations, provenance: item.provenance };
   });
   const sorted = uniqueSorted(calls, (item) => item.callId, "evidence.calls");
   return { evidenceType: evidence.evidenceType, executionFingerprintRef: String(evidence.executionFingerprintRef), expectedExecutionFingerprint: expectedFingerprint, bindingMatches: evidence.executionFingerprintRef === expectedFingerprint, calls: sorted };

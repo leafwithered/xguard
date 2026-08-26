@@ -104,7 +104,7 @@ test("ERC20 transfer and transferFrom graphs require exact subject-oriented move
     const entry = registry().resolve(196, call.to);
     const evidence = { evidenceType: "xguard-reference-execution-evidence-v0.1", executionFingerprintRef: fingerprint(normalizeExecution(execution)), calls: [{ callId: call.callId, runtimeCodeHash: entry.runtimeCodeHash, adapterId: entry.adapterId, adapterVersion: entry.adapterVersion, coverageStatus: "COMPLETE", balanceDeltas: [
       { order: 0, direction: "OUTFLOW", asset: ADDRESSES.dai, rawAmount: amount, from, to }
-    ], allowanceObservations: [], provenance: "REFERENCE_OFFLINE_EVIDENCE" }] };
+    ], allowanceObservations: [], permit2Observations: [], provenance: "REFERENCE_OFFLINE_EVIDENCE" }] };
     const graph = buildConsequences(execution, evidence, builder());
     assert.equal(graph.coverage.status, "COMPLETE"); assert.deepEqual(graph.nodes.map((node) => node.effectType), ["ASSET_OUTFLOW"]);
     evidence.calls[0].balanceDeltas[0].rawAmount = (BigInt(amount) - 1n).toString(10);
@@ -133,7 +133,7 @@ test("approve semantics cover zero, bounded, maximum and revoke post-state", asy
       const call = { callId: "call-000", parentCallId: null, order: 0, to: ADDRESSES.usdc, value: "0", data: approveCalldata(after), callType: "CALL" };
       const execution = { executionType: "xguard-evm-execution-v0.1", chainId: 196, subject: ADDRESSES.treasury, action: "APPROVAL", rootCallId: call.callId, calls: [call] };
       const entry = registry().resolve(196, ADDRESSES.usdc);
-      const evidence = { evidenceType: "xguard-reference-execution-evidence-v0.1", executionFingerprintRef: fingerprint(normalizeExecution(execution)), calls: [{ callId: call.callId, runtimeCodeHash: entry.runtimeCodeHash, adapterId: entry.adapterId, adapterVersion: entry.adapterVersion, coverageStatus: "COMPLETE", balanceDeltas: [], allowanceObservations: [{ order: 0, owner: ADDRESSES.treasury, asset: ADDRESSES.usdc, spender: ADDRESSES.spender, beforeRawAmount: before, afterRawAmount: after }], provenance: "REFERENCE_OFFLINE_EVIDENCE" }] };
+      const evidence = { evidenceType: "xguard-reference-execution-evidence-v0.1", executionFingerprintRef: fingerprint(normalizeExecution(execution)), calls: [{ callId: call.callId, runtimeCodeHash: entry.runtimeCodeHash, adapterId: entry.adapterId, adapterVersion: entry.adapterVersion, coverageStatus: "COMPLETE", balanceDeltas: [], allowanceObservations: [{ order: 0, owner: ADDRESSES.treasury, asset: ADDRESSES.usdc, spender: ADDRESSES.spender, beforeRawAmount: before, afterRawAmount: after }], permit2Observations: [], provenance: "REFERENCE_OFFLINE_EVIDENCE" }] };
       const graph = buildConsequences(execution, evidence, builder());
       assert.equal(graph.coverage.status, "COMPLETE"); assert.equal(graph.nodes[0].afterRawAmount, after);
       if (expected === "PASS") assert.equal(graph.nodes[0].delta.direction === "INCREASE", false);
@@ -153,11 +153,34 @@ test("unsupported nested calls compose as UNKNOWN_EFFECT and block", () => {
   assert.equal(result.graph.nodes.some((node) => node.effectType === "UNKNOWN_EFFECT" && node.reasonCode === "UNREGISTERED_TARGET"), true);
 });
 
+test("transfer + swap composition retains the sibling outflow", () => {
+  const transfer = { callId: "call-000", parentCallId: null, order: 0, to: ADDRESSES.dai, value: "0", data: encodeStaticCall(SELECTORS.ERC20_TRANSFER, [ADDRESSES.pool, "1"], ["address", "uint256"]), callType: "CALL" };
+  const swap = structuredClone(passExecution().calls[0]); swap.callId = "call-001"; swap.order = 1;
+  const execution = { ...passExecution(), rootCallId: "call-001", calls: [transfer, swap] };
+  const evidence = evidenceFor(execution); const transferEvidence = evidence.calls.find((item) => item.callId === "call-000");
+  transferEvidence.balanceDeltas.push({ order: 0, direction: "OUTFLOW", asset: ADDRESSES.dai, rawAmount: "1", from: ADDRESSES.treasury, to: ADDRESSES.pool });
+  const result = evaluate(execution, evidence);
+  assert.equal(result.graph.coverage.status, "COMPLETE"); assert.equal(result.decision, "VIOLATION");
+  assert.equal(result.graph.nodes.some((node) => node.effectType === "ASSET_OUTFLOW" && node.asset.address === ADDRESSES.dai), true);
+});
+
+test("approval before or after the primary swap remains visible", () => {
+  const before = hiddenApprovalScenario(); const beforeResult = evaluate(before.execution, before.evidence);
+  const approve = structuredClone(before.execution.calls[0]); approve.callId = "call-001"; approve.order = 1;
+  const swap = structuredClone(before.execution.calls[1]); swap.callId = "call-000"; swap.order = 0;
+  const afterExecution = { ...passExecution(), rootCallId: "call-000", calls: [swap, approve] };
+  const afterEvidence = evidenceFor(afterExecution, { outflow: "8000", allowanceBefore: maximum, allowanceAfter: maximum });
+  afterEvidence.calls.find((item) => item.callId === "call-001").allowanceObservations[0].beforeRawAmount = "0";
+  const afterResult = evaluate(afterExecution, afterEvidence);
+  assert.equal(beforeResult.decision, "VIOLATION"); assert.equal(afterResult.decision, "VIOLATION");
+  assert.equal(afterResult.graph.nodes.some((node) => node.effectType === "ALLOWANCE_CHANGE" && node.afterRawAmount === maximum), true);
+});
+
 test("Permit2 selected approve decodes but remains explicitly partial", () => {
   const call = { callId: "call-000", parentCallId: null, order: 0, to: ADDRESSES.permit2, value: "0", data: permit2Calldata("12", "400"), callType: "CALL" };
   const execution = { executionType: "xguard-evm-execution-v0.1", chainId: 196, subject: ADDRESSES.treasury, action: "APPROVAL", rootCallId: call.callId, calls: [call] };
   const entry = registry().resolve(196, call.to);
-  const evidence = { evidenceType: "xguard-reference-execution-evidence-v0.1", executionFingerprintRef: fingerprint(normalizeExecution(execution)), calls: [{ callId: call.callId, runtimeCodeHash: entry.runtimeCodeHash, adapterId: entry.adapterId, adapterVersion: entry.adapterVersion, coverageStatus: "COMPLETE", balanceDeltas: [], allowanceObservations: [], provenance: "REFERENCE_OFFLINE_EVIDENCE" }] };
+  const evidence = { evidenceType: "xguard-reference-execution-evidence-v0.1", executionFingerprintRef: fingerprint(normalizeExecution(execution)), calls: [{ callId: call.callId, runtimeCodeHash: entry.runtimeCodeHash, adapterId: entry.adapterId, adapterVersion: entry.adapterVersion, coverageStatus: "COMPLETE", balanceDeltas: [], allowanceObservations: [], permit2Observations: [{ order: 0, owner: ADDRESSES.treasury, token: ADDRESSES.usdc, spender: ADDRESSES.spender, amount: "12", expiration: "400", nonceBefore: "7", nonceAfter: "8" }], provenance: "REFERENCE_OFFLINE_EVIDENCE" }] };
   const graph = buildConsequences(execution, evidence, builder());
   assert.equal(graph.coverage.status, "UNKNOWN"); assert.equal(graph.nodes[0].reasonCode, "PERMIT2_STATE_DIMENSIONS_UNREPRESENTED");
 });
@@ -166,7 +189,7 @@ test("fee-on-transfer / ABI-only target remains UNDETERMINED", () => {
   const call = { callId: "call-000", parentCallId: null, order: 0, to: ADDRESSES.feeToken, value: "0", data: encodeStaticCall(SELECTORS.ERC20_TRANSFER, [ADDRESSES.pool, "100"], ["address", "uint256"]), callType: "CALL" };
   const execution = { executionType: "xguard-evm-execution-v0.1", chainId: 196, subject: ADDRESSES.treasury, action: "ASSET_TRANSFER", rootCallId: call.callId, calls: [call] };
   const entry = registry().resolve(196, call.to);
-  const evidence = { evidenceType: "xguard-reference-execution-evidence-v0.1", executionFingerprintRef: fingerprint(normalizeExecution(execution)), calls: [{ callId: call.callId, runtimeCodeHash: entry.runtimeCodeHash, adapterId: entry.adapterId, adapterVersion: entry.adapterVersion, coverageStatus: "PARTIAL", balanceDeltas: [], allowanceObservations: [], provenance: "REFERENCE_OFFLINE_EVIDENCE" }] };
+  const evidence = { evidenceType: "xguard-reference-execution-evidence-v0.1", executionFingerprintRef: fingerprint(normalizeExecution(execution)), calls: [{ callId: call.callId, runtimeCodeHash: entry.runtimeCodeHash, adapterId: entry.adapterId, adapterVersion: entry.adapterVersion, coverageStatus: "PARTIAL", balanceDeltas: [], allowanceObservations: [], permit2Observations: [], provenance: "REFERENCE_OFFLINE_EVIDENCE" }] };
   const graph = buildConsequences(execution, evidence, builder()); assert.equal(graph.coverage.status, "UNKNOWN"); assert.equal(graph.nodes[0].reasonCode, "REFERENCE_BINDING_MISMATCH");
 });
 

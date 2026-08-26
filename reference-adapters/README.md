@@ -28,11 +28,13 @@ A missing call, unsupported sibling or child call, unsupported call type, malfor
 
 ## Supported profiles
 
-| Profile | Selected encodings | Exact consequence source | Boundary |
+| Profile | Supported | Requires evidence/state | Unsupported / unknown conditions |
 | --- | --- | --- | --- |
-| `ERC20_TRANSFER_V01` | `transfer(address,uint256)`, `transferFrom(address,address,uint256)` | Explicit, code-bound balance delta evidence consistent with calldata | Fee-on-transfer, proxy/code mismatch, nonstandard behavior, or incomplete evidence is `UNDETERMINED`. |
-| `TOKEN_AUTHORITY_CHANGE_V01` | ERC-20 `approve(address,uint256)`; selected Permit2 `approve(address,address,uint160,uint48)` | ERC-20 allowance before/after observations consistent with calldata | Permit2 amount and expiration are decoded, but expiration/nonce cannot be fully represented by Consequence Graph v0.1, so Permit2 remains `UNDETERMINED`. |
-| `SWAP_EXACT_IN_V01` | V2 `swapExactTokensForTokens`; V3 `exactInputSingle` selected static tuple | Actual balance and allowance observations consistent with decoded token pair, recipient, and amount-in | Calldata `amountOutMinimum` is never treated as observed inflow. Unsupported router shapes or incomplete evidence are `UNDETERMINED`. |
+| `ERC20_TRANSFER_V01` | Selected pinned `transfer(address,uint256)` and `transferFrom(address,address,uint256)` exact-transfer semantics | Subject-oriented balance delta evidence consistent with calldata | Fee-on-transfer, proxy/code mismatch, nonstandard behavior, unrelated subject, or incomplete evidence is `UNDETERMINED`. |
+| `TOKEN_AUTHORITY_CHANGE_V01` | Pinned ERC-20 `approve(address,uint256)`; decoding for selected Permit2 `approve(address,address,uint160,uint48)` | ERC-20 allowance before/after; Permit2 owner/token/spender/amount/expiration/nonce observations | Permit2 expiration/nonce cannot be represented by Consequence Graph v0.1, so Permit2 remains `UNDETERMINED` even with consistent observations. |
+| `SWAP_EXACT_IN_V01` | Selected pinned V2 `swapExactTokensForTokens` and V3 `exactInputSingle` static tuple | Actual balance and allowance observations consistent with token pair, recipient, amount-in, and minimum-output lower bound | Calldata `amountOutMinimum` is never treated as observed inflow. Other router shapes, callbacks, or incomplete evidence are `UNDETERMINED`. |
+
+The runnable matrix includes `9500 USDC → observed output 4` as `PASS`, and `8000 USDC swap + MAX_UINT persistent approval` as `VIOLATION`. Both are computed through decoding, evidence interpretation, graph construction, and containment.
 
 The authorization-relevant projection helper exists only to compare routes after full graphs have been built. It does not replace the graph, erase provenance, or authorize execution.
 

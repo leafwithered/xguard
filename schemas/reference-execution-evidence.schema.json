@@ -27,14 +27,24 @@
       "properties": { "order": { "type": "integer", "minimum": 0 }, "owner": { "$ref": "common.schema.json#/$defs/Address" }, "asset": { "$ref": "common.schema.json#/$defs/Address" }, "spender": { "$ref": "common.schema.json#/$defs/Address" }, "beforeRawAmount": { "$ref": "common.schema.json#/$defs/Uint256String" }, "afterRawAmount": { "$ref": "common.schema.json#/$defs/Uint256String" } },
       "additionalProperties": false
     },
+    "Permit2Observation": {
+      "type": "object",
+      "required": ["order", "owner", "token", "spender", "amount", "expiration", "nonceBefore", "nonceAfter"],
+      "properties": {
+        "order": { "type": "integer", "minimum": 0 }, "owner": { "$ref": "common.schema.json#/$defs/Address" }, "token": { "$ref": "common.schema.json#/$defs/Address" }, "spender": { "$ref": "common.schema.json#/$defs/Address" },
+        "amount": { "$ref": "common.schema.json#/$defs/Uint256String" }, "expiration": { "$ref": "common.schema.json#/$defs/Uint256String" }, "nonceBefore": { "$ref": "common.schema.json#/$defs/Uint256String" }, "nonceAfter": { "$ref": "common.schema.json#/$defs/Uint256String" }
+      },
+      "additionalProperties": false
+    },
     "CallEvidence": {
       "type": "object",
-      "required": ["callId", "runtimeCodeHash", "adapterId", "adapterVersion", "coverageStatus", "balanceDeltas", "allowanceObservations", "provenance"],
+      "required": ["callId", "runtimeCodeHash", "adapterId", "adapterVersion", "coverageStatus", "balanceDeltas", "allowanceObservations", "permit2Observations", "provenance"],
       "properties": {
         "callId": { "$ref": "#/$defs/Identifier" }, "runtimeCodeHash": { "$ref": "#/$defs/CodeHash" }, "adapterId": { "$ref": "#/$defs/Identifier" },
         "adapterVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" }, "coverageStatus": { "$ref": "#/$defs/Coverage" },
         "balanceDeltas": { "type": "array", "maxItems": 256, "items": { "$ref": "#/$defs/BalanceDelta" } },
         "allowanceObservations": { "type": "array", "maxItems": 256, "items": { "$ref": "#/$defs/AllowanceObservation" } },
+        "permit2Observations": { "type": "array", "maxItems": 256, "items": { "$ref": "#/$defs/Permit2Observation" } },
         "provenance": { "const": "REFERENCE_OFFLINE_EVIDENCE" }
       },
       "additionalProperties": false

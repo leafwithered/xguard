@@ -44,6 +44,8 @@ Run the [deterministic outcome kernel](reference-kernel/README.md) for Manifest 
 
 The [Treasury Gate reference semantic profiles](reference-adapters/README.md) add selected, dependency-free EVM calldata decoders and code/version-bound offline evidence adapters for ERC-20 transfers and approvals plus V2/V3 exact-input swaps. They are narrow reference adapters, not full-EVM simulation or production chain evidence.
 
+The runnable matrix computes `9500 USDC → observed authorized output` as `PASS`, while `8000 USDC swap + MAX_UINT approval` is a containment `VIOLATION`.
+
 Run the offline public-artifact checks with:
 
 ```text

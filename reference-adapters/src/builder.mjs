@@ -96,7 +96,11 @@ function analyzeCall(call, callEvidence, entry, subject) {
         if (!consistent) addUnknown("ALLOWANCE_EVIDENCE_INCONSISTENT", `call ${call.callId} pre/post allowance evidence does not match approve calldata`);
       } else if (selector === SELECTORS.PERMIT2_APPROVE) {
         const decoded = decodePermit2Approve(call.data);
-        addUnknown("PERMIT2_STATE_DIMENSIONS_UNREPRESENTED", `decoded token=${decoded.token}, spender=${decoded.spender}, amount=${decoded.amount}, expiration=${decoded.expiration}; expiration and nonce are not represented by Consequence Graph v0.1`);
+        const observation = callEvidence.permit2Observations[0];
+        const consistent = callEvidence.permit2Observations.length === 1 && observation.owner === subject && observation.token === decoded.token
+          && observation.spender === decoded.spender && observation.amount === decoded.amount && observation.expiration === decoded.expiration;
+        if (!consistent) addUnknown("PERMIT2_EVIDENCE_INCONSISTENT", `call ${call.callId} lacks matching owner/token/spender/amount/expiration/nonce observations`);
+        else addUnknown("PERMIT2_STATE_DIMENSIONS_UNREPRESENTED", `decoded amount=${decoded.amount}, expiration=${decoded.expiration}, nonce=${observation.nonceBefore}->${observation.nonceAfter}; expiration and nonce are not represented by Consequence Graph v0.1`);
       } else addUnknown("UNSUPPORTED_SELECTOR", `selector ${selector} is outside TOKEN_AUTHORITY_CHANGE_V01`);
     } else if (entry.profile === "SWAP_EXACT_IN_V01") {
       const decoded = selector === SELECTORS.V2_SWAP_EXACT_TOKENS_FOR_TOKENS ? decodeV2SwapExactIn(call.data)

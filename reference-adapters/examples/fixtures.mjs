@@ -102,7 +102,7 @@ function evidenceForCall(call, { outflow = "9500", inflow = "4", allowanceBefore
   } else if (call.to === ADDRESSES.usdc && call.data.startsWith(SELECTORS.ERC20_APPROVE)) {
     allowanceObservations.push({ order: 0, owner: ADDRESSES.treasury, asset: ADDRESSES.usdc, spender: ADDRESSES.spender, beforeRawAmount: allowanceBefore, afterRawAmount: allowanceAfter });
   }
-  return { callId: call.callId, runtimeCodeHash: entry?.runtimeCodeHash ?? `0x${"00".repeat(32)}`, adapterId: entry?.adapterId ?? "org.xguard.unknown", adapterVersion: entry?.adapterVersion ?? "0.0.0", coverageStatus: entry?.coverage ?? "UNKNOWN", balanceDeltas, allowanceObservations, provenance: "REFERENCE_OFFLINE_EVIDENCE" };
+  return { callId: call.callId, runtimeCodeHash: entry?.runtimeCodeHash ?? `0x${"00".repeat(32)}`, adapterId: entry?.adapterId ?? "org.xguard.unknown", adapterVersion: entry?.adapterVersion ?? "0.0.0", coverageStatus: entry?.coverage ?? "UNKNOWN", balanceDeltas, allowanceObservations, permit2Observations: [], provenance: "REFERENCE_OFFLINE_EVIDENCE" };
 }
 
 export function evidenceFor(execution, options = {}) {
