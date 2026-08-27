@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:xguard:schema:safe-execution-binding:v0.1",
+  "title": "XGuard Safe execution binding v0.1",
+  "type": "object",
+  "required": ["bindingType", "safeAddress", "chainId", "safeTransactionFingerprint", "safeNonce", "proofFingerprint", "manifestFingerprint", "proposedExecutionFingerprint", "executionEvidenceFingerprint", "semanticRegistryFingerprint", "authorizationAttestationFingerprint", "evidenceAttestationFingerprint", "runtimeTrustConfigFingerprint", "verificationTimeUnixSeconds", "validAfter", "validUntil", "sequenceIdentifier"],
+  "properties": {
+    "bindingType": { "const": "xguard-safe-execution-binding-v0.1" },
+    "safeAddress": { "$ref": "common.schema.json#/$defs/Address" },
+    "chainId": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+    "safeTransactionFingerprint": { "$ref": "common.schema.json#/$defs/Fingerprint" },
+    "safeNonce": { "$ref": "common.schema.json#/$defs/Uint256String" },
+    "proofFingerprint": { "$ref": "common.schema.json#/$defs/Fingerprint" },
+    "manifestFingerprint": { "$ref": "common.schema.json#/$defs/Fingerprint" },
+    "proposedExecutionFingerprint": { "$ref": "common.schema.json#/$defs/Fingerprint" },
+    "executionEvidenceFingerprint": { "$ref": "common.schema.json#/$defs/Fingerprint" },
+    "semanticRegistryFingerprint": { "$ref": "common.schema.json#/$defs/Fingerprint" },
+    "authorizationAttestationFingerprint": { "$ref": "common.schema.json#/$defs/Fingerprint" },
+    "evidenceAttestationFingerprint": { "$ref": "common.schema.json#/$defs/Fingerprint" },
+    "runtimeTrustConfigFingerprint": { "$ref": "common.schema.json#/$defs/Fingerprint" },
+    "verificationTimeUnixSeconds": { "$ref": "common.schema.json#/$defs/Uint256String" },
+    "validAfter": { "$ref": "common.schema.json#/$defs/Uint256String" },
+    "validUntil": { "$ref": "common.schema.json#/$defs/Uint256String" },
+    "sequenceIdentifier": { "type": "string", "pattern": "^[A-Za-z0-9._:-]{1,96}$" }
+  },
+  "additionalProperties": false
+}

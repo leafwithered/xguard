@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:xguard:schema:safe-runtime-state:v0.1",
+  "title": "XGuard reference Safe nonce state v0.1",
+  "description": "Explicit in-memory reference runtime state, not live-chain evidence.",
+  "type": "object",
+  "required": ["stateType", "safeAddress", "chainId", "currentNonce", "provenance"],
+  "properties": {
+    "stateType": { "const": "xguard-reference-safe-nonce-state-v0.1" },
+    "safeAddress": { "$ref": "common.schema.json#/$defs/Address" },
+    "chainId": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+    "currentNonce": { "$ref": "common.schema.json#/$defs/Uint256String" },
+    "provenance": { "const": "REFERENCE_RUNTIME_STATE" }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:xguard:schema:safe-transaction:v0.1",
+  "title": "XGuard Safe transaction v0.1",
+  "description": "Canonical offline Safe transaction input. Its XGuard fingerprint is domain-separated SHA-256 and is not a Safe EIP-712 transaction hash.",
+  "type": "object",
+  "required": ["safeTransactionType", "executionType", "safeAddress", "chainId", "to", "value", "data", "operation", "safeTxGas", "baseGas", "gasPrice", "gasToken", "refundReceiver", "nonce"],
+  "properties": {
+    "safeTransactionType": { "const": "xguard-safe-transaction-v0.1" },
+    "executionType": { "const": "SAFE_TRANSACTION" },
+    "safeAddress": { "$ref": "common.schema.json#/$defs/Address" },
+    "chainId": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+    "to": { "$ref": "common.schema.json#/$defs/Address" },
+    "value": { "$ref": "common.schema.json#/$defs/Uint256String" },
+    "data": { "type": "string", "pattern": "^0x(?:[0-9a-f]{2})*$" },
+    "operation": { "enum": ["CALL", "DELEGATECALL"] },
+    "safeTxGas": { "$ref": "common.schema.json#/$defs/Uint256String" },
+    "baseGas": { "$ref": "common.schema.json#/$defs/Uint256String" },
+    "gasPrice": { "$ref": "common.schema.json#/$defs/Uint256String" },
+    "gasToken": { "$ref": "#/$defs/AddressIncludingZero" },
+    "refundReceiver": { "$ref": "#/$defs/AddressIncludingZero" },
+    "nonce": { "$ref": "common.schema.json#/$defs/Uint256String" }
+  },
+  "additionalProperties": false,
+  "$defs": { "AddressIncludingZero": { "type": "string", "pattern": "^0x[0-9a-f]{40}$" } }
+}

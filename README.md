@@ -48,6 +48,10 @@ The runnable matrix computes `9500 USDC → observed authorized output` as `PASS
 
 The [reconstructable authorization proof](reference-proof/README.md) completes the reference **Define → Derive → Prove → Verify** path. Proof `VALID` means same-codebase independent reconstruction succeeded; it is not runtime authorization. The separate [reference trust profile](reference-trust/README.md) requires an externally trusted policy authority and an independently configured evidence issuer to authenticate the exact bound artifacts before the 9500 USDC case may reach `WOULD_EXECUTE`. The hidden MAX_UINT approval remains `VIOLATION`, produces no authorization proof, and remains blocked.
 
+The [Safe-bound reference execution gate](reference-runtime/SAFE_RUNTIME_REFERENCE.md) adds a narrow in-memory enforcement example for a single Safe `CALL`. It re-verifies proof and trust inputs, requires exact Safe transaction and nonce bindings, and consumes a process-local replay identity. It neither derives a Safe EIP-712 transaction hash nor signs, broadcasts, or executes transactions.
+
+The demonstrated reference path is **Define → Derive → Prove → Authenticate → Bind to Runtime Transaction → Gate**.
+
 Run the offline public-artifact checks with:
 
 ```text
@@ -61,6 +65,9 @@ npm run treasury:demo
 npm run test:proof
 npm run proof:mutation
 npm run test:trust
+npm run test:safe-runtime
+npm run safe:mutation
+npm run safe:demo
 npm run treasury:proof-demo
 npm run treasury:authenticated-demo
 ```
@@ -102,7 +109,7 @@ The repository provides public specifications, logical schemas, a synthetic dete
 - all-EVM semantic coverage
 - production EVM semantic adapters or simulation
 - wallet-native authorization signatures, live-chain evidence verification, or production trust anchors
-- runtime nonce consumption or replay enforcement
+- durable, distributed, or live-chain Safe nonce consumption and replay enforcement
 - mandatory enterprise runtime enforcement
 - production ERC-7579 integration
 - production MPC or custody integration

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:xguard:schema:safe-runtime-policy:v0.1",
+  "title": "XGuard Safe reference runtime policy v0.1",
+  "type": "object",
+  "required": ["policyType", "supportedExecutionType", "allowedOperation", "requireProof", "requireAuthorizationAttestation", "requireEvidenceAttestation", "requireExactNonce", "requireUnusedAuthorization", "maxGateAgeSeconds"],
+  "properties": {
+    "policyType": { "const": "xguard-safe-runtime-policy-v0.1" },
+    "supportedExecutionType": { "const": "SAFE_TRANSACTION" },
+    "allowedOperation": { "const": "CALL" },
+    "requireProof": { "const": true },
+    "requireAuthorizationAttestation": { "const": true },
+    "requireEvidenceAttestation": { "const": true },
+    "requireExactNonce": { "const": true },
+    "requireUnusedAuthorization": { "const": true },
+    "maxGateAgeSeconds": { "$ref": "common.schema.json#/$defs/Uint256String" }
+  },
+  "additionalProperties": false
+}
