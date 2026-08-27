@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { generateAuthorizationProof } from "../src/index.mjs";
-import { gateAuthorization } from "../../reference-verifier/src/index.mjs";
+import { gateAuthorization, verifyAuthorizationProof } from "../../reference-verifier/src/index.mjs";
 import { ADDRESSES, proofInputs } from "../examples/fixtures.mjs";
 
 const maximum = ((1n << 256n) - 1n).toString(10);
@@ -37,7 +37,8 @@ const mutations = [
 
 test("valid baseline verifies and every critical mutation blocks", async (suite) => {
   const baseline = generateAuthorizationProof(proofInputs());
-  assert.equal(gateAuthorization(JSON.parse(JSON.stringify(baseline)), { verificationTimeUnixSeconds: "200" }).disposition, "WOULD_EXECUTE");
+  assert.equal(verifyAuthorizationProof(JSON.parse(JSON.stringify(baseline)), { verificationTimeUnixSeconds: "200" }).status, "VALID");
+  assert.equal(gateAuthorization(JSON.parse(JSON.stringify(baseline)), { verificationTimeUnixSeconds: "200" }).disposition, "BLOCK");
   for (const [name, mutate] of mutations) await suite.test(name, () => {
     const proof = JSON.parse(JSON.stringify(baseline)); mutate(proof);
     const gate = gateAuthorization(proof, { verificationTimeUnixSeconds: "200" });

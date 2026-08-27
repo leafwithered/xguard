@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:xguard:schema:trusted-authority-set:v0.1",
+  "title": "XGuard reference external trust sets v0.1",
+  "description": "External authorization-authority and evidence-issuer trust roots. Attestations never carry their own trusted key.",
+  "oneOf": [
+    { "$ref": "#/$defs/AuthorizationAuthoritySet" },
+    { "$ref": "#/$defs/EvidenceIssuerSet" }
+  ],
+  "$defs": {
+    "Identifier": { "type": "string", "pattern": "^[A-Za-z0-9._:-]{1,96}$" },
+    "PublicKey": { "type": "string", "pattern": "^[A-Za-z0-9_-]{59}$" },
+    "Profile": { "enum": ["ERC20_TRANSFER_V01", "TOKEN_AUTHORITY_CHANGE_V01", "SWAP_EXACT_IN_V01"] },
+    "AuthorizationAuthority": {
+      "type": "object",
+      "required": ["issuerId", "keyId", "algorithm", "publicKeyEncoding", "publicKey", "status", "allowedSubjects", "validAfter", "validUntil"],
+      "properties": {
+        "issuerId": { "$ref": "#/$defs/Identifier" }, "keyId": { "$ref": "#/$defs/Identifier" }, "algorithm": { "const": "Ed25519" },
+        "publicKeyEncoding": { "const": "base64url-spki-der" }, "publicKey": { "$ref": "#/$defs/PublicKey" }, "status": { "enum": ["ACTIVE", "REVOKED"] },
+        "allowedSubjects": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "common.schema.json#/$defs/Address" } },
+        "validAfter": { "$ref": "common.schema.json#/$defs/Uint256String" }, "validUntil": { "$ref": "common.schema.json#/$defs/Uint256String" }
+      },
+      "additionalProperties": false
+    },
+    "EvidenceIssuer": {
+      "type": "object",
+      "required": ["issuerId", "keyId", "algorithm", "publicKeyEncoding", "publicKey", "status", "allowedProfiles", "validAfter", "validUntil"],
+      "properties": {
+        "issuerId": { "$ref": "#/$defs/Identifier" }, "keyId": { "$ref": "#/$defs/Identifier" }, "algorithm": { "const": "Ed25519" },
+        "publicKeyEncoding": { "const": "base64url-spki-der" }, "publicKey": { "$ref": "#/$defs/PublicKey" }, "status": { "enum": ["ACTIVE", "REVOKED"] },
+        "allowedProfiles": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/Profile" } },
+        "validAfter": { "$ref": "common.schema.json#/$defs/Uint256String" }, "validUntil": { "$ref": "common.schema.json#/$defs/Uint256String" }
+      },
+      "additionalProperties": false
+    },
+    "AuthorizationAuthoritySet": {
+      "type": "object", "required": ["trustSetType", "authorities"],
+      "properties": { "trustSetType": { "const": "xguard-trusted-authorization-authority-set-v0.1" }, "authorities": { "type": "array", "items": { "$ref": "#/$defs/AuthorizationAuthority" } } },
+      "additionalProperties": false
+    },
+    "EvidenceIssuerSet": {
+      "type": "object", "required": ["trustSetType", "issuers"],
+      "properties": { "trustSetType": { "const": "xguard-trusted-evidence-issuer-set-v0.1" }, "issuers": { "type": "array", "items": { "$ref": "#/$defs/EvidenceIssuer" } } },
+      "additionalProperties": false
+    }
+  }
+}

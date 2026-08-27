@@ -10,7 +10,8 @@ const verify = (proof, time = "200") => verifyAuthorizationProof(proof, { verifi
 test("PASS + COMPLETE generates a reconstructable authorization proof", () => {
   const proof = generateAuthorizationProof(proofInputs()); const verification = verify(JSON.parse(JSON.stringify(proof)));
   assert.equal(verification.status, "VALID"); assert.equal(verification.reconstructedContainment.semanticResult, "PASS");
-  assert.equal(gateAuthorization(proof, { verificationTimeUnixSeconds: "200" }).disposition, "WOULD_EXECUTE");
+  const unauthenticated = gateAuthorization(proof, { verificationTimeUnixSeconds: "200" });
+  assert.equal(unauthenticated.reasonCode, "AUTHORIZATION_TRUST_REQUIRED"); assert.equal(unauthenticated.disposition, "BLOCK");
 });
 
 test("non-PASS outcomes receive receipts but no authorization proof", async (suite) => {

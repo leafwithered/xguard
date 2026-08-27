@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:xguard:schema:authorization-attestation:v0.1",
+  "title": "XGuard authorization attestation v0.1",
+  "description": "Reference Ed25519 authentication by an externally trusted policy authority. It does not prove wallet ownership.",
+  "type": "object",
+  "required": ["attestationBody", "attestationBodyFingerprint", "signature"],
+  "properties": {
+    "attestationBody": { "$ref": "#/$defs/Body" },
+    "attestationBodyFingerprint": { "$ref": "common.schema.json#/$defs/Fingerprint" },
+    "signature": { "$ref": "#/$defs/Signature" }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "Identifier": { "type": "string", "pattern": "^[A-Za-z0-9._:-]{1,96}$" },
+    "Signature": { "type": "string", "pattern": "^[A-Za-z0-9_-]{86}$" },
+    "Body": {
+      "type": "object",
+      "required": ["attestationType", "issuerId", "keyId", "algorithm", "signatureEncoding", "canonicalizationVersion", "authorizationId", "authorizingSubject", "manifestFingerprint", "validAfter", "validUntil", "issuedAtUnixSeconds"],
+      "properties": {
+        "attestationType": { "const": "xguard-authorization-attestation-v0.1" },
+        "issuerId": { "$ref": "#/$defs/Identifier" },
+        "keyId": { "$ref": "#/$defs/Identifier" },
+        "algorithm": { "const": "Ed25519" },
+        "signatureEncoding": { "const": "base64url" },
+        "canonicalizationVersion": { "const": "XGUARD_CANONICAL_JSON_V01" },
+        "authorizationId": { "$ref": "#/$defs/Identifier" },
+        "authorizingSubject": { "$ref": "common.schema.json#/$defs/Address" },
+        "manifestFingerprint": { "$ref": "common.schema.json#/$defs/Fingerprint" },
+        "validAfter": { "$ref": "common.schema.json#/$defs/Uint256String" },
+        "validUntil": { "$ref": "common.schema.json#/$defs/Uint256String" },
+        "issuedAtUnixSeconds": { "$ref": "common.schema.json#/$defs/Uint256String" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

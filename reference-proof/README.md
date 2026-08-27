@@ -8,11 +8,11 @@ This is a **hash-bound reconstructable authorization evidence package**. It is n
 
 | Containment | Evaluation receipt | Authorization proof | Gate |
 | --- | --- | --- | --- |
-| `PASS` + `COMPLETE` | Optional/yes | Yes | `VALID` may produce `WOULD_EXECUTE` |
+| `PASS` + `COMPLETE` | Optional/yes | Yes | `VALID` requires separate authorization and evidence authentication before `WOULD_EXECUTE` |
 | `VIOLATION` | Yes | No (`NOT_ELIGIBLE`) | `BLOCK` |
 | `UNDETERMINED` | Yes | No (`NOT_ELIGIBLE`) | `BLOCK` |
 
-The runtime proof gate never accepts an Evaluation Receipt. A supplied `PASS`, IR, graph, containment result, or fingerprint is never trusted: it must match reconstruction from the package's Manifest, exact proposed execution, offline reference evidence, registry snapshot, and evaluation context.
+The runtime proof gate never accepts an Evaluation Receipt. A supplied `PASS`, IR, graph, containment result, or fingerprint is never trusted: it must match reconstruction from the package's Manifest, exact proposed execution, offline reference evidence, registry snapshot, and evaluation context. Reconstruction `VALID` alone is not runtime authorization; the authenticated gate also requires externally trusted authorization and evidence attestations.
 
 ## Binding and replay boundary
 

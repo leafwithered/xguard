@@ -4,6 +4,7 @@ import { ReferenceEvmConsequenceBuilder } from "../../reference-adapters/src/bui
 import { normalizeEvidence, normalizeExecution } from "../../reference-adapters/src/model.mjs";
 import { componentFingerprints, proofBodyFingerprint, CANONICALIZATION_VERSION, HASH_SUITE } from "../../reference-proof/src/fingerprints.mjs";
 import { equalCanonical, normalizeRegistrySnapshot, semanticBindings, validateProofEnvelope } from "../../reference-proof/src/model.mjs";
+import { verifyAuthorizationAttestation, verifyEvidenceAttestation } from "../../reference-trust/src/verifier.mjs";
 
 function result(status, reasonCode, reconstructedContainment = null) { return { verificationType: "xguard-proof-verification-result-v0.1", status, reasonCode, reconstructedContainment }; }
 
@@ -68,8 +69,35 @@ export function verifyAuthorizationProof(serializedProof, { verificationTimeUnix
   }
 }
 
-export function gateAuthorization(proof, options) {
-  const verification = verifyAuthorizationProof(proof, options);
-  const wouldExecute = verification.status === "VALID" && verification.reconstructedContainment?.semanticResult === "PASS" && verification.reconstructedContainment?.coverageStatus === "COMPLETE";
-  return { gateType: "xguard-reference-proof-gate-v0.1", verification, disposition: wouldExecute ? "WOULD_EXECUTE" : "BLOCK" };
+export function gateAuthenticatedAuthorization({ proof, authorizationAttestation, evidenceAttestation, trustedAuthorizationAuthorities, trustedEvidenceIssuers, verificationTimeUnixSeconds } = {}) {
+  const time = { verificationTimeUnixSeconds };
+  const verification = verifyAuthorizationProof(proof, time);
+  const blocked = (reasonCode, authorizationAuthentication = null, evidenceAuthentication = null) => ({
+    gateType: "xguard-authenticated-authorization-gate-v0.1", verification, authorizationAuthentication,
+    evidenceAuthentication, reasonCode, disposition: "BLOCK"
+  });
+  if (verification.status !== "VALID") return blocked("RECONSTRUCTION_NOT_VALID");
+  if (authorizationAttestation === undefined || trustedAuthorizationAuthorities === undefined) return blocked("AUTHORIZATION_TRUST_REQUIRED");
+  const authorizationAuthentication = verifyAuthorizationAttestation(proof, authorizationAttestation, trustedAuthorizationAuthorities, time);
+  if (authorizationAuthentication.status !== "AUTHENTIC") return blocked("AUTHORIZATION_NOT_AUTHENTIC", authorizationAuthentication);
+  if (evidenceAttestation === undefined || trustedEvidenceIssuers === undefined) return blocked("EVIDENCE_TRUST_REQUIRED", authorizationAuthentication);
+  const evidenceAuthentication = verifyEvidenceAttestation(proof, evidenceAttestation, trustedEvidenceIssuers, time);
+  if (evidenceAuthentication.status !== "AUTHENTIC") return blocked("EVIDENCE_NOT_AUTHENTIC", authorizationAuthentication, evidenceAuthentication);
+  const wouldExecute = verification.reconstructedContainment?.semanticResult === "PASS" && verification.reconstructedContainment?.coverageStatus === "COMPLETE";
+  return {
+    gateType: "xguard-authenticated-authorization-gate-v0.1", verification, authorizationAuthentication,
+    evidenceAuthentication, reasonCode: wouldExecute ? "AUTHENTICATED_CONTAINMENT_PASS" : "CONTAINMENT_NOT_EXECUTABLE",
+    disposition: wouldExecute ? "WOULD_EXECUTE" : "BLOCK"
+  };
+}
+
+export function gateAuthorization(proof, options = {}) {
+  return gateAuthenticatedAuthorization({
+    proof,
+    authorizationAttestation: options.authorizationAttestation,
+    evidenceAttestation: options.evidenceAttestation,
+    trustedAuthorizationAuthorities: options.trustedAuthorizationAuthorities,
+    trustedEvidenceIssuers: options.trustedEvidenceIssuers,
+    verificationTimeUnixSeconds: options.verificationTimeUnixSeconds
+  });
 }

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:xguard:schema:evidence-attestation:v0.1",
+  "title": "XGuard evidence attestation v0.1",
+  "description": "Reference Ed25519 authentication by an externally trusted evidence issuer. It is not an Ethereum state proof or truth guarantee.",
+  "type": "object",
+  "required": ["attestationBody", "attestationBodyFingerprint", "signature"],
+  "properties": {
+    "attestationBody": { "$ref": "#/$defs/Body" },
+    "attestationBodyFingerprint": { "$ref": "common.schema.json#/$defs/Fingerprint" },
+    "signature": { "$ref": "#/$defs/Signature" }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "Identifier": { "type": "string", "pattern": "^[A-Za-z0-9._:-]{1,96}$" },
+    "Signature": { "type": "string", "pattern": "^[A-Za-z0-9_-]{86}$" },
+    "Profile": { "enum": ["ERC20_TRANSFER_V01", "TOKEN_AUTHORITY_CHANGE_V01", "SWAP_EXACT_IN_V01"] },
+    "Body": {
+      "type": "object",
+      "required": ["attestationType", "issuerId", "keyId", "algorithm", "signatureEncoding", "canonicalizationVersion", "proposedExecutionFingerprint", "executionEvidenceFingerprint", "semanticRegistryFingerprint", "chainId", "subject", "evaluatedAtUnixSeconds", "issuedAtUnixSeconds", "validUntilUnixSeconds", "profiles", "coverageStatus"],
+      "properties": {
+        "attestationType": { "const": "xguard-evidence-attestation-v0.1" },
+        "issuerId": { "$ref": "#/$defs/Identifier" },
+        "keyId": { "$ref": "#/$defs/Identifier" },
+        "algorithm": { "const": "Ed25519" },
+        "signatureEncoding": { "const": "base64url" },
+        "canonicalizationVersion": { "const": "XGUARD_CANONICAL_JSON_V01" },
+        "proposedExecutionFingerprint": { "$ref": "common.schema.json#/$defs/Fingerprint" },
+        "executionEvidenceFingerprint": { "$ref": "common.schema.json#/$defs/Fingerprint" },
+        "semanticRegistryFingerprint": { "$ref": "common.schema.json#/$defs/Fingerprint" },
+        "chainId": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+        "subject": { "$ref": "common.schema.json#/$defs/Address" },
+        "evaluatedAtUnixSeconds": { "$ref": "common.schema.json#/$defs/Uint256String" },
+        "issuedAtUnixSeconds": { "$ref": "common.schema.json#/$defs/Uint256String" },
+        "validUntilUnixSeconds": { "$ref": "common.schema.json#/$defs/Uint256String" },
+        "profiles": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/Profile" } },
+        "coverageStatus": { "const": "COMPLETE" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

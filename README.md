@@ -25,7 +25,7 @@ Authorization evaluation is deterministic for the same complete, normalized arti
 | `VIOLATION` | At least one consequence exceeds or contradicts the authority boundary. | Block. |
 | `UNDETERMINED` | The system cannot prove containment because semantics, evidence, context, or support is incomplete. | Block. |
 
-After `PASS`, Proof or Attestation verification has its own `VALID`, `INVALID`, or `UNSUPPORTED` result. Only the application's separately defined enforcement gate may decide whether a verified, eligible execution proceeds.
+After `PASS`, proof reconstruction has its own `VALID`, `INVALID`, or `UNSUPPORTED` result. Authorization and evidence attestations separately return `AUTHENTIC`, `INVALID`, or `UNSUPPORTED`. Only the authenticated enforcement gate may decide whether an eligible execution proceeds.
 
 ## What is here
 
@@ -46,7 +46,7 @@ The [Treasury Gate reference semantic profiles](reference-adapters/README.md) ad
 
 The runnable matrix computes `9500 USDC → observed authorized output` as `PASS`, while `8000 USDC swap + MAX_UINT approval` is a containment `VIOLATION`.
 
-The [reconstructable authorization proof](reference-proof/README.md) completes the reference **Define → Derive → Prove → Verify** path: the authorized 9500 USDC case produces a hash-bound package, independently reconstructs to `VALID`, and reaches `WOULD_EXECUTE`; the hidden MAX_UINT approval remains `VIOLATION`, produces no authorization proof, and remains blocked.
+The [reconstructable authorization proof](reference-proof/README.md) completes the reference **Define → Derive → Prove → Verify** path. Proof `VALID` means same-codebase independent reconstruction succeeded; it is not runtime authorization. The separate [reference trust profile](reference-trust/README.md) requires an externally trusted policy authority and an independently configured evidence issuer to authenticate the exact bound artifacts before the 9500 USDC case may reach `WOULD_EXECUTE`. The hidden MAX_UINT approval remains `VIOLATION`, produces no authorization proof, and remains blocked.
 
 Run the offline public-artifact checks with:
 
@@ -60,20 +60,22 @@ npm run treasury:mutation
 npm run treasury:demo
 npm run test:proof
 npm run proof:mutation
+npm run test:trust
 npm run treasury:proof-demo
+npm run treasury:authenticated-demo
 ```
 
 No dependency installation is required for these validation, kernel-test, and demo commands.
 
-Computed demo outcomes from the synthetic reference profile are:
+Computed semantic outcomes from the synthetic reference profile are:
 
 ```text
-PASS         -> WOULD_EXECUTE (COMPLETE coverage)
+PASS         -> ELIGIBLE_FOR_AUTHENTICATED_GATE (COMPLETE coverage)
 VIOLATION    -> BLOCK
 UNDETERMINED -> BLOCK (non-complete coverage)
 ```
 
-The demo derives these decisions by compiling the Manifest, building the canonical Consequence Graph, and evaluating containment; they are not prepared response fixtures.
+The historical kernel demo labels semantic PASS as `WOULD_EXECUTE`, but that is not runtime authorization. The authenticated gate requires proof `VALID` plus both trust layers `AUTHENTIC`. The demos derive their decisions rather than reading prepared response fixtures.
 
 ## What XGuard is not
 
@@ -99,7 +101,8 @@ The repository provides public specifications, logical schemas, a synthetic dete
 - an Atomic Runtime Invariant Engine
 - all-EVM semantic coverage
 - production EVM semantic adapters or simulation
-- proof generation or independent proof verification for Manifest/IR v0.4
+- wallet-native authorization signatures, live-chain evidence verification, or production trust anchors
+- runtime nonce consumption or replay enforcement
 - mandatory enterprise runtime enforcement
 - production ERC-7579 integration
 - production MPC or custody integration
