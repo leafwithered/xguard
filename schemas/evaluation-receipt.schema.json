@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:xguard:schema:evaluation-receipt:v0.1",
+  "title": "XGuard evaluation receipt v0.1",
+  "description": "Audit and analysis receipt. Never accepted by the authorization proof gate.",
+  "type": "object",
+  "required": ["receiptBody", "receiptFingerprint"],
+  "properties": {
+    "receiptBody": {
+      "type": "object", "required": ["receiptType", "authorizationId", "decision", "coverage", "findings", "evaluatedAtUnixSeconds", "sourceFingerprints"],
+      "properties": { "receiptType": { "const": "xguard-evaluation-receipt-v0.1" }, "authorizationId": { "type": "string" }, "decision": { "enum": ["PASS", "VIOLATION", "UNDETERMINED"] }, "coverage": { "$ref": "consequence-graph.schema.json#/$defs/Coverage" }, "findings": { "type": "array", "items": { "$ref": "#/$defs/Finding" } }, "evaluatedAtUnixSeconds": { "$ref": "common.schema.json#/$defs/Uint256String" }, "sourceFingerprints": { "$ref": "#/$defs/SourceFingerprints" } },
+      "additionalProperties": false
+    },
+    "receiptFingerprint": { "$ref": "common.schema.json#/$defs/Fingerprint" }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "SourceFingerprints": { "type": "object", "required": ["manifest", "proposedExecution", "executionEvidence", "semanticRegistry", "evaluationContext"], "properties": { "manifest": { "$ref": "common.schema.json#/$defs/Fingerprint" }, "proposedExecution": { "$ref": "common.schema.json#/$defs/Fingerprint" }, "executionEvidence": { "$ref": "common.schema.json#/$defs/Fingerprint" }, "semanticRegistry": { "$ref": "common.schema.json#/$defs/Fingerprint" }, "evaluationContext": { "$ref": "common.schema.json#/$defs/Fingerprint" } }, "additionalProperties": false },
+    "Finding": { "type": "object", "required": ["invariantId", "invariantType", "stateRequirement", "coverageRequirement", "status", "reasonCode", "relevantEffectNodeIds", "authorizedBounds", "observedValues"], "properties": { "invariantId": { "type": ["string", "null"] }, "invariantType": { "type": "string" }, "stateRequirement": { "type": "string" }, "coverageRequirement": { "type": "string" }, "status": { "enum": ["PASS", "VIOLATION", "UNDETERMINED"] }, "reasonCode": { "type": "string" }, "relevantEffectNodeIds": { "type": "array", "items": { "type": "string" } }, "authorizedBounds": { "type": ["string", "null"] }, "observedValues": { "type": ["string", "null"] } }, "additionalProperties": false }
+  }
+}

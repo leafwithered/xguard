@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:xguard:schema:authorization-proof:v0.3",
+  "title": "XGuard reconstructable authorization proof v0.3",
+  "description": "Hash-bound same-codebase reconstruction package. Not a SNARK, chain-state proof, TEE attestation, or live execution guarantee.",
+  "type": "object",
+  "required": ["proofBody", "proofFingerprint"],
+  "properties": {
+    "proofBody": { "$ref": "#/$defs/ProofBody" },
+    "proofFingerprint": { "$ref": "common.schema.json#/$defs/Fingerprint" }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "ProofBody": {
+      "type": "object",
+      "required": ["proofType", "authorizationId", "canonicalizationVersion", "hashSuite", "issuedAtUnixSeconds", "completeCoverage", "sourceInputs", "derivedArtifacts", "componentFingerprints", "semanticBindings", "executionBinding"],
+      "properties": {
+        "proofType": { "const": "xguard-authorization-proof-v0.3" },
+        "authorizationId": { "type": "string", "pattern": "^[A-Za-z0-9._:-]{1,96}$" },
+        "canonicalizationVersion": { "const": "XGUARD_CANONICAL_JSON_V01" },
+        "hashSuite": { "const": "SHA-256" },
+        "issuedAtUnixSeconds": { "$ref": "common.schema.json#/$defs/Uint256String" },
+        "completeCoverage": { "const": true },
+        "sourceInputs": { "$ref": "#/$defs/SourceInputs" },
+        "derivedArtifacts": { "$ref": "#/$defs/DerivedArtifacts" },
+        "componentFingerprints": { "$ref": "#/$defs/ComponentFingerprints" },
+        "semanticBindings": { "$ref": "#/$defs/SemanticBindings" },
+        "executionBinding": { "$ref": "#/$defs/ExecutionBinding" }
+      },
+      "additionalProperties": false
+    },
+    "SourceInputs": {
+      "type": "object", "required": ["manifest", "proposedExecution", "executionEvidence", "semanticRegistry", "evaluationContext"],
+      "properties": {
+        "manifest": { "$ref": "authorization-manifest-v0.4.schema.json" },
+        "proposedExecution": { "$ref": "evm-execution.schema.json" },
+        "executionEvidence": { "$ref": "reference-execution-evidence.schema.json" },
+        "semanticRegistry": { "$ref": "#/$defs/RegistrySnapshot" },
+        "evaluationContext": { "$ref": "#/$defs/ProofEvaluationContext" }
+      }, "additionalProperties": false
+    },
+    "DerivedArtifacts": {
+      "type": "object", "required": ["invariantIR", "consequenceGraph", "containmentResult"],
+      "properties": { "invariantIR": { "$ref": "invariant-ir-v0.4.schema.json" }, "consequenceGraph": { "$ref": "consequence-graph.schema.json" }, "containmentResult": { "$ref": "#/$defs/ContainmentResult" } }, "additionalProperties": false
+    },
+    "ComponentFingerprints": {
+      "type": "object", "required": ["manifest", "invariantIR", "proposedExecution", "executionEvidence", "semanticRegistry", "consequenceGraph", "containmentResult", "evaluationContext"],
+      "properties": { "manifest": { "$ref": "common.schema.json#/$defs/Fingerprint" }, "invariantIR": { "$ref": "common.schema.json#/$defs/Fingerprint" }, "proposedExecution": { "$ref": "common.schema.json#/$defs/Fingerprint" }, "executionEvidence": { "$ref": "common.schema.json#/$defs/Fingerprint" }, "semanticRegistry": { "$ref": "common.schema.json#/$defs/Fingerprint" }, "consequenceGraph": { "$ref": "common.schema.json#/$defs/Fingerprint" }, "containmentResult": { "$ref": "common.schema.json#/$defs/Fingerprint" }, "evaluationContext": { "$ref": "common.schema.json#/$defs/Fingerprint" } }, "additionalProperties": false
+    },
+    "SemanticBindings": {
+      "type": "object", "required": ["profiles", "adapters", "runtimeTargets"],
+      "properties": {
+        "profiles": { "type": "array", "uniqueItems": true, "items": { "enum": ["ERC20_TRANSFER_V01", "TOKEN_AUTHORITY_CHANGE_V01", "SWAP_EXACT_IN_V01"] } },
+        "adapters": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/Adapter" } },
+        "runtimeTargets": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/RuntimeTarget" } }
+      }, "additionalProperties": false
+    },
+    "Adapter": { "type": "object", "required": ["adapterId", "adapterVersion"], "properties": { "adapterId": { "type": "string", "pattern": "^[A-Za-z0-9._:-]{1,96}$" }, "adapterVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" } }, "additionalProperties": false },
+    "RuntimeTarget": { "type": "object", "required": ["chainId", "target", "runtimeCodeHash", "profile", "adapterId", "adapterVersion"], "properties": { "chainId": { "type": "integer", "minimum": 1 }, "target": { "$ref": "common.schema.json#/$defs/Address" }, "runtimeCodeHash": { "type": "string", "pattern": "^0x[0-9a-f]{64}$" }, "profile": { "type": "string" }, "adapterId": { "type": "string" }, "adapterVersion": { "type": "string" } }, "additionalProperties": false },
+    "ExecutionBinding": {
+      "type": "object", "required": ["bindingType", "chainId", "authorizingAccount", "executionFingerprint", "sequenceIdentifier", "evaluatedAtUnixSeconds", "validAfter", "validUntil", "registryFingerprint", "stateEvidenceFingerprint", "observationBlock"],
+      "properties": { "bindingType": { "const": "xguard-execution-binding-v0.1" }, "chainId": { "type": "integer", "minimum": 1 }, "authorizingAccount": { "$ref": "common.schema.json#/$defs/Address" }, "executionFingerprint": { "$ref": "common.schema.json#/$defs/Fingerprint" }, "sequenceIdentifier": { "type": "string", "pattern": "^[A-Za-z0-9._:-]{1,96}$" }, "evaluatedAtUnixSeconds": { "$ref": "common.schema.json#/$defs/Uint256String" }, "validAfter": { "$ref": "common.schema.json#/$defs/Uint256String" }, "validUntil": { "$ref": "common.schema.json#/$defs/Uint256String" }, "registryFingerprint": { "$ref": "common.schema.json#/$defs/Fingerprint" }, "stateEvidenceFingerprint": { "$ref": "common.schema.json#/$defs/Fingerprint" }, "observationBlock": { "$ref": "#/$defs/ObservationBlock" } }, "additionalProperties": false
+    },
+    "ObservationBlock": { "type": "object", "required": ["status", "provenance"], "properties": { "status": { "const": "ABSENT" }, "provenance": { "const": "REFERENCE_OFFLINE_EVIDENCE" } }, "additionalProperties": false },
+    "ProofEvaluationContext": { "type": "object", "required": ["chainId", "subject", "evaluatedAtUnixSeconds"], "properties": { "chainId": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 }, "subject": { "$ref": "common.schema.json#/$defs/Address" }, "evaluatedAtUnixSeconds": { "$ref": "common.schema.json#/$defs/Uint64String" } }, "additionalProperties": false },
+    "RegistrySnapshot": { "type": "object", "required": ["registryType", "registryVersion", "entries"], "properties": { "registryType": { "const": "xguard-semantic-profile-registry-v0.1" }, "registryVersion": { "const": "0.1.0" }, "entries": { "$ref": "semantic-profile-registry.schema.json" } }, "additionalProperties": false },
+    "ContainmentResult": {
+      "type": "object", "required": ["resultType", "authorizationId", "irFingerprint", "graphFingerprint", "contextFingerprint", "semanticResult", "coverageStatus", "findings"],
+      "properties": { "resultType": { "const": "xguard-containment-result-v0.4" }, "authorizationId": { "type": "string" }, "irFingerprint": { "$ref": "common.schema.json#/$defs/Fingerprint" }, "graphFingerprint": { "$ref": "common.schema.json#/$defs/Fingerprint" }, "contextFingerprint": { "$ref": "common.schema.json#/$defs/Fingerprint" }, "semanticResult": { "enum": ["PASS", "VIOLATION", "UNDETERMINED"] }, "coverageStatus": { "enum": ["COMPLETE", "PARTIAL", "UNKNOWN"] }, "findings": { "type": "array", "items": { "$ref": "#/$defs/Finding" } } }, "additionalProperties": false
+    },
+    "Finding": { "type": "object", "required": ["invariantId", "invariantType", "stateRequirement", "coverageRequirement", "status", "reasonCode", "relevantEffectNodeIds", "authorizedBounds", "observedValues"], "properties": { "invariantId": { "type": ["string", "null"] }, "invariantType": { "type": "string" }, "stateRequirement": { "type": "string" }, "coverageRequirement": { "type": "string" }, "status": { "enum": ["PASS", "VIOLATION", "UNDETERMINED"] }, "reasonCode": { "type": "string" }, "relevantEffectNodeIds": { "type": "array", "items": { "type": "string" } }, "authorizedBounds": { "type": ["string", "null"] }, "observedValues": { "type": ["string", "null"] } }, "additionalProperties": false }
+  }
+}

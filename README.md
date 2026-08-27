@@ -46,6 +46,8 @@ The [Treasury Gate reference semantic profiles](reference-adapters/README.md) ad
 
 The runnable matrix computes `9500 USDC → observed authorized output` as `PASS`, while `8000 USDC swap + MAX_UINT approval` is a containment `VIOLATION`.
 
+The [reconstructable authorization proof](reference-proof/README.md) completes the reference **Define → Derive → Prove → Verify** path: the authorized 9500 USDC case produces a hash-bound package, independently reconstructs to `VALID`, and reaches `WOULD_EXECUTE`; the hidden MAX_UINT approval remains `VIOLATION`, produces no authorization proof, and remains blocked.
+
 Run the offline public-artifact checks with:
 
 ```text
@@ -56,6 +58,9 @@ npm run kernel:demo
 npm run test:treasury
 npm run treasury:mutation
 npm run treasury:demo
+npm run test:proof
+npm run proof:mutation
+npm run treasury:proof-demo
 ```
 
 No dependency installation is required for these validation, kernel-test, and demo commands.
