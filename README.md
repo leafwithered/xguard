@@ -52,6 +52,8 @@ The [Safe-bound reference execution gate](reference-runtime/SAFE_RUNTIME_REFEREN
 
 The demonstrated reference path is **Define → Derive → Prove → Authenticate → Bind to Runtime Transaction → Gate**.
 
+An [experimental local-only Safe transaction guard](experimental-safe-guard/README.md) implements the current transaction-guard callback ABI and binds a trusted runtime-authorizer credential to the exact transaction hash returned by its configured Safe. It includes a narrow owner-signed `setGuard(address(0))` recovery path. The compatibility harness is not official Safe code; there is no live deployment, Module Guard, production readiness, or atomic semantic post-state guarantee.
+
 Run the offline public-artifact checks with:
 
 ```text
@@ -68,6 +70,8 @@ npm run test:trust
 npm run test:safe-runtime
 npm run safe:mutation
 npm run safe:demo
+npm run safe:guard:test
+npm run safe:guard:demo
 npm run treasury:proof-demo
 npm run treasury:authenticated-demo
 ```
@@ -111,6 +115,8 @@ The repository provides public specifications, logical schemas, a synthetic dete
 - wallet-native authorization signatures, live-chain evidence verification, or production trust anchors
 - durable, distributed, or live-chain Safe nonce consumption and replay enforcement
 - mandatory enterprise runtime enforcement
+- a production or deployed Safe Transaction Guard or Module Guard
+- an atomic semantic post-state guarantee
 - production ERC-7579 integration
 - production MPC or custody integration
 - a hosted authorization service or service-level guarantee

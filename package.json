@@ -17,6 +17,8 @@
     "test:safe-runtime": "node --test reference-runtime/tests/runtime.test.mjs",
     "safe:mutation": "node --test reference-runtime/tests/mutation.test.mjs",
     "safe:demo": "node reference-runtime/examples/safe-demo.mjs",
+    "safe:guard:test": "forge test --root experimental-safe-guard -vvv",
+    "safe:guard:demo": "forge test --root experimental-safe-guard --match-test testDemoExactCredentialExecutionReplayBlockAndOwnerRecovery -vvvv",
     "treasury:proof-demo": "node reference-proof/examples/treasury-proof-demo.mjs",
     "treasury:authenticated-demo": "node reference-trust/examples/authenticated-proof-demo.mjs",
     "treasury:evaluate": "node reference-proof/examples/treasury-cli.mjs evaluate",
