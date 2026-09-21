@@ -45,7 +45,7 @@
         "balanceDeltas": { "type": "array", "maxItems": 256, "items": { "$ref": "#/$defs/BalanceDelta" } },
         "allowanceObservations": { "type": "array", "maxItems": 256, "items": { "$ref": "#/$defs/AllowanceObservation" } },
         "permit2Observations": { "type": "array", "maxItems": 256, "items": { "$ref": "#/$defs/Permit2Observation" } },
-        "provenance": { "const": "REFERENCE_OFFLINE_EVIDENCE" }
+        "provenance": { "enum": ["REFERENCE_OFFLINE_EVIDENCE", "LOCAL_ANVIL_EXECUTION"] }
       },
       "additionalProperties": false
     }

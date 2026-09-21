@@ -250,7 +250,7 @@ export function validateInvariantIR(value) {
 
 function validateEvidence(value, path) {
   exactObject(value, ["source", "locator"], path);
-  enumValue(value.source, new Set(["SYNTHETIC_INPUT", "REFERENCE_OFFLINE_EVIDENCE"]), `${path}.source`);
+  enumValue(value.source, new Set(["SYNTHETIC_INPUT", "REFERENCE_OFFLINE_EVIDENCE", "LOCAL_ANVIL_EXECUTION"]), `${path}.source`);
   string(value.locator, `${path}.locator`);
 }
 

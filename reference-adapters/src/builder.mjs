@@ -64,7 +64,10 @@ function analyzeCall(call, callEvidence, entry, subject) {
     addUnknown("REFERENCE_BINDING_MISMATCH", `call ${call.callId} code, adapter, assurance, or coverage binding is not exact`);
     return { effects, unknowns };
   }
-  const invalidDirection = callEvidence.balanceDeltas.find((delta) => delta.direction === "OUTFLOW" ? delta.from !== subject : delta.to !== subject);
+  // Local state observations may establish delivery to a third party. Preserve
+  // that recipient so containment can report a violation rather than erasing it.
+  const localSwap = callEvidence.provenance === "LOCAL_ANVIL_EXECUTION" && entry.profile === "SWAP_EXACT_IN_V01";
+  const invalidDirection = callEvidence.balanceDeltas.find((delta) => delta.direction === "OUTFLOW" ? delta.from !== subject : !localSwap && delta.to !== subject);
   if (invalidDirection) {
     addUnknown("BALANCE_DIRECTION_INCONSISTENT", `call ${call.callId} ${invalidDirection.direction} observation is not oriented to the authorizing subject`);
     return { effects, unknowns };
@@ -168,7 +171,7 @@ export class ReferenceEvmConsequenceBuilder {
         order: index, subject: execution.subject,
         semanticProfile: GRAPH_PROFILE, adapterId: this.builderId, adapterVersion: this.builderVersion,
         stateBindingRef: item.effect?.stateReference ? bindingMap.get(item.effect.stateReference) : null,
-        evidence: [{ source: "REFERENCE_OFFLINE_EVIDENCE", locator: item.effect?.locator ?? evidenceLocator(item.call.callId, "coverage") }],
+        evidence: [{ source: item.callEvidence?.provenance ?? "REFERENCE_OFFLINE_EVIDENCE", locator: item.effect?.locator ?? evidenceLocator(item.call.callId, "coverage") }],
         provenance: { source: "REFERENCE_EVM_SEMANTIC_PROFILE", inputFingerprint: fingerprint({ executionCall: item.call, callEvidence: item.callEvidence, registryEntry: this.registry.resolve(execution.chainId, item.call.to) }) },
         certainty: partial ? "UNKNOWN" : "EXACT", coverageStatus: partial ? "UNKNOWN" : "COMPLETE"
       };

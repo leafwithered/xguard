@@ -88,7 +88,7 @@ export function normalizeEvidence(input, execution) {
     const item = assertObject(entry, `evidence.calls[${index}]`);
     assertExactKeys(item, ["callId", "runtimeCodeHash", "adapterId", "adapterVersion", "coverageStatus", "balanceDeltas", "allowanceObservations", "permit2Observations", "provenance"], `evidence.calls[${index}]`);
     if (!new Set(["COMPLETE", "PARTIAL", "UNKNOWN"]).has(item.coverageStatus)) throw new TypeError(`evidence.calls[${index}].coverageStatus is unsupported`);
-    if (item.provenance !== "REFERENCE_OFFLINE_EVIDENCE") throw new TypeError(`evidence.calls[${index}].provenance is unsupported`);
+    if (!new Set(["REFERENCE_OFFLINE_EVIDENCE", "LOCAL_ANVIL_EXECUTION"]).has(item.provenance)) throw new TypeError(`evidence.calls[${index}].provenance is unsupported`);
     const deltaInputs = assertArray(item.balanceDeltas, `evidence.calls[${index}].balanceDeltas`);
     const allowanceInputs = assertArray(item.allowanceObservations, `evidence.calls[${index}].allowanceObservations`);
     const permit2Inputs = assertArray(item.permit2Observations, `evidence.calls[${index}].permit2Observations`);
