@@ -1,0 +1,94 @@
+{
+  "recordVersion": 1,
+  "scope": "LOCAL_CONTROLLED_FORK_ONLY",
+  "baselineCommit": "ba03b18ac69c0b26571c55ec0cad3593b9fb76eb",
+  "runtime": {
+    "node": "24.19.0",
+    "pgClient": "8.16.3",
+    "foundry": "1.7.1",
+    "solc": "0.8.24",
+    "postgres": "postgres (PostgreSQL) 16.15 (Ubuntu 16.15-0ubuntu0.24.04.1)",
+    "backend": "isolated existing WSL PostgreSQL cluster; supplied Docker recipe not executed"
+  },
+  "requestId": "ee0a87f0-2fb5-4776-9534-816b11aea0fe",
+  "canonicalSafe": "0x35d9def83469c4655c82462976e6451746314a3b",
+  "canonicalNonce": "3",
+  "safeTxHash": "0xc3e3ef52a77017ba865e3d4cf1567c9dc5811b0639187331153c6bb504c733f1",
+  "proofFingerprint": "sha256:75363029011a3410eefef74881d9252465a79fbd7bd21e6500a3b1280afa3698",
+  "credentialId": "0xc20a0daae3f7fe14b680648089bd6be06dd58d6e7fd7f9894313c6fb4b1c401c",
+  "issuerKeyId": "key-a",
+  "issuerEpoch": "1",
+  "runtimeEpoch": "1",
+  "authorizerA": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+  "authorizerB": "0x90f79bf6eb2c4f870365e785982e1f101e93b906",
+  "runtimeEpochAfter": "2",
+  "registrationTx": "0xcb65e5ca8ac39334cd1fa63318994b1bf0d5a087e685ef81797251a8d77bd350",
+  "executionTx": "0x6bf12af5f7792197ce66b85955ffdc8f0cd4efbddfe59040eba3f01bc144ebbb",
+  "canonicalFinalState": "FINALIZED_SUCCESS",
+  "audit": {
+    "count": 192,
+    "hash": "sha256:308bf3aa133d38a6e51916136ed770f5475767276bee69f28af380611fedb214"
+  },
+  "identical": {
+    "requests": 50,
+    "successes": 50,
+    "credentials": 1
+  },
+  "competing": {
+    "requests": 50,
+    "successes": 1,
+    "credentials": 1,
+    "conflicts": 49
+  },
+  "instances": 2,
+  "metrics": {
+    "verificationMs": 3421.8386999999993,
+    "transactionMs": 7148.7600999999995,
+    "issuanceMs": 7149.136,
+    "note": "single canonical issuance under 50-way load; transaction includes locks, verification and commit, not pure SQL latency"
+  },
+  "tests": {
+    "retained": 435,
+    "serviceModel": 25,
+    "serviceAcceptance": 46,
+    "totalUniqueReportedPasses": 506,
+    "finalFailures": 0,
+    "serviceSkips": 0,
+    "evidenceDefaultSkipOccurrences": 2,
+    "note": "official fork skip rerun explicitly enabled; optional fork-context smoke remains optional and is not counted as a pass"
+  },
+  "schemas": {
+    "draft": "2020-12",
+    "documents": 4,
+    "offlineSamples": 12,
+    "actualRecordSamples": 201
+  },
+  "gates": {
+    "independentVerification": "PASS",
+    "serviceRestart": "PASS",
+    "databaseRestart": "PASS",
+    "postFinalizationRestart": "PASS",
+    "retiringKeyRegistration": "PASS",
+    "newKeyIssuance": "PASS",
+    "emergencyRevocation": "PASS",
+    "registeredCredentialRevocation": "PASS",
+    "runtimeAuthorizerRotation": "PASS",
+    "revocationRace": "PASS",
+    "durableReplay": "PASS",
+    "preBroadcastFailure": "BLOCKED_NO_BLIND_RESEND",
+    "postBroadcastFailure": "RECOVERED_FROM_CHAIN",
+    "workerRestartRegistering": "PASS",
+    "canonicalityLoss": "QUARANTINED_NOT_REPAIRED",
+    "auditTamper": "DETECTED"
+  },
+  "network": {
+    "ethereumFork": true,
+    "mainnetReadOnlyRpc": true,
+    "mainnetWrite": false,
+    "realFunds": false,
+    "realWalletKey": false,
+    "publicDeployment": false,
+    "push": false
+  },
+  "maturity": "Pre-production Authorization Infrastructure"
+}

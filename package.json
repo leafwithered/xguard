@@ -4,6 +4,11 @@
   "private": true,
   "description": "Semantic authorization and runtime enforcement infrastructure for autonomous finance.",
   "scripts": {
+    "service:start": "node authorization-service/src/main.mjs",
+    "service:admin": "node authorization-service/src/cli.mjs",
+    "service:migrate": "node authorization-service/src/cli.mjs migrate",
+    "service:test": "node --test authorization-service/tests/model.test.mjs",
+    "service:acceptance": "node authorization-service/tests/run-acceptance.mjs",
     "validate": "node scripts/validation/validate-public-repository.mjs",
     "kernel:typecheck": "node reference-kernel/scripts/typecheck.mjs",
     "test:kernel": "node --test reference-kernel/tests/*.test.mjs",
@@ -38,5 +43,8 @@
     "@types/node": "22.10.2",
     "ts-node": "10.9.2",
     "typescript": "5.7.2"
+  },
+  "dependencies": {
+    "pg": "8.16.3"
   }
 }

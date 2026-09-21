@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:16.15-bookworm
+    environment:
+      POSTGRES_USER: effectbind_owner
+      POSTGRES_DB: effectbind
+      POSTGRES_PASSWORD_FILE: /run/secrets/database_password
+    ports:
+      - "127.0.0.1:55439:5432"
+    secrets:
+      - database_password
+    volumes:
+      - effectbind_data:/var/lib/postgresql/data
+secrets:
+  database_password:
+    file: ${EFFECTBIND_DB_PASSWORD_FILE:?provide an external local secret file}
+volumes:
+  effectbind_data:

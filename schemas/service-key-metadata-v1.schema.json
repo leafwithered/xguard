@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:effectbind:authorization-service:key-metadata:v1",
+  "title": "EffectBind authorization service key-metadata V1",
+  "description": "V1 wire structure. Schema validity is not proof validity or execution authorization; cryptographic, numeric range, lifecycle and independent semantic checks are mandatory.",
+  "type": "object",
+  "required": [
+    "version",
+    "keyId",
+    "issuerId",
+    "epoch",
+    "publicKey",
+    "notBefore",
+    "notAfter"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "keyId": {
+      "$ref": "#/$defs/id"
+    },
+    "issuerId": {
+      "$ref": "#/$defs/id"
+    },
+    "epoch": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "publicKey": {
+      "type": "string",
+      "pattern": "^-----BEGIN PUBLIC KEY-----\\n[A-Za-z0-9+/=\\n]+-----END PUBLIC KEY-----\\n$"
+    },
+    "notBefore": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notAfter": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "address": {
+      "type": "string",
+      "pattern": "^0x[0-9a-f]{40}$"
+    },
+    "hash": {
+      "type": "string",
+      "pattern": "^0x[0-9a-f]{64}$"
+    },
+    "fingerprint": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "uint": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,77})$"
+    },
+    "epoch": {
+      "type": "string",
+      "pattern": "^[1-9][0-9]{0,18}$"
+    },
+    "expiry": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,11})$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[-a-zA-Z0-9_.:]{1,96}$"
+    },
+    "uuid": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[-_A-Za-z0-9]{86}$"
+    },
+    "tx": {
+      "type": "object",
+      "required": [
+        "safe",
+        "chainId",
+        "nonce",
+        "to",
+        "data",
+        "value",
+        "operation",
+        "safeTxGas",
+        "baseGas",
+        "gasPrice",
+        "gasToken",
+        "refundReceiver"
+      ],
+      "properties": {
+        "safe": {
+          "$ref": "#/$defs/address"
+        },
+        "chainId": {
+          "const": 1
+        },
+        "nonce": {
+          "$ref": "#/$defs/uint"
+        },
+        "to": {
+          "$ref": "#/$defs/address"
+        },
+        "data": {
+          "type": "string",
+          "pattern": "^0x(?:[0-9a-f]{2}){4,8192}$"
+        },
+        "value": {
+          "$ref": "#/$defs/uint"
+        },
+        "operation": {
+          "const": 0
+        },
+        "safeTxGas": {
+          "$ref": "#/$defs/uint"
+        },
+        "baseGas": {
+          "$ref": "#/$defs/uint"
+        },
+        "gasPrice": {
+          "$ref": "#/$defs/uint"
+        },
+        "gasToken": {
+          "$ref": "#/$defs/address"
+        },
+        "refundReceiver": {
+          "$ref": "#/$defs/address"
+        }
+      },
+      "additionalProperties": false
+    },
+    "binding": {
+      "type": "object",
+      "required": [
+        "version",
+        "caller",
+        "requestId",
+        "scope",
+        "chainId",
+        "safe",
+        "nonce",
+        "safeTxHash",
+        "manifest",
+        "proof",
+        "evidence",
+        "protocol",
+        "prediction",
+        "validUntil",
+        "tx"
+      ],
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "caller": {
+          "$ref": "#/$defs/id"
+        },
+        "requestId": {
+          "$ref": "#/$defs/uuid"
+        },
+        "scope": {
+          "$ref": "#/$defs/id"
+        },
+        "chainId": {
+          "const": 1
+        },
+        "safe": {
+          "$ref": "#/$defs/address"
+        },
+        "nonce": {
+          "$ref": "#/$defs/uint"
+        },
+        "safeTxHash": {
+          "$ref": "#/$defs/hash"
+        },
+        "manifest": {
+          "$ref": "#/$defs/fingerprint"
+        },
+        "proof": {
+          "$ref": "#/$defs/fingerprint"
+        },
+        "evidence": {
+          "$ref": "#/$defs/fingerprint"
+        },
+        "protocol": {
+          "$ref": "#/$defs/fingerprint"
+        },
+        "prediction": {
+          "$ref": "#/$defs/fingerprint"
+        },
+        "validUntil": {
+          "$ref": "#/$defs/expiry"
+        },
+        "tx": {
+          "$ref": "#/$defs/tx"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

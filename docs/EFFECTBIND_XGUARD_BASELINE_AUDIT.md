@@ -409,3 +409,70 @@ Module Guard/general extension compatibility, arbitrary nested execution, broad
 protocol support and external security audit remain unresolved. Owners can
 deliberately remove enforcement via the documented recovery exception. No
 production-ready or universal Safe enforcement claim is justified.
+
+## 21. Durable Authorization Service and Trust Lifecycle V1
+
+### BEFORE
+
+Section 20 proved official Safe/Uniswap enforcement but did not establish a
+durable multi-process authorization service, PostgreSQL-backed replay reservations,
+operator key lifecycle or persistent execution reconciliation. Its 435 unique
+passing tests were rerun as the retained security baseline before this phase.
+
+### AFTER
+
+A versioned loopback HTTP service independently verifies the existing PASS proof,
+atomically signs and persists one Safe-bound credential in PostgreSQL 16.15,
+and reconciles actual Guard/Safe events. Canonical acceptance survives service
+and database restart, registers on a controlled Ethereum fork, executes the real
+official Safe v1.5.0 / Uniswap swap, persists FINALIZED_SUCCESS, and survives a
+second restart without reopening replay. Existing Guard and verifier semantics
+were retained, not replaced by mocks.
+
+Two separate OS service instances share one database. Fifty identical concurrent
+requests return one credential; fifty competing idempotency keys create one
+credential and 49 deterministic conflicts. Issuer A/1 retires in favor of B/2,
+outstanding retiring-key credentials remain verifiable, emergency revocation
+blocks dependent trust, and registered revocation is confirmed at the Guard.
+Safe owners perform the existing exact recovery/authorizer replacement/reinstall
+sequence; runtime epoch 1 -> 2 rejects old A and accepts new B registrations.
+
+SQL constraints and state-machine triggers, explicit READ COMMITTED with ordered
+advisory locks, persisted registration uncertainty, durable worker ordering and
+append-only hash-chained audit form the service boundary. Crash/failure injection,
+stored-proof tampering, schema mismatch, out-of-order/duplicate events, expiry
+and local chain rollback are exercised. The latter quarantines a scope rather
+than falsely repairing history or releasing its replay reservation.
+
+Final verification: **435 retained + 25 service model/schema + 46 service
+PostgreSQL/fork tests = 506 unique reported passing tests, zero final failures**.
+Optional skips are not counted as passes; both official fork suites were enabled
+and actually executed. Four V1 formats also validate using a real Draft 2020-12
+validator, including 201 actual request/credential/key/audit samples. Typechecks,
+reference examples and security/repository scans pass. The canonical audit has
+192 events and independently verifies its head/history hash.
+
+See [Authorization Service V1](AUTHORIZATION_SERVICE_V1.md),
+[Trust and Key Lifecycle](TRUST_KEY_LIFECYCLE_V1.md),
+[Durable Replay Model](DURABLE_REPLAY_MODEL.md), and the bounded
+[service acceptance record](../authorization-service/acceptance.json).
+The new runtime dependency is pinned `pg` 8.16.3. No production credentials,
+database volumes or generated test keys are included. No Mainnet writes, real
+funds, public deployment or push occurred in this phase.
+
+### STILL MISSING
+
+The maturity ceiling is **Pre-production Authorization Infrastructure**, not
+production readiness. Local file signing is not KMS/HSM; runtime registration
+still trusts an EVM authorizer. Revocation propagation has a DB/chain gap, and
+already executed transactions cannot be undone. Registration uncertainty without
+chain evidence stays blocked rather than being automatically retried. An
+unanchored audit chain does not defeat a database owner who rewrites all hashes.
+
+Full reorg repair/consensus verification, independent production simulation,
+multi-region/failover/backup recovery, production identity/TLS, DoS/rate budgets,
+monitoring, incident response and external audit remain absent. Temporary local
+snapshot/code overrides require an isolated controlled node; hard termination
+inside an override is not covered by the pre-commit crash test. Module Guard,
+generalized protocols, production deployment and broader DeFi semantics remain
+out of scope. Historical sections above are unchanged.
