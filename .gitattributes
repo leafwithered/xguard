@@ -1,0 +1,6 @@
+# Preserve byte-identical pinned upstream source across Windows checkouts.
+official-safe/vendor/** text eol=lf
+# These two upstream files contain four original trailing-whitespace lines.
+# Exact SHA-256 source-integrity tests, not whitespace normalization, protect them.
+official-safe/vendor/contracts/base/ModuleManager.sol whitespace=-blank-at-eol
+official-safe/vendor/contracts/interfaces/IModuleManager.sol whitespace=-blank-at-eol

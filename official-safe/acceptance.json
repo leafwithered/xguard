@@ -1,0 +1,98 @@
+{
+  "safe": {
+    "version": "1.5.0",
+    "commit": "dc437e8fba8b4805d76bcbd1c668c9fd3d1e83be",
+    "singleton": "0xea8ae08513f8230caa8d031d28cb4ac8ce720c68",
+    "factory": "0x6431af84d34f0522caa58b221d94a150b5adac69",
+    "safe": "0xc56b813e5980db2e826c39d8756ef95f238e98ae",
+    "owners": [
+      "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+      "0x70997970c51812dc3a010c7d01b50e0d17dc79c8"
+    ],
+    "threshold": 2,
+    "initialNonce": "0"
+  },
+  "guard": {
+    "address": "0x820638ecd57b55e51ce6ead7d137962e7a201dd9",
+    "authorizer": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+    "moduleGuard": false,
+    "enabledModules": 0
+  },
+  "binding": {
+    "safe": "0xc56b813e5980db2e826c39d8756ef95f238e98ae",
+    "chainId": 1,
+    "nonce": "3",
+    "to": "0xe592427a0aece92de3edee1f18e0157c05861564",
+    "data": "0x414bf389000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb4800000000000000000000000000000000000000000000000000000000000001f4000000000000000000000000c56b813e5980db2e826c39d8756ef95f238e98ae00000000000000000000000000000000000000000000000000000000665ba66f000000000000000000000000000000000000000000000000002386f26fc1000000000000000000000000000000000000000000000000000000000000024132750000000000000000000000000000000000000000000000000000000000000000",
+    "value": "0",
+    "operation": 0,
+    "safeTxGas": "0",
+    "baseGas": "0",
+    "gasPrice": "0",
+    "gasToken": "0x0000000000000000000000000000000000000000",
+    "refundReceiver": "0x0000000000000000000000000000000000000000",
+    "safeTxHash": "0xd1ecb66e8b0eaed61588fdb63f1ecb30660453818bd4cc03df009531efb8dc9c",
+    "calldataHash": "0x63aec2164810292913cb7e3c6fd95d03d0246f08eb0c2e410c2f98ae6e8e6b2d",
+    "credentialId": "0xb72c027224215c05c672a38aa593bd522dd3b3190d872679f74fe6b56139e8bd",
+    "proof": "0x2bec938756e8b3d85bc6c85410f5df9472161dda926107375adaa236ca1eb2aa",
+    "manifest": "0x11de492a9a565036d64ae687ffeece81492b3729d60f0ae29637e831b6a1fa04"
+  },
+  "prediction": {
+    "input": "10000000000000000",
+    "output": "38209282",
+    "allowanceBefore": "10000000000000000",
+    "allowanceAfter": "0"
+  },
+  "singletonCodeHash": "0xfe4e99d74516742f1487c2f5e6c108f8a106921ff55458142026984eb8956e12",
+  "factoryCodeHash": "0x9ceb99f08b866035e8c908007efab4b60a6a787275742c9270bbf81ba06cbf1e",
+  "safeCodeHash": "0x7145ac9b261553ef24b75768de771a442165b843768a4b1bdc1d598c24f97f20",
+  "guardCodeHash": "0x5ef34d4747f45d58520da5817023b05a1b10990223cced2de23feb4ed03866e0",
+  "actual": {
+    "transactionHash": "0xca2cf97ec003be9ad619bfa564e5b6887d154f0993fc2ce4e3a5abc499075b34",
+    "before": {
+      "weth": "10000000000000000",
+      "usdc": "0",
+      "allowance": "10000000000000000"
+    },
+    "after": {
+      "weth": "0",
+      "usdc": "38209282",
+      "allowance": "0"
+    },
+    "effects": {
+      "input": "10000000000000000",
+      "output": "38209282",
+      "allowanceBefore": "10000000000000000",
+      "allowanceAfter": "0"
+    },
+    "nonceAfter": "4",
+    "hooks": 2,
+    "differential": "MATCH",
+    "credential": "FINALIZED_SUCCESS"
+  },
+  "environment": {
+    "execution": "LOCAL_ANVIL_ONLY",
+    "chainId": 1,
+    "forkBlock": "20000000",
+    "forkBlockHash": "0xd24fd73f794058a3807db926d8898c6481e902b7edb91ce0d479d6760f276183",
+    "foundry": "1.7.1",
+    "solc": "0.8.24+commit.e11b9ed9",
+    "optimizerRuns": 200,
+    "viaIR": true,
+    "evmVersion": "paris",
+    "mainnetWrites": false
+  },
+  "validation": {
+    "officialSolidityTests": 28,
+    "officialSafeNodeTests": 31,
+    "retainedTests": 376,
+    "totalUniquePass": 435,
+    "failures": 0,
+    "falseExecute": 0,
+    "falseRecoveryBypass": 0,
+    "proof": "VALID",
+    "decision": "PASS",
+    "predictionVsActual": "MATCH",
+    "ephemeralProofKey": true
+  }
+}

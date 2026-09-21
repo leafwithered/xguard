@@ -360,3 +360,52 @@ audit, or production execution enforcement. The repository advances to a
 **Pre-production Reference Implementation for one narrow fork profile**, not a
 production-ready system. Official Safe E2E remains the next phase and was not
 started here.
+
+## 20. Official Safe v1.5.0 Enforcement Acceptance
+
+### BEFORE
+
+Section 19 established actual classic Uniswap execution/effect reconstruction,
+but not native Safe signature, Guard hook, nonce or recovery enforcement. The
+experimental Safe harness could not establish official Safe compatibility.
+
+### AFTER
+
+The pinned official v1.5.0 source at
+`dc437e8fba8b4805d76bcbd1c668c9fd3d1e83be` now executes through the official
+singleton, ProxyFactory and proxy, with 2/2 real local EIP-712 owner signatures.
+The module-free Safe deposits WETH and grants exact finite allowance, then installs
+EffectBind through owner-approved `setGuard`. Pre-execution snapshot prediction
+is explicitly reverted; an independently rebuilt, authenticated PASS proof gates
+a bounded issuer-registered credential. Actual Guard admission precedes real
+Uniswap execution, and a matching post-hook finalizes the credential.
+
+The accepted transaction spends 0.01 WETH, receives 38.209282 USDC in the same
+Safe, consumes allowance to zero and advances Safe nonce 3 to 4. Predicted and
+actual material state and compact router-call subtree match. Negative transactions
+are blocked before router entry with assets and nonce preserved. Native signatures
+cannot replace EffectBind authorization, nor can a credential replace signatures.
+Exact owner-approved recovery removes the Guard and leaves the Safe operational.
+
+Final gates: 376 retained unique passing tests, 28 new official-Safe Solidity
+tests, and 31 source-integrity/fork acceptance tests: **435 unique passing tests,
+zero failures**. Default optional fork skips are not counted as passes; both
+official fork suites were separately enabled and executed. Typechecks, reference
+examples, repository/schema validation and secret/privacy/wallet checks pass.
+No dependency installation, public deployment, Mainnet write or push occurred.
+
+See [Official Safe E2E Enforcement](OFFICIAL_SAFE_E2E_ENFORCEMENT.md) and the
+bounded [acceptance record](../official-safe/acceptance.json). Prior audit sections
+remain historical rather than being rewritten to imply earlier coverage.
+
+### STILL MISSING
+
+This is a **Pre-production Enforcement Reference Implementation** for one
+isolated module-free Safe and one forked Uniswap profile. Guard registration
+trusts the runtime authorizer; the full proof is not verified on chain. Upstream
+RPC/Anvil trust, concurrent-state/mempool effects, production credential service,
+key custody and revocation operations, durable off-chain replay, storage pruning,
+Module Guard/general extension compatibility, arbitrary nested execution, broad
+protocol support and external security audit remain unresolved. Owners can
+deliberately remove enforcement via the documented recovery exception. No
+production-ready or universal Safe enforcement claim is justified.

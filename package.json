@@ -21,6 +21,8 @@
     "safe:guard:demo": "node scripts/foundry-run.mjs test --root experimental-safe-guard --match-test testDemoExactCredentialExecutionReplayBlockAndOwnerRecovery -vvvv",
     "evidence:test": "node scripts/foundry-run.mjs build --root reference-evidence && node --test reference-evidence/tests/*.test.mjs",
     "evidence:fork": "node --test reference-evidence/tests/official-uniswap-v3-fork.test.mjs",
+    "safe:official:test": "node scripts/foundry-run.mjs test --root official-safe -vvv && node --test official-safe/tests/fork.test.mjs",
+    "safe:official:fork": "node scripts/foundry-run.mjs build --root official-safe && node --test official-safe/tests/fork.test.mjs",
     "treasury:proof-demo": "node reference-proof/examples/treasury-proof-demo.mjs",
     "treasury:authenticated-demo": "node reference-trust/examples/authenticated-proof-demo.mjs",
     "treasury:evaluate": "node reference-proof/examples/treasury-cli.mjs evaluate",
