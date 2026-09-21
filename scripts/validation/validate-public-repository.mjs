@@ -18,7 +18,7 @@ function relative(file) {
 
 function walk(directory) {
   for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
-    if (entry.name === ".git" || entry.name === "node_modules") continue;
+    if ([".git", "node_modules", "out", "cache", "coverage", "dist", "build", "target"].includes(entry.name)) continue;
     const absolute = path.join(directory, entry.name);
     if (entry.isDirectory()) walk(absolute);
     else {
@@ -143,7 +143,6 @@ check("Publication boundary", () => {
     "P2_" + "RESUME_CHECKPOINT.md",
     "CURRENT_" + "PRODUCTION_GAP.md",
     "foundry.toml",
-    ["docs", "audit"].join("/"),
     ["contracts", "reference"].join("/"),
     ["lib", "authorization"].join("/"),
     ["tools", "xguard-authz-verifier-rs"].join("/"),

@@ -17,7 +17,7 @@ export async function listen(service,{port=0,log=()=>{}}={}) {
  if(req.headers["content-type"]?.split(";")[0]!=="application/json")fail("CONTENT_TYPE",415);
  if(Number(req.headers["content-length"]??0)>524288)fail("BODY_TOO_LARGE",413);
  const chunks=[];let size=0;for await(const chunk of req){size+=chunk.length;if(size>524288)fail("BODY_TOO_LARGE",413);chunks.push(chunk);}
- try{body=JSON.parse(Buffer.concat(chunks).toString("utf8"));}catch{fail("INVALID_JSON",400);}
+ try{body=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(Buffer.concat(chunks)));}catch{fail("INVALID_JSON",400);}
  }
  let result;
  if(req.method==="POST"&&path==="/v1/authorizations"){

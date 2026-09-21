@@ -37,7 +37,16 @@
     "typecheck": "tsc -p reference-client/tsconfig.json",
     "test:reference-client": "ts-node --project reference-client/tsconfig.json reference-client/tests/reference-client.test.ts",
     "example:basic": "ts-node --project reference-client/tsconfig.json reference-client/examples/basic-flow.ts",
-    "example:fail-closed": "ts-node --project reference-client/tsconfig.json reference-client/examples/fail-closed.ts"
+    "example:fail-closed": "ts-node --project reference-client/tsconfig.json reference-client/examples/fail-closed.ts",
+    "audit:service": "node --test authorization-service/tests/model.test.mjs audit/tests/security.test.mjs",
+    "audit:solidity": "node scripts/foundry-run.mjs test --root official-safe -vv && node scripts/foundry-run.mjs test --root experimental-safe-guard -vv",
+    "audit:fork": "npm run evidence:fork && npm run safe:official:fork && npm run service:acceptance",
+    "audit:static": "node audit/scripts/verify-static.mjs",
+    "audit:mutation": "node audit/scripts/mutation.mjs",
+    "audit:reproducible": "node audit/scripts/reproducible-build.mjs",
+    "audit:manifest": "node audit/scripts/generate-artifacts.mjs",
+    "audit:verify": "npm run validate && npm run kernel:typecheck && npm run test:kernel && npm run test:treasury && npm run test:proof && npm run test:trust && npm run test:safe-runtime && npm run evidence:test && npm run typecheck && npm run test:reference-client && npm run audit:service && npm run audit:solidity && npm run audit:static && npm audit --audit-level=low",
+    "audit:all": "npm run audit:verify && npm run audit:manifest"
   },
   "devDependencies": {
     "@types/node": "22.10.2",

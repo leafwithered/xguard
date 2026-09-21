@@ -18,11 +18,11 @@ export async function transaction(pool,scope,fn) {
  }catch(error){await c.query("ROLLBACK").catch(()=>{});throw error;}finally{c.release();}
 }
 export async function audit(c,type,fields={}) {
- const head=(await c.query("SELECT sequence,hash FROM effectbind.audit_head WHERE singleton=1 FOR UPDATE")).rows[0];
+ const head=(await c.query("SELECT * FROM effectbind.lock_audit_head()")).rows[0];
  const seq=(BigInt(head.sequence)+1n).toString();const eventId=randomUUID();
  const body={...fields,version:1,eventId,type,timestamp:new Date().toISOString()};const hash=fingerprint({sequence:seq,previousHash:head.hash,body});
- await c.query("INSERT INTO effectbind.audit_events VALUES($1,$2,1,$3,$4,$5)",[seq,eventId,head.hash,hash,body]);
- await c.query("UPDATE effectbind.audit_head SET sequence=$1,hash=$2 WHERE singleton=1",[seq,hash]);
+ const appended=await c.query("SELECT effectbind.append_audit($1,$2,$3,$4) AS sequence",[eventId,head.hash,hash,body]);
+ if(appended.rows[0].sequence!==seq)throw new Error("AUDIT_SEQUENCE");
 }
 export async function verifyAudit(db) {
  const c=await db.connect();try{await c.query("BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY");const rows=(await c.query("SELECT * FROM effectbind.audit_events ORDER BY sequence")).rows;let previous="GENESIS",sequence=0n;

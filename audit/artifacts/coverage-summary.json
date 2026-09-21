@@ -1,0 +1,12 @@
+{
+  "format": "effectbind-coverage-summary-v1",
+  "tool": "forge 1.7.1 coverage",
+  "note": "Coverage disables optimizer/via-IR for instrumentation; normal builds retain pinned compiler settings.",
+  "effectBindGuard": {
+    "lines": { "covered": 47, "total": 47, "percent": 100.0 },
+    "statements": { "covered": 70, "total": 71, "percent": 98.59 },
+    "branches": { "covered": 31, "total": 39, "percent": 79.49 },
+    "functions": { "covered": 11, "total": 11, "percent": 100.0 }
+  },
+  "scope": "EffectBind-owned official Safe Guard; upstream Safe coverage is reported by Forge but is not a custom-code target."
+}

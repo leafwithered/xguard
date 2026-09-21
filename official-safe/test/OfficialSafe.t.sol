@@ -62,6 +62,8 @@ contract OfficialSafeTest {
     function testRevoked() public { Tx memory t=normal(); authorize(t); guard.revoke(hash(t)); blocked(t,signatures(hash(t))); }
     function testWrongChainAtExecution() public { Tx memory t=normal(); authorize(t); vm.chainId(block.chainid+1); blocked(t,signatures(hash(t))); }
     function testRegistrationGuards() public { Tx memory t=normal(); EffectBindGuard.Credential memory c=credential(t); (bool ok,)=address(guard).call(abi.encodeCall(guard.register,(address(7),block.chainid,hash(t),1,c))); require(!ok); (ok,)=address(guard).call(abi.encodeCall(guard.register,(address(safe),block.chainid+1,hash(t),1,c))); require(!ok); for(uint8 d=0;d<4;++d) if(d!=1) { (ok,)=address(guard).call(abi.encodeCall(guard.register,(address(safe),block.chainid,hash(t),d,c))); require(!ok); } bytes memory unauthorized=abi.encodeCall(guard.register,(address(safe),block.chainid,hash(t),1,c)); vm.prank(address(7)); (ok,)=address(guard).call(unauthorized); require(!ok); }
+    function testWrongIssuerEpochRegistrationRejected() public { Tx memory t=normal(); EffectBindGuard.Credential memory c=credential(t); c.issuerEpoch++; (bool ok,)=address(guard).call(abi.encodeCall(guard.register,(address(safe),block.chainid,hash(t),1,c))); require(!ok,"EPOCH_ACCEPTED"); }
+    function testOperationCannotBeAuthorized() public { Tx memory t=normal();t.op=Enum.Operation.DelegateCall;t.nonce=safe.nonce()-1;authorize(t);vm.prank(address(safe));(bool ok,)=address(guard).call(abi.encodeCall(guard.checkTransaction,(t.to,t.value,t.data,t.op,t.gas,t.base,t.price,t.token,t.refund,bytes(""),address(0))));require(!ok,"OPERATION_ACCEPTED"); }
     function testIssuerReplacementInvalidatesOutstanding() public { Tx memory t=normal(); authorize(t); Tx memory recover=txFor(address(safe),abi.encodeWithSignature("setGuard(address)",address(0))); require(execute(recover,signatures(hash(recover)))); Tx memory rotate=txFor(address(guard),abi.encodeCall(guard.replaceAuthorizer,(address(7)))); require(execute(rotate,signatures(hash(rotate)))); require(guard.issuerEpoch()==2 && guard.authorizer()==address(7)); (bool ok,)=address(guard).call(abi.encodeCall(guard.register,(address(safe),block.chainid,hash(t),1,credential(t)))); require(!ok); Tx memory install=txFor(address(safe),abi.encodeWithSignature("setGuard(address)",address(guard))); require(execute(install,signatures(hash(install)))); blocked(t,signatures(hash(t))); }
     function testInnerFailureFinalizedWithoutReplay() public { Tx memory t=txFor(address(target),abi.encodeCall(Target.fail,())); t.gas=100000; authorize(t); require(execute(t,signatures(hash(t)))); require(guard.status(hash(t))==EffectBindGuard.Status.FINALIZED_FAILURE && guard.pending()==0 && safe.nonce()==t.nonce+1); t.nonce++; blocked(t,signatures(hash(t))); }
     function testOuterRollbackRestoresCredential() public { Tx memory t=txFor(address(target),abi.encodeCall(Target.fail,())); authorize(t); blocked(t,signatures(hash(t))); require(guard.status(hash(t))==EffectBindGuard.Status.AUTHORIZED); }
@@ -80,5 +82,27 @@ contract OfficialSafeTest {
         EffectBindGuard fresh=new EffectBindGuard(safe,address(this));
         Tx memory e=txFor(address(safe),abi.encodeWithSignature("enableModule(address)",address(target))); require(execute(e,signatures(hash(e))));
         Tx memory install=txFor(address(safe),abi.encodeWithSignature("setGuard(address)",address(fresh))); blocked(install,signatures(hash(install)));
+    }
+    function testFuzzMaterialSafeHashMutation(uint256 seed,address a,uint256 x,bytes32 d) public view {
+        Tx memory t=normal();bytes32 original=hash(t);uint8 mode=uint8(seed%10);
+        if(mode==0)t.to=a==t.to?address(uint160(uint256(uint160(a))+1)):a;
+        if(mode==1)t.value=x==t.value?x+1:x;
+        if(mode==2)t.data=abi.encodePacked(d);
+        if(mode==3)t.op=Enum.Operation.DelegateCall;
+        if(mode==4)t.gas=x==0?1:x;
+        if(mode==5)t.base=x==0?1:x;
+        if(mode==6)t.price=x==0?1:x;
+        if(mode==7)t.token=a==address(0)?address(1):a;
+        if(mode==8)t.refund=payable(a==address(0)?address(1):a);
+        if(mode==9)t.nonce=x==t.nonce?x+1:x;
+        require(hash(t)!=original,"HASH_ALIAS");
+    }
+    function testFuzzRecoveryMutationNeverBypasses(uint256 seed) public {
+        Tx memory t=txFor(address(safe),abi.encodeWithSignature("setGuard(address)",address(0)));uint8 mode=uint8(seed%9);
+        if(mode==0)t.to=address(target);if(mode==1)t.value=seed|1;if(mode==2)t.op=Enum.Operation.DelegateCall;
+        if(mode==3)t.data=abi.encodeWithSignature("setGuard(address)",address(uint160(seed|1)));if(mode==4)t.data=abi.encodePacked(t.data,bytes1(0));
+        if(mode==5)t.base=seed|1;if(mode==6)t.price=seed|1;
+        if(mode==7)t.token=address(uint160(seed|1));if(mode==8)t.refund=payable(address(uint160(seed|1)));
+        blocked(t,signatures(hash(t)));
     }
 }

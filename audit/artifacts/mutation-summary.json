@@ -1,0 +1,85 @@
+{
+  "format": "effectbind-security-mutation-v1",
+  "mutants": [
+    {
+      "id": "RPC_RESPONSE_ID_CHECK_REMOVED",
+      "status": "KILLED",
+      "exitCode": 1,
+      "command": "C:\\Program Files\\nodejs\\node.exe --test audit/tests/security.test.mjs"
+    },
+    {
+      "id": "SIGNER_KEY_TYPE_CHECK_REMOVED",
+      "status": "KILLED",
+      "exitCode": 1,
+      "command": "C:\\Program Files\\nodejs\\node.exe --test audit/tests/security.test.mjs"
+    },
+    {
+      "id": "ADDRESS_CANONICAL_CHECK_REMOVED",
+      "status": "KILLED",
+      "exitCode": 1,
+      "command": "C:\\Program Files\\nodejs\\node.exe --test audit/tests/security.test.mjs"
+    },
+    {
+      "id": "JSON_DEPTH_CHECK_REMOVED",
+      "status": "KILLED",
+      "exitCode": 1,
+      "command": "C:\\Program Files\\nodejs\\node.exe --test audit/tests/security.test.mjs"
+    },
+    {
+      "id": "RECOVERY_CALLDATA_CHECK_REMOVED",
+      "status": "KILLED",
+      "exitCode": 1,
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/foundry-run.mjs test --root official-safe --match-test test(AuthorityRecoveryMutationsEvenWithCredential|RecoveryWrongValueOperationTargetAndRefund) -q"
+    },
+    {
+      "id": "REGISTRATION_SAFE_CHECK_REMOVED",
+      "status": "KILLED",
+      "exitCode": 1,
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/foundry-run.mjs test --root official-safe --match-test testRegistrationGuards -q"
+    },
+    {
+      "id": "REGISTRATION_CHAIN_CHECK_REMOVED",
+      "status": "KILLED",
+      "exitCode": 1,
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/foundry-run.mjs test --root official-safe --match-test testRegistrationGuards -q"
+    },
+    {
+      "id": "PASS_DECISION_CHECK_INVERTED",
+      "status": "KILLED",
+      "exitCode": 1,
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/foundry-run.mjs test --root official-safe --match-test testPositiveNonceConsumptionAndReplay -q"
+    },
+    {
+      "id": "ISSUER_EPOCH_CHECK_REMOVED",
+      "status": "KILLED",
+      "exitCode": 1,
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/foundry-run.mjs test --root official-safe --match-test testWrongIssuerEpochRegistrationRejected -q"
+    },
+    {
+      "id": "CREDENTIAL_REPLAY_CHECK_REMOVED",
+      "status": "KILLED",
+      "exitCode": 1,
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/foundry-run.mjs test --root official-safe --match-test testCredentialIdCannotBeReused -q"
+    },
+    {
+      "id": "EXPIRY_CHECK_REMOVED",
+      "status": "KILLED",
+      "exitCode": 1,
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/foundry-run.mjs test --root official-safe --match-test testExpired -q"
+    },
+    {
+      "id": "NONCE_CHECK_REMOVED",
+      "status": "KILLED",
+      "exitCode": 1,
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/foundry-run.mjs test --root official-safe --match-test testNonceMismatchInCredential -q"
+    },
+    {
+      "id": "OPERATION_CHECK_REMOVED",
+      "status": "KILLED",
+      "exitCode": 1,
+      "command": "C:\\Program Files\\nodejs\\node.exe scripts/foundry-run.mjs test --root official-safe --match-test testOperationCannotBeAuthorized -q"
+    }
+  ],
+  "killed": 13,
+  "survived": 0
+}

@@ -1,0 +1,32 @@
+{
+  "format": "effectbind-test-summary-v1",
+  "uniqueTests": { "passed": 451, "failed": 0 },
+  "defaultOptionalSkips": 2,
+  "skipClassification": "OPTIONAL_EXTERNAL_DEPENDENCY",
+  "externalAcceptance": {
+    "officialUniswapFork": { "passed": 7, "failed": 0, "skipped": 0 },
+    "officialSafeFork": { "passed": 31, "failed": 0, "skipped": 0 },
+    "postgresService": { "passed": 46, "failed": 0, "skipped": 0 },
+    "postgresVersion": "16.15",
+    "pinnedEthereumBlock": "20000000",
+    "pinnedEthereumBlockHash": "0xd24fd73f794058a3807db926d8898c6481e902b7edb91ce0d479d6760f276183"
+  },
+  "solidity": {
+    "officialSafeExampleAndFuzzTests": 32,
+    "statefulInvariants": 5,
+    "invariantRunsEach": 128,
+    "invariantDepth": 64,
+    "fuzzRunsEach": 2048,
+    "experimentalGuardRegression": 35
+  },
+  "securityOutcomes": {
+    "unauthorizedSafeExecutions": 0,
+    "doubleCredentialIssuance": 0,
+    "replayBypasses": 0,
+    "recoveryBypasses": 0,
+    "credentialForgerySurvivors": 0,
+    "keyLifecycleAuthorizationBypasses": 0,
+    "undetectedApplicationRoleAuditMutations": 0
+  },
+  "note": "Unique test count extends the verified 435-test baseline with 16 new named adversarial/fuzz/invariant/model tests; loop iterations and mutation cases are not inflated into this count."
+}

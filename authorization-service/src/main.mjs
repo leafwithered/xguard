@@ -4,6 +4,7 @@ import {LocalFileSigner} from "./signer.mjs";
 import {AuthorizationService} from "./service.mjs";
 import {Reconciler} from "./chain.mjs";
 import {listen} from "./http.mjs";
+if(process.env.EFFECTBIND_RUNTIME_MODE!=="LOCAL_CONTROLLED_TEST")throw new Error("EXPLICIT_LOCAL_CONTROLLED_TEST_MODE_REQUIRED");
 const config=JSON.parse(await readFile(process.env.EFFECTBIND_SERVICE_CONFIG,"utf8"));
 const pool=poolFor(process.env.EFFECTBIND_DATABASE_URL);
 const service=new AuthorizationService({pool,config,signer:new LocalFileSigner(process.env.EFFECTBIND_SIGNER_FILE),fault:process.env.EFFECTBIND_TEST_MODE==="1"?process.env.EFFECTBIND_TEST_FAULT:null});

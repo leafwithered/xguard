@@ -1,0 +1,631 @@
+{
+  "success": true,
+  "error": null,
+  "results": {
+    "detectors": [
+      {
+        "elements": [
+          {
+            "type": "variable",
+            "name": "tokenIn_",
+            "source_mapping": {
+              "start": 1859,
+              "length": 16,
+              "filename_relative": "reference-evidence/src/LocalV3Fixture.sol",
+              "filename_absolute": "reference-evidence/src/LocalV3Fixture.sol",
+              "filename_short": "src/LocalV3Fixture.sol",
+              "is_dependency": false,
+              "lines": [
+                57
+              ],
+              "starting_column": 24,
+              "ending_column": 40
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "function",
+                "name": "configure",
+                "source_mapping": {
+                  "start": 1840,
+                  "length": 130,
+                  "filename_relative": "reference-evidence/src/LocalV3Fixture.sol",
+                  "filename_absolute": "reference-evidence/src/LocalV3Fixture.sol",
+                  "filename_short": "src/LocalV3Fixture.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    57,
+                    58,
+                    59,
+                    60
+                  ],
+                  "starting_column": 5,
+                  "ending_column": 6
+                },
+                "type_specific_fields": {
+                  "parent": {
+                    "type": "contract",
+                    "name": "LocalV3Router",
+                    "source_mapping": {
+                      "start": 1491,
+                      "length": 1078,
+                      "filename_relative": "reference-evidence/src/LocalV3Fixture.sol",
+                      "filename_absolute": "reference-evidence/src/LocalV3Fixture.sol",
+                      "filename_short": "src/LocalV3Fixture.sol",
+                      "is_dependency": false,
+                      "lines": [
+                        42,
+                        43,
+                        44,
+                        45,
+                        46,
+                        47,
+                        48,
+                        49,
+                        50,
+                        51,
+                        52,
+                        53,
+                        54,
+                        55,
+                        56,
+                        57,
+                        58,
+                        59,
+                        60,
+                        61,
+                        62,
+                        63,
+                        64,
+                        65,
+                        66,
+                        67,
+                        68,
+                        69,
+                        70
+                      ],
+                      "starting_column": 1,
+                      "ending_column": 2
+                    }
+                  },
+                  "signature": "configure(address,address)"
+                }
+              }
+            }
+          },
+          {
+            "type": "node",
+            "name": "tokenIn = tokenIn_",
+            "source_mapping": {
+              "start": 1915,
+              "length": 18,
+              "filename_relative": "reference-evidence/src/LocalV3Fixture.sol",
+              "filename_absolute": "reference-evidence/src/LocalV3Fixture.sol",
+              "filename_short": "src/LocalV3Fixture.sol",
+              "is_dependency": false,
+              "lines": [
+                58
+              ],
+              "starting_column": 9,
+              "ending_column": 27
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "function",
+                "name": "configure",
+                "source_mapping": {
+                  "start": 1840,
+                  "length": 130,
+                  "filename_relative": "reference-evidence/src/LocalV3Fixture.sol",
+                  "filename_absolute": "reference-evidence/src/LocalV3Fixture.sol",
+                  "filename_short": "src/LocalV3Fixture.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    57,
+                    58,
+                    59,
+                    60
+                  ],
+                  "starting_column": 5,
+                  "ending_column": 6
+                },
+                "type_specific_fields": {
+                  "parent": {
+                    "type": "contract",
+                    "name": "LocalV3Router",
+                    "source_mapping": {
+                      "start": 1491,
+                      "length": 1078,
+                      "filename_relative": "reference-evidence/src/LocalV3Fixture.sol",
+                      "filename_absolute": "reference-evidence/src/LocalV3Fixture.sol",
+                      "filename_short": "src/LocalV3Fixture.sol",
+                      "is_dependency": false,
+                      "lines": [
+                        42,
+                        43,
+                        44,
+                        45,
+                        46,
+                        47,
+                        48,
+                        49,
+                        50,
+                        51,
+                        52,
+                        53,
+                        54,
+                        55,
+                        56,
+                        57,
+                        58,
+                        59,
+                        60,
+                        61,
+                        62,
+                        63,
+                        64,
+                        65,
+                        66,
+                        67,
+                        68,
+                        69,
+                        70
+                      ],
+                      "starting_column": 1,
+                      "ending_column": 2
+                    }
+                  },
+                  "signature": "configure(address,address)"
+                }
+              }
+            }
+          }
+        ],
+        "description": "LocalV3Router.configure(address,address).tokenIn_ (src/LocalV3Fixture.sol#57) lacks a zero-check on :\n\t\t- tokenIn = tokenIn_ (src/LocalV3Fixture.sol#58)\n",
+        "markdown": "[LocalV3Router.configure(address,address).tokenIn_](reference-evidence/src/LocalV3Fixture.sol#L57) lacks a zero-check on :\n\t\t- [tokenIn = tokenIn_](reference-evidence/src/LocalV3Fixture.sol#L58)\n",
+        "first_markdown_element": "reference-evidence/src/LocalV3Fixture.sol#L57",
+        "id": "241a3256008a3326d270ce7fbf39931b3e89a2a6fb7265c4a8d74bddab1e645b",
+        "check": "missing-zero-check",
+        "impact": "Low",
+        "confidence": "Medium"
+      },
+      {
+        "elements": [
+          {
+            "type": "variable",
+            "name": "tokenOut_",
+            "source_mapping": {
+              "start": 1877,
+              "length": 17,
+              "filename_relative": "reference-evidence/src/LocalV3Fixture.sol",
+              "filename_absolute": "reference-evidence/src/LocalV3Fixture.sol",
+              "filename_short": "src/LocalV3Fixture.sol",
+              "is_dependency": false,
+              "lines": [
+                57
+              ],
+              "starting_column": 42,
+              "ending_column": 59
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "function",
+                "name": "configure",
+                "source_mapping": {
+                  "start": 1840,
+                  "length": 130,
+                  "filename_relative": "reference-evidence/src/LocalV3Fixture.sol",
+                  "filename_absolute": "reference-evidence/src/LocalV3Fixture.sol",
+                  "filename_short": "src/LocalV3Fixture.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    57,
+                    58,
+                    59,
+                    60
+                  ],
+                  "starting_column": 5,
+                  "ending_column": 6
+                },
+                "type_specific_fields": {
+                  "parent": {
+                    "type": "contract",
+                    "name": "LocalV3Router",
+                    "source_mapping": {
+                      "start": 1491,
+                      "length": 1078,
+                      "filename_relative": "reference-evidence/src/LocalV3Fixture.sol",
+                      "filename_absolute": "reference-evidence/src/LocalV3Fixture.sol",
+                      "filename_short": "src/LocalV3Fixture.sol",
+                      "is_dependency": false,
+                      "lines": [
+                        42,
+                        43,
+                        44,
+                        45,
+                        46,
+                        47,
+                        48,
+                        49,
+                        50,
+                        51,
+                        52,
+                        53,
+                        54,
+                        55,
+                        56,
+                        57,
+                        58,
+                        59,
+                        60,
+                        61,
+                        62,
+                        63,
+                        64,
+                        65,
+                        66,
+                        67,
+                        68,
+                        69,
+                        70
+                      ],
+                      "starting_column": 1,
+                      "ending_column": 2
+                    }
+                  },
+                  "signature": "configure(address,address)"
+                }
+              }
+            }
+          },
+          {
+            "type": "node",
+            "name": "tokenOut = tokenOut_",
+            "source_mapping": {
+              "start": 1943,
+              "length": 20,
+              "filename_relative": "reference-evidence/src/LocalV3Fixture.sol",
+              "filename_absolute": "reference-evidence/src/LocalV3Fixture.sol",
+              "filename_short": "src/LocalV3Fixture.sol",
+              "is_dependency": false,
+              "lines": [
+                59
+              ],
+              "starting_column": 9,
+              "ending_column": 29
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "function",
+                "name": "configure",
+                "source_mapping": {
+                  "start": 1840,
+                  "length": 130,
+                  "filename_relative": "reference-evidence/src/LocalV3Fixture.sol",
+                  "filename_absolute": "reference-evidence/src/LocalV3Fixture.sol",
+                  "filename_short": "src/LocalV3Fixture.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    57,
+                    58,
+                    59,
+                    60
+                  ],
+                  "starting_column": 5,
+                  "ending_column": 6
+                },
+                "type_specific_fields": {
+                  "parent": {
+                    "type": "contract",
+                    "name": "LocalV3Router",
+                    "source_mapping": {
+                      "start": 1491,
+                      "length": 1078,
+                      "filename_relative": "reference-evidence/src/LocalV3Fixture.sol",
+                      "filename_absolute": "reference-evidence/src/LocalV3Fixture.sol",
+                      "filename_short": "src/LocalV3Fixture.sol",
+                      "is_dependency": false,
+                      "lines": [
+                        42,
+                        43,
+                        44,
+                        45,
+                        46,
+                        47,
+                        48,
+                        49,
+                        50,
+                        51,
+                        52,
+                        53,
+                        54,
+                        55,
+                        56,
+                        57,
+                        58,
+                        59,
+                        60,
+                        61,
+                        62,
+                        63,
+                        64,
+                        65,
+                        66,
+                        67,
+                        68,
+                        69,
+                        70
+                      ],
+                      "starting_column": 1,
+                      "ending_column": 2
+                    }
+                  },
+                  "signature": "configure(address,address)"
+                }
+              }
+            }
+          }
+        ],
+        "description": "LocalV3Router.configure(address,address).tokenOut_ (src/LocalV3Fixture.sol#57) lacks a zero-check on :\n\t\t- tokenOut = tokenOut_ (src/LocalV3Fixture.sol#59)\n",
+        "markdown": "[LocalV3Router.configure(address,address).tokenOut_](reference-evidence/src/LocalV3Fixture.sol#L57) lacks a zero-check on :\n\t\t- [tokenOut = tokenOut_](reference-evidence/src/LocalV3Fixture.sol#L59)\n",
+        "first_markdown_element": "reference-evidence/src/LocalV3Fixture.sol#L57",
+        "id": "4d9fcb69ed3c62fe69d5b458b820c8bb1e7f0a01d0b5e337ae3a51d0a0f0f40a",
+        "check": "missing-zero-check",
+        "impact": "Low",
+        "confidence": "Medium"
+      },
+      {
+        "elements": [
+          {
+            "type": "function",
+            "name": "exactInputSingle",
+            "source_mapping": {
+              "start": 1976,
+              "length": 591,
+              "filename_relative": "reference-evidence/src/LocalV3Fixture.sol",
+              "filename_absolute": "reference-evidence/src/LocalV3Fixture.sol",
+              "filename_short": "src/LocalV3Fixture.sol",
+              "is_dependency": false,
+              "lines": [
+                62,
+                63,
+                64,
+                65,
+                66,
+                67,
+                68,
+                69
+              ],
+              "starting_column": 5,
+              "ending_column": 6
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "contract",
+                "name": "LocalV3Router",
+                "source_mapping": {
+                  "start": 1491,
+                  "length": 1078,
+                  "filename_relative": "reference-evidence/src/LocalV3Fixture.sol",
+                  "filename_absolute": "reference-evidence/src/LocalV3Fixture.sol",
+                  "filename_short": "src/LocalV3Fixture.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    42,
+                    43,
+                    44,
+                    45,
+                    46,
+                    47,
+                    48,
+                    49,
+                    50,
+                    51,
+                    52,
+                    53,
+                    54,
+                    55,
+                    56,
+                    57,
+                    58,
+                    59,
+                    60,
+                    61,
+                    62,
+                    63,
+                    64,
+                    65,
+                    66,
+                    67,
+                    68,
+                    69,
+                    70
+                  ],
+                  "starting_column": 1,
+                  "ending_column": 2
+                }
+              },
+              "signature": "exactInputSingle(LocalV3Router.ExactInputSingleParams)"
+            }
+          },
+          {
+            "type": "node",
+            "name": "require(bool,string)(params.deadline >= block.timestamp,DEADLINE)",
+            "source_mapping": {
+              "start": 2178,
+              "length": 55,
+              "filename_relative": "reference-evidence/src/LocalV3Fixture.sol",
+              "filename_absolute": "reference-evidence/src/LocalV3Fixture.sol",
+              "filename_short": "src/LocalV3Fixture.sol",
+              "is_dependency": false,
+              "lines": [
+                64
+              ],
+              "starting_column": 9,
+              "ending_column": 64
+            },
+            "type_specific_fields": {
+              "parent": {
+                "type": "function",
+                "name": "exactInputSingle",
+                "source_mapping": {
+                  "start": 1976,
+                  "length": 591,
+                  "filename_relative": "reference-evidence/src/LocalV3Fixture.sol",
+                  "filename_absolute": "reference-evidence/src/LocalV3Fixture.sol",
+                  "filename_short": "src/LocalV3Fixture.sol",
+                  "is_dependency": false,
+                  "lines": [
+                    62,
+                    63,
+                    64,
+                    65,
+                    66,
+                    67,
+                    68,
+                    69
+                  ],
+                  "starting_column": 5,
+                  "ending_column": 6
+                },
+                "type_specific_fields": {
+                  "parent": {
+                    "type": "contract",
+                    "name": "LocalV3Router",
+                    "source_mapping": {
+                      "start": 1491,
+                      "length": 1078,
+                      "filename_relative": "reference-evidence/src/LocalV3Fixture.sol",
+                      "filename_absolute": "reference-evidence/src/LocalV3Fixture.sol",
+                      "filename_short": "src/LocalV3Fixture.sol",
+                      "is_dependency": false,
+                      "lines": [
+                        42,
+                        43,
+                        44,
+                        45,
+                        46,
+                        47,
+                        48,
+                        49,
+                        50,
+                        51,
+                        52,
+                        53,
+                        54,
+                        55,
+                        56,
+                        57,
+                        58,
+                        59,
+                        60,
+                        61,
+                        62,
+                        63,
+                        64,
+                        65,
+                        66,
+                        67,
+                        68,
+                        69,
+                        70
+                      ],
+                      "starting_column": 1,
+                      "ending_column": 2
+                    }
+                  },
+                  "signature": "exactInputSingle(LocalV3Router.ExactInputSingleParams)"
+                }
+              }
+            }
+          }
+        ],
+        "description": "LocalV3Router.exactInputSingle(LocalV3Router.ExactInputSingleParams) (src/LocalV3Fixture.sol#62-69) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- require(bool,string)(params.deadline >= block.timestamp,DEADLINE) (src/LocalV3Fixture.sol#64)\n",
+        "markdown": "[LocalV3Router.exactInputSingle(LocalV3Router.ExactInputSingleParams)](reference-evidence/src/LocalV3Fixture.sol#L62-L69) uses timestamp for comparisons\n\tDangerous comparisons:\n\t- [require(bool,string)(params.deadline >= block.timestamp,DEADLINE)](reference-evidence/src/LocalV3Fixture.sol#L64)\n",
+        "first_markdown_element": "reference-evidence/src/LocalV3Fixture.sol#L62-L69",
+        "id": "fd9c66238df5976819872782e7a1db9d72295e45a3f587803d27b72c2c42cab3",
+        "check": "timestamp",
+        "impact": "Low",
+        "confidence": "Medium"
+      },
+      {
+        "elements": [
+          {
+            "type": "contract",
+            "name": "LocalToken",
+            "source_mapping": {
+              "start": 259,
+              "length": 1230,
+              "filename_relative": "reference-evidence/src/LocalV3Fixture.sol",
+              "filename_absolute": "reference-evidence/src/LocalV3Fixture.sol",
+              "filename_short": "src/LocalV3Fixture.sol",
+              "is_dependency": false,
+              "lines": [
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40
+              ],
+              "starting_column": 1,
+              "ending_column": 2
+            }
+          },
+          {
+            "type": "contract",
+            "name": "IERC20Local",
+            "source_mapping": {
+              "start": 64,
+              "length": 193,
+              "filename_relative": "reference-evidence/src/LocalV3Fixture.sol",
+              "filename_absolute": "reference-evidence/src/LocalV3Fixture.sol",
+              "filename_short": "src/LocalV3Fixture.sol",
+              "is_dependency": false,
+              "lines": [
+                4,
+                5,
+                6,
+                7
+              ],
+              "starting_column": 1,
+              "ending_column": 2
+            }
+          }
+        ],
+        "description": "LocalToken (src/LocalV3Fixture.sol#9-40) should inherit from IERC20Local (src/LocalV3Fixture.sol#4-7)\n",
+        "markdown": "[LocalToken](reference-evidence/src/LocalV3Fixture.sol#L9-L40) should inherit from [IERC20Local](reference-evidence/src/LocalV3Fixture.sol#L4-L7)\n",
+        "first_markdown_element": "reference-evidence/src/LocalV3Fixture.sol#L9-L40",
+        "id": "322dd824010dc5774efc66b2fbe9c35493cb55d30c41ea3b0f44e4e953cabdfe",
+        "check": "missing-inheritance",
+        "impact": "Informational",
+        "confidence": "High"
+      }
+    ]
+  }
+}

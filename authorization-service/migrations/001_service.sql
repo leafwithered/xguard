@@ -85,10 +85,30 @@ BEGIN
  RETURN NEW;
 END $$;
 CREATE TRIGGER request_state_machine BEFORE UPDATE ON effectbind.authorization_requests FOR EACH ROW EXECUTE FUNCTION effectbind.request_transition();
+CREATE FUNCTION effectbind.lock_audit_head() RETURNS TABLE(sequence bigint,hash text)
+LANGUAGE sql SECURITY DEFINER SET search_path=effectbind,pg_temp AS $$
+ SELECT h.sequence,h.hash FROM effectbind.audit_head h WHERE h.singleton=1 FOR UPDATE
+$$;
+REVOKE ALL ON FUNCTION effectbind.lock_audit_head() FROM PUBLIC;
+CREATE FUNCTION effectbind.append_audit(p_event_id uuid,p_previous_hash text,p_hash text,p_body jsonb) RETURNS bigint
+LANGUAGE plpgsql SECURITY DEFINER SET search_path=effectbind,pg_temp AS $$
+DECLARE current_head effectbind.audit_head%ROWTYPE; next_sequence bigint;
+BEGIN
+ SELECT * INTO current_head FROM effectbind.audit_head WHERE singleton=1 FOR UPDATE;
+ IF current_head.hash<>p_previous_hash THEN RAISE EXCEPTION 'AUDIT_PREDECESSOR'; END IF;
+ next_sequence:=current_head.sequence+1;
+ INSERT INTO effectbind.audit_events(sequence,event_id,version,previous_hash,hash,body)
+ VALUES(next_sequence,p_event_id,1,p_previous_hash,p_hash,p_body);
+ UPDATE effectbind.audit_head SET sequence=next_sequence,hash=p_hash WHERE singleton=1;
+ RETURN next_sequence;
+END $$;
+REVOKE ALL ON FUNCTION effectbind.append_audit(uuid,text,text,jsonb) FROM PUBLIC;
 INSERT INTO effectbind.schema_migrations(version) VALUES(1);
 DO $$ BEGIN IF NOT EXISTS(SELECT FROM pg_roles WHERE rolname='effectbind_service') THEN CREATE ROLE effectbind_service LOGIN; END IF; END $$;
 GRANT USAGE ON SCHEMA effectbind TO effectbind_service;
 GRANT SELECT ON ALL TABLES IN SCHEMA effectbind TO effectbind_service;
-GRANT INSERT,UPDATE ON effectbind.authorization_requests,effectbind.authorization_credentials,effectbind.chain_registrations,effectbind.audit_head,effectbind.scope_holds TO effectbind_service;
-GRANT INSERT ON effectbind.credential_events,effectbind.chain_execution_events,effectbind.audit_events TO effectbind_service;
+GRANT INSERT,UPDATE ON effectbind.authorization_requests,effectbind.authorization_credentials,effectbind.chain_registrations,effectbind.scope_holds TO effectbind_service;
+GRANT INSERT ON effectbind.credential_events,effectbind.chain_execution_events TO effectbind_service;
+GRANT EXECUTE ON FUNCTION effectbind.lock_audit_head() TO effectbind_service;
+GRANT EXECUTE ON FUNCTION effectbind.append_audit(uuid,text,text,jsonb) TO effectbind_service;
 COMMIT;

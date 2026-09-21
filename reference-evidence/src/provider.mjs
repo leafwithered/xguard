@@ -70,15 +70,18 @@ export class JsonRpcEvmEvidenceProvider {
   }
 
   async rpc(method, params = []) {
-    const response = await fetch(this.rpcUrl, { method: "POST", signal: AbortSignal.timeout(10000), headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: this.nextId++, method, params }) });
+    const id=this.nextId++;
+    const response = await fetch(this.rpcUrl, { method: "POST", signal: AbortSignal.timeout(10000), headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id, method, params }) });
     if (!response.ok) throw new Error(`RPC_HTTP_${response.status}`);
-    const body = await response.json();
-    if (body.error) throw new Error(`RPC_${body.error.code}:${body.error.message}`);
+    let body;try{body=await response.json();}catch{throw new Error("RPC_MALFORMED_JSON");}
+    if(!body||typeof body!=="object"||Array.isArray(body)||body.jsonrpc!=="2.0"||body.id!==id||Object.hasOwn(body,"result")===Object.hasOwn(body,"error"))throw new Error("RPC_INVALID_ENVELOPE");
+    if (body.error) {if(typeof body.error!=="object"||!Number.isInteger(body.error.code)||typeof body.error.message!=="string")throw new Error("RPC_INVALID_ERROR");throw new Error(`RPC_${body.error.code}:${body.error.message}`);}
     return body.result;
   }
 
   async block(tag = "latest") {
     const value = await this.rpc("eth_getBlockByNumber", [tag, false]);
+    if(!value||typeof value!=="object"||!/^0x[0-9a-f]+$/.test(value.number)||!/^0x[0-9a-f]{64}$/.test(value.hash)||!/^0x[0-9a-f]{64}$/.test(value.parentHash)||!/^0x[0-9a-f]+$/.test(value.timestamp))throw new Error("RPC_INVALID_BLOCK");
     return { number: BigInt(value.number).toString(), hash: value.hash, parentHash: value.parentHash, timestamp: BigInt(value.timestamp).toString() };
   }
 

@@ -23,7 +23,7 @@ export class AuthorizationService {
  if(Date.parse(row.expires_at)<=Date.now())fail("EXPIRED");
  if(!checkSignature(row.body,row.signature,key.public_key))fail("CREDENTIAL_SIGNATURE");
  const {binding}=validateRequest(request,row.body.caller);
- if(!equal(binding,row.body.binding)||row.body.keyId!==row.key_id||row.body.credentialId!==row.credential_id||row.body.runtimeEpoch!==row.runtime_epoch||row.body.requestFingerprint!==fingerprint({binding,signatures:request.signatures})||row.safe_tx_hash!==binding.safeTxHash||row.safe_nonce!==binding.nonce)fail("CREDENTIAL_BINDING");
+ if(!equal(binding,row.body.binding)||row.body.keyId!==row.key_id||row.body.issuerEpoch!==key.epoch||row.body.credentialId!==row.credential_id||row.body.runtimeEpoch!==row.runtime_epoch||row.body.requestFingerprint!==fingerprint({binding,signatures:request.signatures})||row.safe_tx_hash!==binding.safeTxHash||row.safe_nonce!==binding.nonce)fail("CREDENTIAL_BINDING");
  const p=this.options(request,t).provider;
  if(chain){const block=await p.block();if(BigInt(block.timestamp)>BigInt(row.body.validUntil))fail("EXPIRED");if(BigInt(await call(p,t.epoch.guard,abi("issuerEpoch()"))).toString()!==row.runtime_epoch||`0x${(await call(p,t.epoch.guard,abi("authorizer()"))).slice(-40)}`!==t.epoch.authorizer)fail("CHAIN_TRUST_MISMATCH");}
  return {t,p};

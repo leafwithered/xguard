@@ -1,0 +1,20 @@
+{
+  "format": "effectbind-build-reproducibility-v1",
+  "toolchain": {
+    "forge": "1.7.1",
+    "solc": "0.8.24",
+    "optimizer": true,
+    "optimizerRuns": 200,
+    "viaIR": true,
+    "evmVersion": "paris"
+  },
+  "first": {
+    "creation": "3a5f6202dec6475b15d212d6a3a2264431b7ac3c964113ee15c1b7b5f0eaada5",
+    "runtime": "af348fa5c50e3daca8e8625ad6bd175412a34bf9b0cc7f5b89d66f85392e7c95"
+  },
+  "second": {
+    "creation": "3a5f6202dec6475b15d212d6a3a2264431b7ac3c964113ee15c1b7b5f0eaada5",
+    "runtime": "af348fa5c50e3daca8e8625ad6bd175412a34bf9b0cc7f5b89d66f85392e7c95"
+  },
+  "match": true
+}
