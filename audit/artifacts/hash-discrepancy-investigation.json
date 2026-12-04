@@ -1,0 +1,207 @@
+{
+  "format": "xguard-hash-discrepancy-investigation-v1",
+  "preAmendCommit": "97bf4029212b5a8b4f796fdbbe8ec9de31271e38",
+  "postAmendCommit": "9f21c99031a54fea2dfb5218796ae4b59fd5c6cd",
+  "originalManifestSha256": "420965998a41fc56f48f0c736d49324eea8bb9ca7069fd1ea8810e2f143c352b",
+  "manifestUnchangedAcrossAmend": true,
+  "entryCount": 119,
+  "discrepancies": [
+    {
+      "path": "docs/audit/ATTACK_SURFACE.md",
+      "manifestSha256": "330e44601f46dd364301e2cb2708869d1162c1763169342441449e33c25a2ea4",
+      "preAmendSha256": "330e44601f46dd364301e2cb2708869d1162c1763169342441449e33c25a2ea4",
+      "postAmendSha256": "86cb44dd5dfc8cbc1a41b57677c5cf5ddd00d00008bf78e5c1db69956e15f8be",
+      "preAmendBytes": 1157,
+      "postAmendBytes": 1156,
+      "manifestMatchesPreAmend": true,
+      "exactlyOneTerminalLFRemoved": true,
+      "bodyUnchanged": true,
+      "cause": "one terminal blank line removed by amend without updating manifest"
+    },
+    {
+      "path": "docs/audit/AUDIT_SCOPE.md",
+      "manifestSha256": "3fdf09d863eebdfc9474aabf7dc8774cc2475b858cac2659f1076f1bb419ec59",
+      "preAmendSha256": "3fdf09d863eebdfc9474aabf7dc8774cc2475b858cac2659f1076f1bb419ec59",
+      "postAmendSha256": "875a0ee211b3f4861b5e80e54360c0b1c8db7aa05e7bb79abb7b0b7ff76eb48a",
+      "preAmendBytes": 827,
+      "postAmendBytes": 826,
+      "manifestMatchesPreAmend": true,
+      "exactlyOneTerminalLFRemoved": true,
+      "bodyUnchanged": true,
+      "cause": "one terminal blank line removed by amend without updating manifest"
+    },
+    {
+      "path": "docs/audit/CODE_MAP.md",
+      "manifestSha256": "47fc159ccfe1764aa9dcf44346199dfddfdf1a118ecfd233a93bb7448a17cf1c",
+      "preAmendSha256": "47fc159ccfe1764aa9dcf44346199dfddfdf1a118ecfd233a93bb7448a17cf1c",
+      "postAmendSha256": "a61d6096a5883bf323aa56d6fc5f722aed3e11d779eb479ddf88d493c224ebc7",
+      "preAmendBytes": 809,
+      "postAmendBytes": 808,
+      "manifestMatchesPreAmend": true,
+      "exactlyOneTerminalLFRemoved": true,
+      "bodyUnchanged": true,
+      "cause": "one terminal blank line removed by amend without updating manifest"
+    },
+    {
+      "path": "docs/audit/CRYPTO_DOMAINS.md",
+      "manifestSha256": "4f440b02a12f590c15093036aa211de973e6467402cfec1bf6fe40951a61b54c",
+      "preAmendSha256": "4f440b02a12f590c15093036aa211de973e6467402cfec1bf6fe40951a61b54c",
+      "postAmendSha256": "0c89c6eca0065854e16e21ef0258b25c9ab1d0b723c1a1e8bc6222ebc7a126e4",
+      "preAmendBytes": 1151,
+      "postAmendBytes": 1150,
+      "manifestMatchesPreAmend": true,
+      "exactlyOneTerminalLFRemoved": true,
+      "bodyUnchanged": true,
+      "cause": "one terminal blank line removed by amend without updating manifest"
+    },
+    {
+      "path": "docs/audit/DATA_FLOW.md",
+      "manifestSha256": "91eb13ce23f54464d5f0bdde5fa5f86ed1eef83adab3e9fac23a32e81736e232",
+      "preAmendSha256": "91eb13ce23f54464d5f0bdde5fa5f86ed1eef83adab3e9fac23a32e81736e232",
+      "postAmendSha256": "c1b33736ed136d159178b419bdc3071d62705769210e335ed014333d72edd655",
+      "preAmendBytes": 897,
+      "postAmendBytes": 896,
+      "manifestMatchesPreAmend": true,
+      "exactlyOneTerminalLFRemoved": true,
+      "bodyUnchanged": true,
+      "cause": "one terminal blank line removed by amend without updating manifest"
+    },
+    {
+      "path": "docs/audit/KNOWN_ISSUES.md",
+      "manifestSha256": "69347534944154d6691f3fc2e2928a1f91f1524e3f23395200f74e8e536ded6e",
+      "preAmendSha256": "69347534944154d6691f3fc2e2928a1f91f1524e3f23395200f74e8e536ded6e",
+      "postAmendSha256": "e0290c1d596777e5a4c6d4ec129c5347bc71ac61ebb32b988a06b362c294f488",
+      "preAmendBytes": 1666,
+      "postAmendBytes": 1665,
+      "manifestMatchesPreAmend": true,
+      "exactlyOneTerminalLFRemoved": true,
+      "bodyUnchanged": true,
+      "cause": "one terminal blank line removed by amend without updating manifest"
+    },
+    {
+      "path": "docs/audit/README.md",
+      "manifestSha256": "94e5e043b3018f2b7b5690de63f5736b0e8cde1a3af7380d1b56f41a8d439156",
+      "preAmendSha256": "94e5e043b3018f2b7b5690de63f5736b0e8cde1a3af7380d1b56f41a8d439156",
+      "postAmendSha256": "48a666dbaf1d551b4f2b537010f8cb38509443ac7035f064f8ad8194d8bfbd4f",
+      "preAmendBytes": 990,
+      "postAmendBytes": 989,
+      "manifestMatchesPreAmend": true,
+      "exactlyOneTerminalLFRemoved": true,
+      "bodyUnchanged": true,
+      "cause": "one terminal blank line removed by amend without updating manifest"
+    },
+    {
+      "path": "docs/audit/REPRODUCE.md",
+      "manifestSha256": "fd4b10a9a390f274813884b3ddce08a7808998999b7c8b071aab7f956fa8042b",
+      "preAmendSha256": "fd4b10a9a390f274813884b3ddce08a7808998999b7c8b071aab7f956fa8042b",
+      "postAmendSha256": "18a96e8f721f03b408a4dc026319ae54ad8b26abf8642e81e380da3d3f6ff9f1",
+      "preAmendBytes": 1217,
+      "postAmendBytes": 1216,
+      "manifestMatchesPreAmend": true,
+      "exactlyOneTerminalLFRemoved": true,
+      "bodyUnchanged": true,
+      "cause": "one terminal blank line removed by amend without updating manifest"
+    },
+    {
+      "path": "docs/audit/SECURITY_CHECKLIST_MAPPING.md",
+      "manifestSha256": "ac3d012ffb9286fb597c56a05be20affc3970e12c9c4b010b8a06989adb3afea",
+      "preAmendSha256": "ac3d012ffb9286fb597c56a05be20affc3970e12c9c4b010b8a06989adb3afea",
+      "postAmendSha256": "80826fd46ffeb4cd1bfb1f6d38590039aaec3b5f93d43f0652f999885b731bf8",
+      "preAmendBytes": 1194,
+      "postAmendBytes": 1193,
+      "manifestMatchesPreAmend": true,
+      "exactlyOneTerminalLFRemoved": true,
+      "bodyUnchanged": true,
+      "cause": "one terminal blank line removed by amend without updating manifest"
+    },
+    {
+      "path": "docs/audit/SECURITY_CLAIMS.md",
+      "manifestSha256": "067f5bf07e3cd7ee80c0a6bd0d3cd069b38951ee72cca679003742afd6bf2074",
+      "preAmendSha256": "067f5bf07e3cd7ee80c0a6bd0d3cd069b38951ee72cca679003742afd6bf2074",
+      "postAmendSha256": "26a2278034011bceb220efe091dced38355af5a5b8821cb9489df2c0c9134500",
+      "preAmendBytes": 853,
+      "postAmendBytes": 852,
+      "manifestMatchesPreAmend": true,
+      "exactlyOneTerminalLFRemoved": true,
+      "bodyUnchanged": true,
+      "cause": "one terminal blank line removed by amend without updating manifest"
+    },
+    {
+      "path": "docs/audit/SECURITY_INVARIANTS.md",
+      "manifestSha256": "587b9846a5369afbd345bbf50cbb18fa29b883493fec215b4a3d9b3d83438ea3",
+      "preAmendSha256": "587b9846a5369afbd345bbf50cbb18fa29b883493fec215b4a3d9b3d83438ea3",
+      "postAmendSha256": "62163f1e139804f3af9a1b2318a1058776dd7af7653909a6d01cf4d6a7cc407e",
+      "preAmendBytes": 1887,
+      "postAmendBytes": 1886,
+      "manifestMatchesPreAmend": true,
+      "exactlyOneTerminalLFRemoved": true,
+      "bodyUnchanged": true,
+      "cause": "one terminal blank line removed by amend without updating manifest"
+    },
+    {
+      "path": "docs/audit/THIRD_PARTY_LICENSES.md",
+      "manifestSha256": "fc36052dc28b1e181cb64ccc555bc5bbef047459d5ebd9e46f503994a30bea99",
+      "preAmendSha256": "fc36052dc28b1e181cb64ccc555bc5bbef047459d5ebd9e46f503994a30bea99",
+      "postAmendSha256": "5b4e30c1eeed2f7a4c3acf7dbc6d675b52405dc087742950c5911348e8dfaf13",
+      "preAmendBytes": 609,
+      "postAmendBytes": 608,
+      "manifestMatchesPreAmend": true,
+      "exactlyOneTerminalLFRemoved": true,
+      "bodyUnchanged": true,
+      "cause": "one terminal blank line removed by amend without updating manifest"
+    },
+    {
+      "path": "docs/audit/THREAT_MODEL.md",
+      "manifestSha256": "11e94feba69b445a111d8979a184375192f6e6e750b9ab1de0d8bce4235368f4",
+      "preAmendSha256": "11e94feba69b445a111d8979a184375192f6e6e750b9ab1de0d8bce4235368f4",
+      "postAmendSha256": "bba9af53e99bf4956162df741268446dea436e31dcf0e5e511bbbc6f740261fe",
+      "preAmendBytes": 1999,
+      "postAmendBytes": 1998,
+      "manifestMatchesPreAmend": true,
+      "exactlyOneTerminalLFRemoved": true,
+      "bodyUnchanged": true,
+      "cause": "one terminal blank line removed by amend without updating manifest"
+    },
+    {
+      "path": "docs/audit/TRUST_BOUNDARIES.md",
+      "manifestSha256": "421592ae3352a5f608f543a8e1a5e92023b70a939811d44c8b918daf4313e2e8",
+      "preAmendSha256": "421592ae3352a5f608f543a8e1a5e92023b70a939811d44c8b918daf4313e2e8",
+      "postAmendSha256": "76a0df782e7a5a8d3803a7e6fb73e77dff8c12a491984f1921606ccc4fbfecde",
+      "preAmendBytes": 829,
+      "postAmendBytes": 828,
+      "manifestMatchesPreAmend": true,
+      "exactlyOneTerminalLFRemoved": true,
+      "bodyUnchanged": true,
+      "cause": "one terminal blank line removed by amend without updating manifest"
+    }
+  ],
+  "representationDifferences": [
+    {
+      "path": "audit/artifacts/slither-effectbind.json",
+      "manifestSha256": "c595d9a3e5cedcc30e4b1ce890a8c6a7dca26b4f8c1c70b9fea1c8b3b6d12d94",
+      "gitBlobSha256": "c4cba32ec32f7df79d4f93b784d9d831569672287e1bdaa9adb45654051d821c",
+      "checkoutSha256": "c595d9a3e5cedcc30e4b1ce890a8c6a7dca26b4f8c1c70b9fea1c8b3b6d12d94",
+      "manifestMatchesCheckout": true,
+      "manifestMatchesCRLFRepresentation": true,
+      "cause": "manifest hashed CRLF working-copy representation; Git stores LF blob"
+    },
+    {
+      "path": "audit/artifacts/slither-experimental-guard.json",
+      "manifestSha256": "41b8a6de268d0164e0637c37c70102fb75333ef4a1d53aaff00cd5516b5da6aa",
+      "gitBlobSha256": "868fd613fc1e58134564a1dfe4e8a533e33ef65e7c5ccc34635ae048975be61e",
+      "checkoutSha256": "41b8a6de268d0164e0637c37c70102fb75333ef4a1d53aaff00cd5516b5da6aa",
+      "manifestMatchesCheckout": true,
+      "manifestMatchesCRLFRepresentation": true,
+      "cause": "manifest hashed CRLF working-copy representation; Git stores LF blob"
+    },
+    {
+      "path": "audit/artifacts/slither-local-fixture.json",
+      "manifestSha256": "1adb06a3759aee5a77bbd10a24200c1081b689221e517422daa255107c8ce9f1",
+      "gitBlobSha256": "9dba0af1d6a9c2db5aa3b30279267d42d8fd62b75bab9642c926aaf0cf5683a1",
+      "checkoutSha256": "1adb06a3759aee5a77bbd10a24200c1081b689221e517422daa255107c8ce9f1",
+      "manifestMatchesCheckout": true,
+      "manifestMatchesCRLFRepresentation": true,
+      "cause": "manifest hashed CRLF working-copy representation; Git stores LF blob"
+    }
+  ]
+}

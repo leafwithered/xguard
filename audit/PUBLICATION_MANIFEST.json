@@ -1,0 +1,1492 @@
+{
+  "format": "xguard-publication-manifest-v1",
+  "implementationBaseline": "9f21c99031a54fea2dfb5218796ae4b59fd5c6cd",
+  "candidateIdentity": "commit containing this manifest; verify HEAD and the complete listed artifact set",
+  "selfReferencePolicy": "only audit/PUBLICATION_MANIFEST.json is excluded",
+  "historicalManifestPolicy": "audit/MANIFEST.json is retained unchanged and included",
+  "artifactSetSha256": "79a3c081fd6095c46dea54ab95d7ec8d4b39f43c085497e744019482b8a93598",
+  "artifacts": [
+    {
+      "path": ".gitattributes",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "a9b79e11db84853b7804a289adc11f29f190a71e557369ab40158466c3363848",
+      "bytes": 436
+    },
+    {
+      "path": ".gitignore",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "e6fc401988cc0e99df6a261ff3dea4a3c8a1eaae0cad7bf87833dc750b205fa7",
+      "bytes": 238
+    },
+    {
+      "path": ".node-version",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "7e8a2fa94951112b894a3dbe3d05efef5e9263741fa49125f0a70f40fedab4cc",
+      "bytes": 8
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "e881db77365a3fa4491cb0c61922dc5f09fb79a00f82c1f4a41464a9e89273ec",
+      "bytes": 3311
+    },
+    {
+      "path": "KNOWN_LIMITATIONS.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "516e150b3cf295000d3baf6741d09574ccd3e9921500ec51bd8b113c185c0712",
+      "bytes": 2766
+    },
+    {
+      "path": "LICENSE.review-only.txt",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "2019b087435c2c82b2087d479b92d14488a3013816173d817247d5d468db131b",
+      "bytes": 2152
+    },
+    {
+      "path": "LICENSES/GPL-3.0-only.txt",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0",
+      "bytes": 34674
+    },
+    {
+      "path": "README.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "88a4bfe6e436b3c3a14d18388ad3d11e18892eb97f70cecd13faf91206d3595a",
+      "bytes": 9666
+    },
+    {
+      "path": "REPRODUCTION_GUIDE.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "ba25838e0124f2ed4779c045d6d3a8da6e8ec32d122e28e2ddfe7382a3b4124a",
+      "bytes": 2549
+    },
+    {
+      "path": "REVIEWER_GUIDE.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "c8108f5de3658c101332a4d278d14bafa900ca0ad896f218d39d9eccc46526e6",
+      "bytes": 2278
+    },
+    {
+      "path": "SECURITY.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "2cdb0a3c24387d2244d04d169db6d29e7cdae6aa504a68a3cecf6e98f958be30",
+      "bytes": 550
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "5ba8383c443ef527b7cb7692c163c51100bc609cae7e8109a018b08746ee4416",
+      "bytes": 2458
+    },
+    {
+      "path": "THREAT_MODEL.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "0a177b933b3ef3b3709c82653ce5bacd245924cb7c5f7a9b3a370e3580c3721d",
+      "bytes": 2935
+    },
+    {
+      "path": "VERIFICATION.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "a247ab5a6fb0123b7763d57c8537ddb337761901c8afe6d9520ddf8aff620e4d",
+      "bytes": 3545
+    },
+    {
+      "path": "audit/MANIFEST.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "420965998a41fc56f48f0c736d49324eea8bb9ca7069fd1ea8810e2f143c352b",
+      "bytes": 20651
+    },
+    {
+      "path": "audit/artifacts/build-reproducibility.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "370306936556d67e21f469d6cb8991f2d08877783a2f2eae5175341d8cfaa1db",
+      "bytes": 600
+    },
+    {
+      "path": "audit/artifacts/coverage-summary.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "6fcffa40e5460a5cf58598491eac903859dcf2c2e978a8b2cea227140246e75e",
+      "bytes": 619
+    },
+    {
+      "path": "audit/artifacts/hash-discrepancy-investigation.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "2e4aa881f7de5c5aaf02a11d3bbac0307f3b951864e8b93a3f496a5368b8361d",
+      "bytes": 10216
+    },
+    {
+      "path": "audit/artifacts/mutation-summary.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "7ed7e81394698a8643f85af4e68d06a7b115108f452e25c77ec0681efa47ecb8",
+      "bytes": 3225
+    },
+    {
+      "path": "audit/artifacts/sbom.cdx.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "ae0c52c4d3faeece9e3464d282666fc805fd5bcb60f52910228b85faafd8fbc3",
+      "bytes": 13525
+    },
+    {
+      "path": "audit/artifacts/slither-effectbind.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "c4cba32ec32f7df79d4f93b784d9d831569672287e1bdaa9adb45654051d821c",
+      "bytes": 19947
+    },
+    {
+      "path": "audit/artifacts/slither-experimental-guard.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "868fd613fc1e58134564a1dfe4e8a533e33ef65e7c5ccc34635ae048975be61e",
+      "bytes": 81783
+    },
+    {
+      "path": "audit/artifacts/slither-local-fixture.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "9dba0af1d6a9c2db5aa3b30279267d42d8fd62b75bab9642c926aaf0cf5683a1",
+      "bytes": 22275
+    },
+    {
+      "path": "audit/artifacts/test-summary.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "bde404490294ed4b481efe3c6346d2a49b72033f03d3bc2887977ce90981ef9d",
+      "bytes": 1282
+    },
+    {
+      "path": "audit/scripts/generate-artifacts.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "fc9555cfd5636b2e5317f4dfffe4cea1d0445256b0391b4f36f098339ce98f52",
+      "bytes": 2606
+    },
+    {
+      "path": "audit/scripts/mutation.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "fa19589204cfd1afa99152ec2f28a6a52a4fe1ea3f4c5dae8183861a89218732",
+      "bytes": 4588
+    },
+    {
+      "path": "audit/scripts/publication-manifest.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "d808a34277701034d433d30393371eb0ba6c35f26330e0a909ed5a3bb07da042",
+      "bytes": 2063
+    },
+    {
+      "path": "audit/scripts/reproducible-build.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "ecafa814214d06e9b5558c05265ff3c74fa02f6c62f3eb381e2ba19dc9efb8da",
+      "bytes": 1661
+    },
+    {
+      "path": "audit/scripts/sanitize-static.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "08bf28dcb940d74ea42d432339e39ed5e34af161b9ceae6a33e8456a61297aab",
+      "bytes": 416
+    },
+    {
+      "path": "audit/scripts/verify-historical-manifest.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "b32d1c03acb3eca81f17834677d8eaa4952079c2e43699a9272a2dfb1a6055ca",
+      "bytes": 1835
+    },
+    {
+      "path": "audit/scripts/verify-static.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "efa635ff1a9951f95edfd53c1c6f608ba3d34b99bfe1902c534779301d388183",
+      "bytes": 657
+    },
+    {
+      "path": "audit/tests/security.test.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "6117360c42f255a4863ae837cbc1462f795f28683436e938ff28abd69358df6c",
+      "bytes": 7993
+    },
+    {
+      "path": "authorization-service/acceptance.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "5f7deeca5fd51defd517198e19112b9f9787eb763e58af6c7101bfb9bef3be5b",
+      "bytes": 3249
+    },
+    {
+      "path": "authorization-service/compose.yaml",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "124611593786c61373111fb6d029dbf2b59a118576430c3c78d1a80749fc69c7",
+      "bytes": 484
+    },
+    {
+      "path": "authorization-service/migrations/001_service.sql",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "9c37662e8fddbf69371276f0b9b93c2c5f94346f0dd140dadf5ddda898a4f2b1",
+      "bytes": 8941
+    },
+    {
+      "path": "authorization-service/src/chain.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "7d46fa121c6a7b9adc7fbd2aec3e005d458da06715b24651d4e14cdd9f9d5e01",
+      "bytes": 12225
+    },
+    {
+      "path": "authorization-service/src/cli.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "2e63cda48240e072b2d77b7a8ce0159c828191e7a10d42713c73649a2ec4013a",
+      "bytes": 1988
+    },
+    {
+      "path": "authorization-service/src/database.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "862ae7b2551c64570b652b4ff1f5d9037af9115f62fb5c509bb99bc253973746",
+      "bytes": 3659
+    },
+    {
+      "path": "authorization-service/src/http.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "3c65f11997ec4d056c98d03f4a4c32c6329aafe62bae25ad03e5a8b0b7cc0830",
+      "bytes": 3708
+    },
+    {
+      "path": "authorization-service/src/main.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "899925932655adf1e3b2e2df356f676e2cfabbd1debc42e6cc01de040276c7f2",
+      "bytes": 1441
+    },
+    {
+      "path": "authorization-service/src/model.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "1cc41929538ab4c5aa48a674799cfe39ab9688acc656dd658be82db0fbfd2220",
+      "bytes": 3964
+    },
+    {
+      "path": "authorization-service/src/service.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "4781f121a6cbc4d720daa2ae953d5a9f07abc6fb7270307a4811faeeed784059",
+      "bytes": 10818
+    },
+    {
+      "path": "authorization-service/src/signer.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "1e5cd2f87a1f80fd39f576191e2ab8e11e260a4a27035393501c89086c36c4e2",
+      "bytes": 1342
+    },
+    {
+      "path": "authorization-service/src/trust.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "85c3db08e7b09c19e073509170d588454f007ae97f348cf7c4bde0d773d537bb",
+      "bytes": 4947
+    },
+    {
+      "path": "authorization-service/tests/acceptance.test.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "a2b681888bbe93848a5a8a9a6b6dea9d2b943d410dac3401cbf91bc08e45edc4",
+      "bytes": 30115
+    },
+    {
+      "path": "authorization-service/tests/fork-fixture.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "393797000ede5f72349164319ebca45e847a0411b72ae08691c93e74bbfdbf53",
+      "bytes": 5749
+    },
+    {
+      "path": "authorization-service/tests/model.test.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "56b7f6da8307f3c8b2a5478fb01ec5860c15d6bfabf2cf8ed1b05006466294ad",
+      "bytes": 5672
+    },
+    {
+      "path": "authorization-service/tests/postgres.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "65f24a6efb8b8e7bfaf3839e2907ee1565f9b4ff7b3f1f7d3de9b08f3ceedc92",
+      "bytes": 1349
+    },
+    {
+      "path": "authorization-service/tests/process.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "4f4a09eee3592bdd160e827596c5cda807a60cd4f432638b638fc9900b30805b",
+      "bytes": 972
+    },
+    {
+      "path": "authorization-service/tests/run-acceptance.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "e6aac82e617e90402c4ec1596f488881ea8f7bca5c51db9d2827a6995225159e",
+      "bytes": 467
+    },
+    {
+      "path": "authorization-service/tests/schema-check.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "21393d733935a9588bc04e294314fb9636aadf127febdc6b2d0cd9273ea7ccbb",
+      "bytes": 1032
+    },
+    {
+      "path": "authorization-service/tests/schema-check.py",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "fff8b5d1f3fe9a7eccb3cc111cda3f0a275d12b52cc742913cc73256f65b4746",
+      "bytes": 856
+    },
+    {
+      "path": "docs/API_SDK_SPECIFICATION.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "dc25f7a58ef724b85923ee50f2975b5ae136795a762e0af9ed5897257f2e4b8e",
+      "bytes": 5398
+    },
+    {
+      "path": "docs/AUTHORIZATION_MANIFEST_IR_SPECIFICATION.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "b326516076cc5f30a7afde7a9abf91525abdf088765ab7141a47c1f812f3060c",
+      "bytes": 18722
+    },
+    {
+      "path": "docs/AUTHORIZATION_SERVICE_V1.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "25d65d726b6847c2d3e491f454e90fed431d214cfa8306eba6039e1ee1c9be76",
+      "bytes": 10361
+    },
+    {
+      "path": "docs/DURABLE_REPLAY_MODEL.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "6be286f2f31e319dc19d33cffcb9ba561acb24c65ca9212b5c6637d31d67ea01",
+      "bytes": 8715
+    },
+    {
+      "path": "docs/EFFECTBIND_XGUARD_BASELINE_AUDIT.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "26e212f1426acc4e295502808da15ffa0a90bcfc1fbba9f0b5cabb523449db79",
+      "bytes": 33460
+    },
+    {
+      "path": "docs/EXTERNAL_INTEGRATION_GUIDE.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "2a215f1d9e15567df6a3aaa4c485dedbe017aa825c2e20c0778b1a1b38fb7322",
+      "bytes": 5265
+    },
+    {
+      "path": "docs/INTEGRATION_QUICKSTART.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "91460607f95812f447413afe2c43c31a64541275c29453011f487708bf47eea9",
+      "bytes": 4381
+    },
+    {
+      "path": "docs/OFFICIAL_SAFE_E2E_ENFORCEMENT.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "c32a2281af93b1add6884db3c3b5ad87c20c9f98bcc4389fde5b62ceb90f7f74",
+      "bytes": 11900
+    },
+    {
+      "path": "docs/OUTCOME_KERNEL_SPECIFICATION.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "4f6d09398754b79d22f75c10171e6f1f9881abd83bf2d4138118e724a843cb89",
+      "bytes": 5430
+    },
+    {
+      "path": "docs/PROOF_CARRYING_AUTHORIZATION_SPECIFICATION.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "901ac91b0f72c5d58397af7193da9e82954e34fff2a75c00ce2d81a445b6c8d8",
+      "bytes": 17325
+    },
+    {
+      "path": "docs/REAL_EVM_EVIDENCE_V1.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "2055ef7c19b59dc56fa74b5f6630bb184943c987da6996e7f41a34ab3769d767",
+      "bytes": 9351
+    },
+    {
+      "path": "docs/TRUST_KEY_LIFECYCLE_V1.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "2b3c973f05c4cffa17469ee32a791fd9413a87ff2ce43154a5ec86e79500f715",
+      "bytes": 6105
+    },
+    {
+      "path": "docs/UNISWAP_V3_EXACT_INPUT_SINGLE_PROFILE.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "99db45ed354f8d1b8338ec2f0d5468f2ac45c7b5bfde3a544634aefd8184c7a9",
+      "bytes": 3742
+    },
+    {
+      "path": "docs/audit/ATTACK_SURFACE.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "86cb44dd5dfc8cbc1a41b57677c5cf5ddd00d00008bf78e5c1db69956e15f8be",
+      "bytes": 1156
+    },
+    {
+      "path": "docs/audit/AUDIT_SCOPE.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "875a0ee211b3f4861b5e80e54360c0b1c8db7aa05e7bb79abb7b0b7ff76eb48a",
+      "bytes": 826
+    },
+    {
+      "path": "docs/audit/AUDIT_TARGET.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "3d9b7cb3274f3c1814c1684e7d08b859ae9425ca99f6a718c76741fb8a688bdc",
+      "bytes": 989
+    },
+    {
+      "path": "docs/audit/CODE_MAP.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "a61d6096a5883bf323aa56d6fc5f722aed3e11d779eb479ddf88d493c224ebc7",
+      "bytes": 808
+    },
+    {
+      "path": "docs/audit/CRYPTO_DOMAINS.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "0c89c6eca0065854e16e21ef0258b25c9ab1d0b723c1a1e8bc6222ebc7a126e4",
+      "bytes": 1150
+    },
+    {
+      "path": "docs/audit/DATA_FLOW.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "c1b33736ed136d159178b419bdc3071d62705769210e335ed014333d72edd655",
+      "bytes": 896
+    },
+    {
+      "path": "docs/audit/HASH_DISCREPANCY_INVESTIGATION.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "a98c95bcb79443ef0edbc126374fa829482949b3f25d34fa3f9ec4769efca227",
+      "bytes": 4377
+    },
+    {
+      "path": "docs/audit/INTERNAL_SECURITY_REVIEW.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "708d14da99693c5cfe22d22f29c30f53df04761f35eb92f99af32d77947882d1",
+      "bytes": 2899
+    },
+    {
+      "path": "docs/audit/KNOWN_ISSUES.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "e0290c1d596777e5a4c6d4ec129c5347bc71ac61ebb32b988a06b362c294f488",
+      "bytes": 1665
+    },
+    {
+      "path": "docs/audit/PUBLICATION_REVIEW.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "c5e5fa10343b589f5a71f81a11437c35d586e44bc8a4ddcfda1b7e1daf30b3e1",
+      "bytes": 3591
+    },
+    {
+      "path": "docs/audit/README.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "aa0b1757f88ed8df1e6a944f533bbf9eb84aa029030fcf48db1af8d6b9f51e0f",
+      "bytes": 1501
+    },
+    {
+      "path": "docs/audit/REPRODUCE.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "50f8a0c8d2183edb762690c13c5eb23a9fb1cbc42c64252e2aadba83613f1653",
+      "bytes": 1701
+    },
+    {
+      "path": "docs/audit/SECURITY_CHECKLIST_MAPPING.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "80826fd46ffeb4cd1bfb1f6d38590039aaec3b5f93d43f0652f999885b731bf8",
+      "bytes": 1193
+    },
+    {
+      "path": "docs/audit/SECURITY_CLAIMS.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "26a2278034011bceb220efe091dced38355af5a5b8821cb9489df2c0c9134500",
+      "bytes": 852
+    },
+    {
+      "path": "docs/audit/SECURITY_INVARIANTS.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "62163f1e139804f3af9a1b2318a1058776dd7af7653909a6d01cf4d6a7cc407e",
+      "bytes": 1886
+    },
+    {
+      "path": "docs/audit/THIRD_PARTY_LICENSES.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "5b4e30c1eeed2f7a4c3acf7dbc6d675b52405dc087742950c5911348e8dfaf13",
+      "bytes": 608
+    },
+    {
+      "path": "docs/audit/THREAT_MODEL.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "bba9af53e99bf4956162df741268446dea436e31dcf0e5e511bbbc6f740261fe",
+      "bytes": 1998
+    },
+    {
+      "path": "docs/audit/TRUST_BOUNDARIES.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "76a0df782e7a5a8d3803a7e6fb73e77dff8c12a491984f1921606ccc4fbfecde",
+      "bytes": 828
+    },
+    {
+      "path": "examples/authorize-pass.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "8c18d0b9498813649f67bad8cac00c80245b1ddf174ab2950379215ecff2f974",
+      "bytes": 2127
+    },
+    {
+      "path": "examples/authorize-undetermined.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "ab929293c3c14700091772c4616d277fef7ce13e367ce0ea0f0cebf7cc69bf58",
+      "bytes": 1725
+    },
+    {
+      "path": "examples/authorize-violation.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "284f3dfffe9083b9de72c30496a2d5ea42ad5d5f397998d098c5efcb1223d851",
+      "bytes": 1671
+    },
+    {
+      "path": "examples/index.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "8b7b0d53c3f704556e7f9af35499f754f745d4528ef841d52dae23a069a795f5",
+      "bytes": 1463
+    },
+    {
+      "path": "examples/verify-invalid.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "38f05f01975e7dc1ac3c2244e0c326e7d05fa41a7527379dbc670ee438390287",
+      "bytes": 1281
+    },
+    {
+      "path": "examples/verify-undetermined-containment.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "d102b8cf78145a129400b1f75e428ac644bc34ab7aa1d4dd793482b1f9d9b307",
+      "bytes": 1259
+    },
+    {
+      "path": "examples/verify-unsupported.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "21e4fe0b7eceebdbe650b2c5520ac590ad0a751c25c540c4ed40e80208bdf521",
+      "bytes": 1274
+    },
+    {
+      "path": "examples/verify-valid.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "178b94ec40a413eb963b263d86fb13ff395d710bd2a6b36b63777d56052e25bb",
+      "bytes": 1692
+    },
+    {
+      "path": "experimental-safe-guard/README.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "ff409f68bc7e60bacba244105c266df6adf257d188c96be843610e3c74bb5830",
+      "bytes": 5941
+    },
+    {
+      "path": "experimental-safe-guard/foundry.toml",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "b2bb90fed150ab862023490e052e55c6edfefd206e74fc3690fd7d972d9ed1dd",
+      "bytes": 218
+    },
+    {
+      "path": "experimental-safe-guard/src/ITransactionGuard.sol",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "2879e7aa25279e5e4d5ec72b4befd74bdda67894b18dce7a9f5778f3a4961e9e",
+      "bytes": 794
+    },
+    {
+      "path": "experimental-safe-guard/src/IXGuardSafe.sol",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "ba250dbe2e9e35698dae21aed987d000b01d8377cffde14bd07f70f3ed170502",
+      "bytes": 564
+    },
+    {
+      "path": "experimental-safe-guard/src/XGuardExperimentalSafeGuard.sol",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "4f1496899cee824a1c01845f3c695f9e6c25531074c3d5c18101f983494be84d",
+      "bytes": 9920
+    },
+    {
+      "path": "experimental-safe-guard/test/SafeExecutionHarness.sol",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "4904a33c7223b97e69e3469ce54c247b187cdcf0db417f6e899ba040ad4ed011",
+      "bytes": 7094
+    },
+    {
+      "path": "experimental-safe-guard/test/XGuardExperimentalSafeGuard.t.sol",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "e03dc351ca278e200795a206c9d1fc82485f5435579866602391373c2a8421fa",
+      "bytes": 23459
+    },
+    {
+      "path": "official-safe/acceptance.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "4ba9890447be09feab3117f027fe28a9b66e13d1a3ae94e270560044d525b1dc",
+      "bytes": 3808
+    },
+    {
+      "path": "official-safe/foundry.toml",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "085f6d4155517c72c175a291ef306925e227b0152609cdeeabeb3560e530639f",
+      "bytes": 329
+    },
+    {
+      "path": "official-safe/js/authorization.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "9785756c143c0318e538ba0252e5d7c2a70c841f9dc36a219cb0526b9fb83e83",
+      "bytes": 11362
+    },
+    {
+      "path": "official-safe/js/rpc.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "b9b5de08ec5205352645e03649536180a4db22d6ffdab9e25869fb93d7745958",
+      "bytes": 3384
+    },
+    {
+      "path": "official-safe/src/EffectBindGuard.sol",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "c4df69acfd37d788c7d6f81b8a056b804a6b7ea4ef775c829a2741fca3958bbd",
+      "bytes": 5664
+    },
+    {
+      "path": "official-safe/src/ShadowGuard.sol",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "7bbff4943fcbbe624c860d31e39299a3c4dc18648a14ed93b3da9055b0276b28",
+      "bytes": 296
+    },
+    {
+      "path": "official-safe/test/OfficialSafe.t.sol",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "cfa925af54dc7966d29f2f5e1cdd5524458d9af5d1bd768d62806c93bb34afd2",
+      "bytes": 14871
+    },
+    {
+      "path": "official-safe/test/SecurityInvariants.t.sol",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "c4bfcfd4a64c8618da85d41691c3fd1612b6a156708c170df2025ad7ac7ade1a",
+      "bytes": 7037
+    },
+    {
+      "path": "official-safe/tests/fork.test.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "9cc460cf4454a440e88c4e414ddf6671cd0aff0eb7f31ccba92ad9d361bfb6cf",
+      "bytes": 16756
+    },
+    {
+      "path": "official-safe/vendor/LICENSE",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "da7eabb7bafdf7d3ae5e9f223aa5bdc1eece45ac569dc21b3b037520b4464768",
+      "bytes": 7651
+    },
+    {
+      "path": "official-safe/vendor/contracts/Safe.sol",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "4b54dce0ad9d9c1264ecd5c146c82b7bc17d24f981bd42525487be3bf6a40366",
+      "bytes": 24844
+    },
+    {
+      "path": "official-safe/vendor/contracts/base/Executor.sol",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "998c42fa3b14174ef16178bcb00c025f8d171933c5757935b31ff1e993d2f98d",
+      "bytes": 1624
+    },
+    {
+      "path": "official-safe/vendor/contracts/base/FallbackManager.sol",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "fe990479ee73d9f0f602ec1a79f7c34b9fb6875b51d879d5929a3d6344f5e111",
+      "bytes": 3984
+    },
+    {
+      "path": "official-safe/vendor/contracts/base/GuardManager.sol",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "7560378f976c2a7dc655db11d387a83f69943bf249cc74faca343bc72de60e73",
+      "bytes": 3844
+    },
+    {
+      "path": "official-safe/vendor/contracts/base/ModuleManager.sol",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "db2d5776c421b2613ec3f9881716d7c64c993e1cdd1ad83c213a2c32c1208dd2",
+      "bytes": 12352
+    },
+    {
+      "path": "official-safe/vendor/contracts/base/OwnerManager.sol",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "cb5f04371f1918129d9b175bde7f346376b53cdcc94e67f427bccea6e2659a6a",
+      "bytes": 6246
+    },
+    {
+      "path": "official-safe/vendor/contracts/common/NativeCurrencyPaymentFallback.sol",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "9aa6b7ab0e503d1ec3a4be4caf5b31014faff9b30b928169f09ee664c3317bdc",
+      "bytes": 583
+    },
+    {
+      "path": "official-safe/vendor/contracts/common/SecuredTokenTransfer.sol",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "9386ee8cbd9107eaf93e85121022d7656037680d183e862e26536504a33d2602",
+      "bytes": 1764
+    },
+    {
+      "path": "official-safe/vendor/contracts/common/SelfAuthorized.sol",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "1ece0bbbfd1e5c39fe29edd15583b24a72fd0c7ffc7466d2dfd67f1d175b1f52",
+      "bytes": 632
+    },
+    {
+      "path": "official-safe/vendor/contracts/common/SignatureDecoder.sol",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "13fa57a6133b211e39ddb90a2750953600129de34b7bc051ef9e7f385d155c63",
+      "bytes": 1493
+    },
+    {
+      "path": "official-safe/vendor/contracts/common/Singleton.sol",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "dd6e1eb6292caa256bcbc953a7f64ec26d3262c4b9e6893e002f0c602ec1985d",
+      "bytes": 580
+    },
+    {
+      "path": "official-safe/vendor/contracts/common/StorageAccessible.sol",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "ce0f9251d8f3829438cad8df98e0bf5979ab3a97b54bf06a5fd2ed6d8c221655",
+      "bytes": 2069
+    },
+    {
+      "path": "official-safe/vendor/contracts/external/SafeMath.sol",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "1b0e3bc3787ab67b0d4f950a77f278e28c992699ac457829a45240a654ab1084",
+      "bytes": 1754
+    },
+    {
+      "path": "official-safe/vendor/contracts/interfaces/IERC165.sol",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "a3c2a6c79e818860d6c1f8e404e1c95cbd4aec57131882e78e94ce212e021e38",
+      "bytes": 659
+    },
+    {
+      "path": "official-safe/vendor/contracts/interfaces/IFallbackManager.sol",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "bbf9356f7618576c14aa8781fda257c9eb8edaf4c647780de0d0a3871253923c",
+      "bytes": 1646
+    },
+    {
+      "path": "official-safe/vendor/contracts/interfaces/IGuardManager.sol",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "a817f0249d5c4bf40fb53da3e2d779fca9d6a49921d9ce1a0c1bfeeacc3feed9",
+      "bytes": 1002
+    },
+    {
+      "path": "official-safe/vendor/contracts/interfaces/IModuleManager.sol",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "5753b4d22f8bedd95727cc864f7cf94881c378dcc45d5756e4187c1a41047ca1",
+      "bytes": 4319
+    },
+    {
+      "path": "official-safe/vendor/contracts/interfaces/INativeCurrencyPaymentFallback.sol",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "c131a9927180f11e350579ba0210069a0d7e0022299f946435b097009f14866c",
+      "bytes": 541
+    },
+    {
+      "path": "official-safe/vendor/contracts/interfaces/IOwnerManager.sol",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "8bfcb4f34996ad2569da4fef5dcca16b41f50d8154f8cc81b321a303572fb87a",
+      "bytes": 2416
+    },
+    {
+      "path": "official-safe/vendor/contracts/interfaces/ISafe.sol",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "ee9949b44f6b21f078e6b69dd927107f233fc38c1ea5b6d46b4618bf3a8af04d",
+      "bytes": 8942
+    },
+    {
+      "path": "official-safe/vendor/contracts/interfaces/ISignatureValidator.sol",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "0512e8f23154aa8fc173718d3d386e0106129cda7af0024c0c4241bf83cfb708",
+      "bytes": 901
+    },
+    {
+      "path": "official-safe/vendor/contracts/interfaces/IStorageAccessible.sol",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "664c8393448986b757a4cddf58e84be6a9a6d4883a49645545dc1d7450e7dc35",
+      "bytes": 1369
+    },
+    {
+      "path": "official-safe/vendor/contracts/libraries/Enum.sol",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "128b018da7ca5751a5ea7976e881afe4cdca65970d97ae8f73667f5700b3a7de",
+      "bytes": 275
+    },
+    {
+      "path": "official-safe/vendor/contracts/libraries/ErrorMessage.sol",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "2dd4679a8ff1a996dbfc40dc80a770467aac57bc7d2ac811aaeecc4e47a8eaff",
+      "bytes": 1303
+    },
+    {
+      "path": "official-safe/vendor/contracts/proxies/SafeProxy.sol",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "1bb576fcb7369de7a7631e8a5d93508b137c592ada55522495aa8ca042090624",
+      "bytes": 4063
+    },
+    {
+      "path": "official-safe/vendor/contracts/proxies/SafeProxyFactory.sol",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "92f893a998cb3b1c7ea1a2317e5761a34e17610b98eb8824deab8b1f4321829b",
+      "bytes": 7978
+    },
+    {
+      "path": "official-safe/vendor/provenance.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "0b3b958cefbf223d1acfcc9f3beba720f862e4207209366a181a792f8b5386d0",
+      "bytes": 3150
+    },
+    {
+      "path": "openapi/xguard-authorization.openapi.yaml",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "66b74f1211ea2eb628cf85ab6b421a8f0b0e5d8d7f7e7a035922124ca30c1784",
+      "bytes": 72341
+    },
+    {
+      "path": "package-lock.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "94ec6576f4616fb60a5a35322aeff0fbe601d57968b305c1927b20e023baf2b3",
+      "bytes": 14018
+    },
+    {
+      "path": "package.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "4d6cf24c3a1c546338a40f5c83a272fb6644e50889beb46c76a52976b98d9fbc",
+      "bytes": 4407
+    },
+    {
+      "path": "reference-adapters/README.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "e846b6c229d52c164c50ed8cb4dda3aed17bd6d56a65411ab7f28982c50fdf91",
+      "bytes": 3940
+    },
+    {
+      "path": "reference-adapters/examples/fixtures.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "c010401492c429eed544089fb077cd9581d9f24ae2c58ed570130fd40334368e",
+      "bytes": 9538
+    },
+    {
+      "path": "reference-adapters/examples/treasury-demo.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "750c92a3f47b491b49520b52fb06cb4cfba4a6df311f86fdfba88c14cb0e46da",
+      "bytes": 3979
+    },
+    {
+      "path": "reference-adapters/src/abi.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "ff3b1b7c7af8d15363844b00e75657e63fc01315654d8efee6b998138817d4b8",
+      "bytes": 9203
+    },
+    {
+      "path": "reference-adapters/src/builder.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "8e05a4ccc33b9a867ea181a352809142c0f5d7f824cbc2b7dc1716f83c5dc84e",
+      "bytes": 15708
+    },
+    {
+      "path": "reference-adapters/src/index.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "65f151912c002aaa9ce5be0649d73c28f646e06920c6f7d6caccbf16bec513b1",
+      "bytes": 119
+    },
+    {
+      "path": "reference-adapters/src/model.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "8770cf3f1f2725c092dd1392535bdda3d41396510525e3afa79900aa9fba731a",
+      "bytes": 9763
+    },
+    {
+      "path": "reference-adapters/src/registry.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "f6406fc889093055d48bc25cb44a5aa0ded8b07e8de50e7dd7f707f27beb25b1",
+      "bytes": 2451
+    },
+    {
+      "path": "reference-adapters/tests/adapters.test.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "aa3062cc9d260cd14618da5b3cfbc6479fc2b5d9ff6ddce359f72ce8a381091a",
+      "bytes": 19830
+    },
+    {
+      "path": "reference-adapters/tests/mutation.test.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "0c12e75ca2aef90ac2e045c2c4dd836ee076a62b318108cf93c098e48b314bcb",
+      "bytes": 2360
+    },
+    {
+      "path": "reference-client/README.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "165d3b2cd40af760ae0518ec7810f5dced37e8a9b6cacaa8dfaa7f48a28151c4",
+      "bytes": 2005
+    },
+    {
+      "path": "reference-client/examples/basic-flow.ts",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "187ff7e4ff969f49a412c0f52184bdd7d4a63f533a46376cd352be80a1c42366",
+      "bytes": 1110
+    },
+    {
+      "path": "reference-client/examples/fail-closed.ts",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "51379684a9153cabba82b555f4825f103fc3fbacba10d8756c9f7299d2ab96d6",
+      "bytes": 1656
+    },
+    {
+      "path": "reference-client/src/client.ts",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "e2aeffc24fc25561977ed87e3c4010b132f85a0da52c70422387d31847453f87",
+      "bytes": 17024
+    },
+    {
+      "path": "reference-client/src/errors.ts",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "324c5b7ae0944208aeabb38f2c1773202905b2bf44800c58dfd07c34e68f2f67",
+      "bytes": 704
+    },
+    {
+      "path": "reference-client/src/fixture-transport.ts",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "5ebed57583739023378241b2816f5364ba7090ace9f1f40ac0669aee6e212e0d",
+      "bytes": 3510
+    },
+    {
+      "path": "reference-client/src/index.ts",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "acf428f5dc21dad1a791a531ef3f7d195490fa51422d6b9f30291a4369da5dad",
+      "bytes": 148
+    },
+    {
+      "path": "reference-client/src/transport.ts",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "bdad0eebcfb81d133efcd21389ca3495201c08e13d67fd24577889e5d5fe0c49",
+      "bytes": 212
+    },
+    {
+      "path": "reference-client/src/types.ts",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "a3dc9bc6533dfe067de09f06ad3727e6f6b26ae4827fe942cf076205ba57526b",
+      "bytes": 6931
+    },
+    {
+      "path": "reference-client/synthetic-requests.ts",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "798c5861e51019e573ac7c1d12e383b58fc85d07aff2055883dacecae666cd3e",
+      "bytes": 3556
+    },
+    {
+      "path": "reference-client/tests/reference-client.test.ts",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "21aec6aa54f0b533411da1a4b66f22409fb439f3c9369d38efae8787f5195a0e",
+      "bytes": 3723
+    },
+    {
+      "path": "reference-client/tsconfig.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "f7dbb1bfdda84fe4fc8df683b15917856b2f6cc88aa955414945f63ddfbc5fd8",
+      "bytes": 373
+    },
+    {
+      "path": "reference-evidence/fixtures/official-fork-20000000.acceptance.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "21570560e61abb1cd8c1f2893cfb71962f1eae7f9ad0d0f1b0f1e5e5dee1d75a",
+      "bytes": 2310
+    },
+    {
+      "path": "reference-evidence/foundry.toml",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "0126703b4a9bb96492b89ea1fde79ae0cc48263fda97836ba094ee01c834533a",
+      "bytes": 125
+    },
+    {
+      "path": "reference-evidence/src/LocalV3Fixture.sol",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "ce832643a4c6242abb02600b6f5ffd0075af46e5aa8a4aa6f8ec4413a469fe63",
+      "bytes": 2570
+    },
+    {
+      "path": "reference-evidence/src/model.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "aa837811fe05d7ae9339f766b93a8e7e864eb5a9547edabd1682ff90f89367c2",
+      "bytes": 5545
+    },
+    {
+      "path": "reference-evidence/src/official-uniswap-v3.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "ff80b8ff3badb54f60251ed8688aabab4cbe913e533aca2d673b3b0caf3ba267",
+      "bytes": 16458
+    },
+    {
+      "path": "reference-evidence/src/provider.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "c7f7b9fe346409b9659a00a865f174cc7e9a63e6feb3a197146b41fba1e4ad77",
+      "bytes": 14186
+    },
+    {
+      "path": "reference-evidence/src/verification.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "84e46a57d474a822e3eabef36bef62aba597ed4b9fb0357a8ebf761a5fd39d20",
+      "bytes": 9107
+    },
+    {
+      "path": "reference-evidence/tests/fork.test.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "c4b21b2bb980f5b9dad35999913d81faac341560b1a89bfab4c2ca43d33e04ac",
+      "bytes": 1219
+    },
+    {
+      "path": "reference-evidence/tests/local-evidence.test.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "f95d1ee600f5c71a99382250f96cee0382e9e65c13e5475bc6e69302aa1f048e",
+      "bytes": 16312
+    },
+    {
+      "path": "reference-evidence/tests/official-uniswap-v3-fork.test.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "a13e2f501f4162b74fd76dab335932e2a59ae3cf98f7afd03f0006fff6aa2a7e",
+      "bytes": 14717
+    },
+    {
+      "path": "reference-evidence/tests/provider-boundary.test.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "54944d9a6840e1448f7800d6e7128a8850b13836e806c90f08a65f4cd694e759",
+      "bytes": 876
+    },
+    {
+      "path": "reference-kernel/CONSEQUENCE_BUILDER_INTERFACE.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "9f0672c0e1391566117e02c65ee4251a4269f38a706d07c1b71d00b422e65ed2",
+      "bytes": 1970
+    },
+    {
+      "path": "reference-kernel/README.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "4580d6896e0c6c6c2c98c50d107fcb39051a2529ee7a7bedc52e7706db4d6493",
+      "bytes": 1583
+    },
+    {
+      "path": "reference-kernel/examples/demo.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "f1c9598879dc405728171c2d86262b84269dabd30e9e34180ee8f1c863c5a8d9",
+      "bytes": 949
+    },
+    {
+      "path": "reference-kernel/examples/fixtures.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "54b68c96dc97a212297e642a38efe8340133006fdbcd7365fd891276ed5f7627",
+      "bytes": 4672
+    },
+    {
+      "path": "reference-kernel/scripts/typecheck.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "23bbfd41abcfe0b8ab1c89de46d128431ff704c9640e5f6c196ac3e2e5c726fc",
+      "bytes": 886
+    },
+    {
+      "path": "reference-kernel/src/api.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "a0a4d18c04ddbf0cf452c4692cbb744ecd8d43daf8a0c34d81b75ea937bc6b0b",
+      "bytes": 1214
+    },
+    {
+      "path": "reference-kernel/src/builder-interface.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "a3b73a75418db06fd39e7c236a20dd91eb679f0fe19c2972df30f0c78bd42f39",
+      "bytes": 925
+    },
+    {
+      "path": "reference-kernel/src/canonicalize.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "27f5770ac17fee3221c4202cd822cdbc18f6fcf9837bc3fcccc2015159b83d1e",
+      "bytes": 1943
+    },
+    {
+      "path": "reference-kernel/src/compiler.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "86686a2f80dc07a4eddef0421fcac6f284fde0d5ae58d1bd2f115cb9e9c9d23f",
+      "bytes": 15140
+    },
+    {
+      "path": "reference-kernel/src/containment.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "74b106974f1113ce900d3b19738d4fed7f802b2891c4169af0216902c4392fdd",
+      "bytes": 13999
+    },
+    {
+      "path": "reference-kernel/src/index.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "eec147323454f2dec0b0a84944ec1a55a73768c3b6f4b171aa37e4fc4db6e47f",
+      "bytes": 605
+    },
+    {
+      "path": "reference-kernel/src/synthetic-builder.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "8c0bee9ed4703701fefc96190e853dd8a7a8895709de34e530a535de3fc8468e",
+      "bytes": 12079
+    },
+    {
+      "path": "reference-kernel/src/validation.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "f9141384412a8270dfe643edeb491b8d8381160ca3d49f0246a095da3092a442",
+      "bytes": 25103
+    },
+    {
+      "path": "reference-kernel/src/values.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "efc3e6d9fe08eaf45b0851ec2d67302ed535fc24fda6ac791a7c00e77148012d",
+      "bytes": 4406
+    },
+    {
+      "path": "reference-kernel/tests/kernel.test.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "81b63af6f606b29394d1efef31cd56b814f2cb84415ad7edcaf186f84d41781b",
+      "bytes": 25666
+    },
+    {
+      "path": "reference-proof/README.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "cdf00151d008acdc8dd384022ceb724247ad8bdd3370d94d3a1cba245afa88cb",
+      "bytes": 2899
+    },
+    {
+      "path": "reference-proof/examples/fixtures.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "568f16bc97c07e5acb229d4637940890cccc0a7d2e28f17ef835427ace52d4ca",
+      "bytes": 1752
+    },
+    {
+      "path": "reference-proof/examples/treasury-cli.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "bada1b2dfcf324e43fe269fb599114680ac134d0ca061f6e955c44a2cfd43d52",
+      "bytes": 932
+    },
+    {
+      "path": "reference-proof/examples/treasury-proof-demo.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "fab32df73e4aec7fef4cc19c9e2e126cc5e22c3c7ef302fd6e12623d66ed0ae4",
+      "bytes": 2717
+    },
+    {
+      "path": "reference-proof/src/fingerprints.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "36604170511d72e6f21250cb5701730d0e4cff959ea390b37f5ba9cb1e513741",
+      "bytes": 1642
+    },
+    {
+      "path": "reference-proof/src/generator.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "a272585005ef7bf9f0eb02ca4b7d932917b1836f7ae5cc2b388b32013cf83501",
+      "bytes": 4585
+    },
+    {
+      "path": "reference-proof/src/index.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "840c3c43075e46210c6419d69e582bfe4c78db8ffc3d181545dd244c864016d7",
+      "bytes": 98
+    },
+    {
+      "path": "reference-proof/src/model.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "b4e17ee93aaf36ee17c4589864649ef959fde7898bc5ccee8e9ebdeb9a345c3c",
+      "bytes": 6772
+    },
+    {
+      "path": "reference-proof/tests/mutation.test.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "a4e087bd7eaca745982de7a2ccba212de17a5ab670d7b2d6d25cd2b848fc0f25",
+      "bytes": 4413
+    },
+    {
+      "path": "reference-proof/tests/proof.test.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "d5dbcbb7a215d411608de54a66806153740757fb7c0a8a98e70e21ff9ef7f6a7",
+      "bytes": 5251
+    },
+    {
+      "path": "reference-runtime/SAFE_RUNTIME_REFERENCE.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "c8c6cbe47068511d42d0dccc3707e5ff7f86fde9f9c5c7de1b2d73339cd0bdf8",
+      "bytes": 3213
+    },
+    {
+      "path": "reference-runtime/examples/fixtures.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "51dd96c483e54fd49c2c064b017c00467bdd3fc69c24e7fd5174cebe437fb706",
+      "bytes": 4217
+    },
+    {
+      "path": "reference-runtime/examples/safe-demo.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "b837d104cc386742749b367a3896c601099889df5f027b5c8ddf3ee2e944ed52",
+      "bytes": 3236
+    },
+    {
+      "path": "reference-runtime/src/fingerprints.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "23121bd9dbec78fc01c34159dba8df58abfa9036609174f1b0b87315a7e4cef2",
+      "bytes": 1776
+    },
+    {
+      "path": "reference-runtime/src/gate.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "0a2ad8e7091282f17006ad2576eff406e61a47c055d8172c1f930b61e009dd58",
+      "bytes": 8939
+    },
+    {
+      "path": "reference-runtime/src/index.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "5121742ca83b71d86cd1ad61ac0330428c1663984e528581dfc386d2e3745ea9",
+      "bytes": 123
+    },
+    {
+      "path": "reference-runtime/src/ledger.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "21102792b9dd612839782c0f16171e6f08646ca7e38ca349fb7a04e8d2338c2f",
+      "bytes": 1637
+    },
+    {
+      "path": "reference-runtime/src/model.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "0dbe85c9bcec7d162eaf18826e630615d7bc1532fe2df60afa421b24e6bf4550",
+      "bytes": 6349
+    },
+    {
+      "path": "reference-runtime/tests/mutation.test.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "4cdbfb175bbd52b117557dece4f7ea68dd157534bdf5aad5ae5f54a8b28368b0",
+      "bytes": 3791
+    },
+    {
+      "path": "reference-runtime/tests/runtime.test.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "b10d80fe0b300769f98f89cae92c67e36d9868e7397819078fca6829447cdb4e",
+      "bytes": 10505
+    },
+    {
+      "path": "reference-trust/README.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "0752e0f8db909ff0dbb80698f82af40bb65159bc26e711531a404225d4c2704e",
+      "bytes": 2536
+    },
+    {
+      "path": "reference-trust/examples/authenticated-proof-demo.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "c87a5d5f0c9723c346a0ca50a49f157a8667e4227175f164b40b00f00d27a2ec",
+      "bytes": 2704
+    },
+    {
+      "path": "reference-trust/examples/fixtures.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "50743ed542bf05f875f22299a5eeae0f9db482ca665f1faed366c83c5659fe6b",
+      "bytes": 2503
+    },
+    {
+      "path": "reference-trust/src/attestations.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "c9572c5eb816d2eead58aa1aa8e9a0265d9a3ed73cc4a1f4ff7a850e635e1ab3",
+      "bytes": 2879
+    },
+    {
+      "path": "reference-trust/src/index.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "17824ca8a1ddd8f09be365a021c525b131349802ddc8320c8967051ab0dd431c",
+      "bytes": 97
+    },
+    {
+      "path": "reference-trust/src/model.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "4cf6cea3e6131f631f3f17c4c977185c7cee8fd235dd07a93bd55df9cb64ddec",
+      "bytes": 10099
+    },
+    {
+      "path": "reference-trust/src/verifier.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "abe3406fdf3f768206bec0faf2ec4fe95b59f07eb32e474eb3c8e45df7978caa",
+      "bytes": 7704
+    },
+    {
+      "path": "reference-trust/tests/trust.test.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "ba1cea800fe3e364aba9aa3a29ef8c3a937e819e679cc234722fc2e7a3e98536",
+      "bytes": 16564
+    },
+    {
+      "path": "reference-verifier/src/index.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "97f98d4c2ae577cfda909118e3a351b91dff2e587fe2ccc561ddd2310c69ee69",
+      "bytes": 148
+    },
+    {
+      "path": "reference-verifier/src/verifier.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "d845da83d6e47f9d2296729de3bbceec9bb56f3147d6969595ec6b2fac127f24",
+      "bytes": 8714
+    },
+    {
+      "path": "schemas/README.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "306819d32f5b24927c2e30004bebb3d7cdfd214957a0476414d8650704dd9e3c",
+      "bytes": 1004
+    },
+    {
+      "path": "schemas/authorization-attestation.schema.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "2cc2f738f25ebd38094b215e27931b2b9565e5ff826ad232863dc141d6c8901a",
+      "bytes": 1992
+    },
+    {
+      "path": "schemas/authorization-manifest-v0.4.schema.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "a4060f609b0cbbf196f328134ec9da0baa6627e310306ff74b34d0dfbfddb30f",
+      "bytes": 9609
+    },
+    {
+      "path": "schemas/authorization-manifest.schema.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "85bf8d2beb31c2eb819c4bf924e7aeacc83fc022c4bb469d9b31aa4da4e7e462",
+      "bytes": 8363
+    },
+    {
+      "path": "schemas/authorization-proof-v0.3.schema.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "439599686dfb0c928e1f5aef3917ba33dfd60ab6974af11039915e9cdaf4c4d4",
+      "bytes": 8384
+    },
+    {
+      "path": "schemas/authorization-proof.schema.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "a1ddf60d5f59fd0bf04ca21bc16f3d1e670ec83fd1285616d0f9fab3cf72f16a",
+      "bytes": 17998
+    },
+    {
+      "path": "schemas/common.schema.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "158e062af0e85f270f6224cd836276cf8e14c74c0a35975c3f6b39d719b3fc47",
+      "bytes": 2272
+    },
+    {
+      "path": "schemas/consequence-graph.schema.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "4e452a32c884879fef219f0845f2b22cb9eb7edb88573b6d335a95daa078fe16",
+      "bytes": 9353
+    },
+    {
+      "path": "schemas/evaluation-context.schema.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "feac6a446107430320e46b4d31b70ef06382a798cf0a1a314fd1a46b10e8ece7",
+      "bytes": 1498
+    },
+    {
+      "path": "schemas/evaluation-receipt.schema.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "0ba4e4da815fb7dc1072518d13644607ad6d0cc82d6d0e924baa7e4b44bb38b6",
+      "bytes": 2461
+    },
+    {
+      "path": "schemas/evidence-attestation.schema.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "b96cfbfd4b90ec0b5b6b9cac08fdac196cb2d767e4090a8f73d67331ec61552e",
+      "bytes": 2600
+    },
+    {
+      "path": "schemas/evm-execution.schema.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "1ee456c1ce31a213db477196b46076f71138920097024dda644bf45566ff233e",
+      "bytes": 1796
+    },
+    {
+      "path": "schemas/invariant-ir-v0.4.schema.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "9a0f3b4e6fb8c4dfcc602da8506678d5a1f890d915dbe58495c8e6d144360772",
+      "bytes": 11924
+    },
+    {
+      "path": "schemas/invariant-ir.schema.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "f21d78c87aded55f24e1fcff0c766391e54aa111bac55ff626934a659e1e22a1",
+      "bytes": 8615
+    },
+    {
+      "path": "schemas/proposed-execution.schema.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "64c6320681c87a4d64c0051ee042f452222a68c9365a9ebcbb9ff8a5a4c7cb19",
+      "bytes": 1860
+    },
+    {
+      "path": "schemas/reason-code.schema.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "a71d26b268eb3c8839f96056295d4f216bfbc77eed07ff2c3a0beb54ce9eadb6",
+      "bytes": 2074
+    },
+    {
+      "path": "schemas/reference-execution-evidence.schema.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "fa2a994770a38d31976d46cd47f4c59e79641b9acc8e4af40d4a5175217b9d0f",
+      "bytes": 3857
+    },
+    {
+      "path": "schemas/safe-execution-binding.schema.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "0b039831f372803d96057608b8b9690349669710d4c23052411d43540bbc53f7",
+      "bytes": 2071
+    },
+    {
+      "path": "schemas/safe-runtime-policy.schema.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "bdd38ddda41e4898447f817079f4edc6b4b5da6c698d4b08202a16fbbb183233",
+      "bytes": 980
+    },
+    {
+      "path": "schemas/safe-runtime-state.schema.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "13371e962b23f23370ece071f2e8693f3a41f00eac81fbebf8e6b9d2e24f64f2",
+      "bytes": 774
+    },
+    {
+      "path": "schemas/safe-transaction.schema.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "5f05930b9fccdd2333c2cc54b5fa304cd51f36313ecb2891b65b66282280ef10",
+      "bytes": 1609
+    },
+    {
+      "path": "schemas/semantic-profile-registry.schema.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "e1c3a70768a6be2e935a7fe17287a34da75677c3fa6ae08107c95f1facb202fd",
+      "bytes": 1228
+    },
+    {
+      "path": "schemas/service-audit-event-v1.schema.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "8e5aaa8c965bc46900edec4516e2e975e85a404b3c60ce9572800eb0f6782223",
+      "bytes": 6159
+    },
+    {
+      "path": "schemas/service-credential-v1.schema.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "1f21efc6049027334302f5ff852d9a04a315e22e416e14b435fa7ba640194d30",
+      "bytes": 6048
+    },
+    {
+      "path": "schemas/service-key-metadata-v1.schema.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "5be763bca65f9e0369f6776a68305e2b6cc73ed533e28a67e5ac1f42b96ad1ea",
+      "bytes": 4587
+    },
+    {
+      "path": "schemas/service-request-v1.schema.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "c47ea1ce4265a2d9dac33cd4affa65c82ff4f1abed827585e22be72f04eb6696",
+      "bytes": 5114
+    },
+    {
+      "path": "schemas/trusted-authority-set.schema.json",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "efcc0fe8b080aa20815cb546ea367404367f86f5c0012ea77a8624a162a8f244",
+      "bytes": 3024
+    },
+    {
+      "path": "scripts/foundry-run.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "b2bb8f956265fbea97843a0852eaa7fff95ef78c78598c1811089b517771210c",
+      "bytes": 648
+    },
+    {
+      "path": "scripts/foundry-tools.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "552be891e02c62d09e06c3463d6d5a9a6f2b6b155eab54c0cf87ab368194af32",
+      "bytes": 1145
+    },
+    {
+      "path": "scripts/validation/README.md",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "355482f8f99c2150657e15c4b0015908aa0c2c9459840a04e334158228e88781",
+      "bytes": 833
+    },
+    {
+      "path": "scripts/validation/validate-public-repository.mjs",
+      "representation": "UTF8_CRLF_TO_LF_ONLY",
+      "sha256": "b0f557c7c83cb825fb7077319b36030525cafe619d2abb90c8aa7b301b6cbe9e",
+      "bytes": 9157
+    }
+  ]
+}

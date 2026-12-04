@@ -1,6 +1,8 @@
 # Third-party notices and provenance
 
-This repository does not vendor third-party source code, contract source, ABI files, or binary dependencies.
+This repository vendors official Safe v1.5.0 source under `official-safe/vendor/`, pinned to commit `dc437e8fba8b4805d76bcbd1c668c9fd3d1e83be`. Preserve its LGPL-3.0 license and notices. File hashes are recorded in `official-safe/vendor/provenance.json`; the source-integrity regression is in `official-safe/tests/fork.test.mjs`. This supersedes the earlier no-vendoring statement.
+
+The Safe source headers specify LGPL-3.0-only. Preserve the upstream license in `official-safe/vendor/LICENSE` and the incorporated GPL-3.0 text in `LICENSES/GPL-3.0-only.txt`. No upstream source or notice was modified for this publication review. Root review-only restrictions do not apply to third-party material or override its independently granted rights.
 
 The optional development dependencies declared in `package.json` are not included in this repository:
 
@@ -12,6 +14,8 @@ The optional development dependencies declared in `package.json` are not include
 
 Installers and distributors are responsible for obtaining these packages from reviewed sources and retaining their upstream license notices.
 
-Protocol terms and identifiers—including EVM, ERC-20, Permit2, V2/V3 router labels, EIP-712, Safe, X Layer network labels, selected function signatures, and their standard selectors—appear only as interoperability references. The experimental Guard records Safe transaction-guard callback signatures, the official `ITransactionGuard` interface ID `0xe6d7a83a`, and IERC-165 ID `0x01ffc9a7` for interoperability with the official [Safe GuardManager source](https://github.com/safe-fndn/safe-smart-account/blob/v1.5.0/contracts/base/GuardManager.sol) and [Safe Guard documentation](https://docs.safe.global/advanced/smart-account-guards/smart-account-guard-tutorial). Safe v1.5.0 provenance is limited to the official [release record](https://github.com/safe-fndn/safe-smart-account/releases/tag/v1.5.0); no v1.5.0 end-to-end compatibility claim is made. The included interfaces are minimal original declarations; no Safe implementation, upstream ABI file, contract source, or deployed bytecode is copied or vendored. The dependency-free decoders, offline fixtures, Guard experiment, and compatibility harness are original reference code. Product names and trademarks remain the property of their respective owners.
+The later authorization service declares `pg` 8.16.3 (MIT); transitive packages are pinned in `package-lock.json`. See [audit license inventory](docs/audit/THIRD_PARTY_LICENSES.md) and [SBOM](audit/artifacts/sbom.cdx.json). These records do not themselves settle redistribution obligations. Uniswap runtime contracts are accessed through a bounded profile, not vendored here.
 
-This notice documents third-party provenance; it does not grant a license to XGuard repository content. XGuard's license strategy remains under review before public release.
+Protocol names and selectors are interoperability references. The experimental Guard's compatibility harness remains distinct from the later official Safe integration. Official source provenance and local/fork tests establish only the pinned compatibility profile, not production certification. Product names and trademarks remain the property of their respective owners.
+
+This notice documents third-party provenance. Original XGuard material uses [technical-review-only terms](LICENSE.review-only.txt); upstream Safe source retains LGPL-3.0-only and is not relicensed. Platform and upstream rights are not restricted by the root terms. Distribution of compiled combined works requires separate compliance review and is not part of this source-only review publication.

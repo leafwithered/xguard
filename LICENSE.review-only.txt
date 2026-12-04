@@ -1,0 +1,40 @@
+XGuard Technical Review Terms
+Version 1.0
+Copyright (c) 2026 the respective XGuard contributors.
+
+1. Scope
+These terms apply only to original XGuard material to the extent the relevant
+contributors hold and can grant rights in that material. Third-party material,
+including official-safe/vendor, retains its own notices and license terms.
+These terms are not an open-source license.
+
+2. Limited evaluation permission
+You may inspect, download, locally reproduce, and run the original XGuard
+material solely for technical review, recruitment evaluation, and associated
+local testing. Evaluation by a commercial organization is permitted; this does
+not authorize commercial exploitation or production use of the software.
+Retain these terms and applicable copyright and third-party notices.
+
+3. Reserved rights
+No general right is granted to redistribute, sublicense, sell, offer as a
+service, incorporate into a commercial product, or deploy the original XGuard
+material in production. Obtain separate permission for uses outside section 2.
+No express patent or trademark license is granted by these terms.
+
+4. Platform and upstream rights
+Nothing here restricts rights independently granted by GitHub's applicable
+terms for viewing and forking a public repository, by applicable law, or by an
+upstream license. In particular, these terms do not restrict redistribution,
+modification, replacement, relinking, or reverse engineering where required by
+the LGPL/GPL terms applicable to Safe material or a covered combined work.
+They do not relicense Safe or impose additional restrictions on upstream code.
+Redistributing a compiled combined work requires a separate compliance review;
+this repository does not distribute compiled Safe/Guard deployment artifacts.
+
+5. No warranty
+THE MATERIAL IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. TO THE EXTENT PERMITTED BY LAW, CONTRIBUTORS ARE NOT LIABLE
+FOR CLAIMS, DAMAGES OR OTHER LIABILITY ARISING FROM USE OF THE MATERIAL.
+
+This is unaudited, pre-production reference material. Do not use real funds.

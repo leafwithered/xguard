@@ -1,0 +1,11 @@
+# Five-minute technical review
+
+Implementation baseline: `9f21c99031a54fea2dfb5218796ae4b59fd5c6cd`. This review branch changes documentation only. No external audit or production-readiness claim is made.
+
+1. **One minute: understand the boundary.** Read [Architecture](ARCHITECTURE.md) and [Known Limitations](KNOWN_LIMITATIONS.md). This repository is separate from the historical competition application at https://github.com/leafwithered/xguard-ai.
+2. **One minute: inspect decisions.** Read `evaluateContainment` in [containment.mjs](reference-kernel/src/containment.mjs), especially incomplete coverage and `shouldExecute`. Run `npm run kernel:demo` and `npm run treasury:demo`.
+3. **One minute: distrust a supplied proof.** Read `verifyAuthorizationProof` and `gateAuthenticatedAuthorization` in [verifier.mjs](reference-verifier/src/verifier.mjs). Derived artifacts are rebuilt, then trust is checked separately. Reconstruction shares kernel/adapter code with the producer; this is not implementation diversity.
+4. **One minute: inspect enforcement.** Read `checkTransaction` and `checkAfterExecution` in [EffectBindGuard.sol](official-safe/src/EffectBindGuard.sol). Safe increments its nonce before the callback, so the bound transaction uses `nonce()-1`. Only exact owner-signed Guard removal is the recovery exception. The Guard trusts its configured issuer; it does not evaluate the semantic proof on chain.
+5. **One minute: challenge the evidence.** Read [Verification](VERIFICATION.md), [security tests](audit/tests/security.test.mjs), [Safe invariants](official-safe/test/SecurityInvariants.t.sol), and [internal findings](docs/audit/INTERNAL_SECURITY_REVIEW.md). Stored historical results are not fresh test execution.
+
+For a longer review, follow [Reproduction](REPRODUCTION_GUIDE.md) and the detailed [audit code map](docs/audit/CODE_MAP.md). Existing audit documents retain their historical context. The owner selected review-only terms for original source. The [hash investigation](docs/audit/HASH_DISCREPANCY_INVESTIGATION.md) explains the historical inconsistencies; the separate publication manifest verifies the candidate. Obtain the review identity with `git rev-parse HEAD`, then run the read-only manifest checks before relying on the source snapshot.

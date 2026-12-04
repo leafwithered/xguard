@@ -1,5 +1,13 @@
 # XGuard
 
+## Technical review entry point
+
+This is the **bounded semantic authorization / EffectBind reference implementation**, not the historical XGuard AI competition web application. The reviewed implementation baseline is `9f21c99031a54fea2dfb5218796ae4b59fd5c6cd`. This source-available technical-review snapshot includes reviewer documentation, explicit evaluation terms and reproducible verification; it is not a production deployment or an open-source license grant.
+
+Start with [Reviewer Guide](REVIEWER_GUIDE.md), [Architecture](ARCHITECTURE.md), [Threat Model](THREAT_MODEL.md), [Verification](VERIFICATION.md), [Known Limitations](KNOWN_LIMITATIONS.md), and [Reproduction Guide](REPRODUCTION_GUIDE.md).
+
+Later implementation layers include [real EVM evidence](docs/REAL_EVM_EVIDENCE_V1.md), [official Safe v1.5 enforcement](docs/OFFICIAL_SAFE_E2E_ENFORCEMENT.md), and a [durable local-controlled authorization service](docs/AUTHORIZATION_SERVICE_V1.md). They extend the earlier offline profiles described below. They are not universal EVM support or a production service.
+
 XGuard is semantic authorization and runtime enforcement infrastructure for autonomous finance.
 
 **Authorized outcomes may proceed. Unauthorized or unprovable outcomes are blocked.**
@@ -40,7 +48,7 @@ This repository currently focuses on:
 - independent verification boundaries
 - developer integration assets: specifications, schemas, OpenAPI, examples, validation, a fixture-based TypeScript client, and a runnable deterministic outcome kernel
 
-Run the [deterministic outcome kernel](reference-kernel/README.md) for Manifest v0.4 → IR v0.4 compilation, standalone Consequence Graph construction, containment, and fail-closed demos. The historical Proof v0.2 profile remains pinned to Manifest/IR v0.3. For those boundaries, read the [v0.3 Manifest/IR specification](docs/AUTHORIZATION_MANIFEST_IR_SPECIFICATION.md), [P0-1 outcome kernel specification](docs/OUTCOME_KERNEL_SPECIFICATION.md), and [Proof-Carrying Authorization specification](docs/PROOF_CARRYING_AUTHORIZATION_SPECIFICATION.md).
+Run the [deterministic outcome kernel](reference-kernel/README.md) for Manifest v0.4 → IR v0.4 compilation, standalone Consequence Graph construction, containment, and fail-closed demos. The current runnable verifier accepts Proof v0.3 with Manifest/IR v0.4; the historical Proof v0.2 profile was pinned to Manifest/IR v0.3. Distinguish those versions when reading the [Manifest/IR specification](docs/AUTHORIZATION_MANIFEST_IR_SPECIFICATION.md), [outcome kernel specification](docs/OUTCOME_KERNEL_SPECIFICATION.md), and [Proof-Carrying Authorization specification](docs/PROOF_CARRYING_AUTHORIZATION_SPECIFICATION.md).
 
 The [Treasury Gate reference semantic profiles](reference-adapters/README.md) add selected, dependency-free EVM calldata decoders and code/version-bound offline evidence adapters for ERC-20 transfers and approvals plus V2/V3 exact-input swaps. They are narrow reference adapters, not full-EVM simulation or production chain evidence.
 
@@ -99,7 +107,7 @@ XGuard is not:
 - a threat-intelligence database
 - an AI trading agent
 
-XGuard does not sign or broadcast transactions, hold keys or funds, infer missing authority from natural language, or turn a risk score into authorization.
+The offline kernel and fixture client do not sign or broadcast wallet transactions. Later official-Safe/service code submits registration and fixture transactions to configured local Anvil, and LocalFileSigner signs service credentials in explicit controlled-test mode. This is not production wallet custody. No layer infers missing authority from natural language or turns a risk score into authorization.
 
 ## Current status and boundaries
 
@@ -107,13 +115,13 @@ XGuard does not sign or broadcast transactions, hold keys or funds, infer missin
 
 **NOT AUDITED. NOT PRODUCTION-READY. Do not use with real funds.**
 
-The repository provides public specifications, logical schemas, a synthetic deterministic consequence builder, a runnable containment kernel, example response fixtures, a proposed OpenAPI contract, offline consistency checks, and a non-production fixture client. It does not provide or claim:
+The repository includes specifications, schemas, a deterministic kernel, reference adapters/proofs, a fixture client, local EVM evidence, official Safe integration, and a PostgreSQL-backed local-controlled service. Historical offline layers and later runtime layers have different trust assumptions. It does not provide or claim:
 
 - an Atomic Runtime Invariant Engine
 - all-EVM semantic coverage
-- production EVM semantic adapters or simulation
-- wallet-native authorization signatures, live-chain evidence verification, or production trust anchors
-- durable, distributed, or live-chain Safe nonce consumption and replay enforcement
+- universal or production-certified EVM semantic adapters or simulation
+- production wallet-native authorization integration or production trust anchors
+- production distributed replay guarantees or exactly-once network effects
 - mandatory enterprise runtime enforcement
 - a production or deployed Safe Transaction Guard or Module Guard
 - an atomic semantic post-state guarantee
@@ -127,4 +135,4 @@ Those items are possible future directions, not current implemented capabilities
 
 See [SECURITY.md](SECURITY.md) before evaluating the materials. Dependency and protocol-identifier provenance is recorded in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-No license is granted by the absence of a license file. **License strategy is under review before public release.**
+Original XGuard material is available under [technical-review-only terms](LICENSE.review-only.txt): local evaluation and reproduction are permitted, including recruitment review by a commercial organization, but no general commercial exploitation or redistribution permission is granted. **Source-available for review; not an open-source license.** Safe and other third-party components retain their own licenses and notices; see [publication review status](docs/audit/PUBLICATION_REVIEW.md).
